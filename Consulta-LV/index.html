@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Consulta LV se mudó</title>
+<script>
+// Consulta LV ahora vive en Cloudflare. Este enlace viejo lleva a la nueva dirección conservando ?p=, ?f=, ?c= y el resto del enlace.
+var NUEVA = 'https://consulta-lv.luisvanegas15.workers.dev/';
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ if (r.scope.indexOf('/Consulta-LV/') > -1) r.unregister(); }); });
+location.replace(NUEVA + location.search + location.hash);
+</script></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px">Consulta LV se mudó. Si no se abre sola, entra a <a id="l" href="https://consulta-lv.luisvanegas15.workers.dev/">consulta-lv.luisvanegas15.workers.dev</a>.</body></html>
