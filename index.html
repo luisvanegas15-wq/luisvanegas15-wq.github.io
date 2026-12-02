@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F8FC;--bg2:#FFFFFF;--card:#FFFFFF;--line:#E3E8F2;--txt:#13213F;--mut:#5B6785;--green:#16A34A;--amb:#F5B544;--vio:#6D5DF6}
+:root{--bg:#F6F8FC;--bg2:#FFFFFF;--card:#FFFFFF;--line:#E3E8F2;--txt:#13213F;--mut:#5B6785;--green:#16A34A;--amb:#F5B544;--vio:#6D5DF6;--red:#DC2626}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;
@@ -23,16 +23,14 @@ a{color:inherit;text-decoration:none}
 .btn-v{background:var(--vio);color:#fff}
 .btn-o{border:1.5px solid #C9D2E4;color:var(--txt);background:#fff}
 .btn-s{padding:9px 16px;font-size:14px}
-/* Nav */
 nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
 .logo svg{width:40px;height:40px;flex:none}
 .logo small{display:block;font-weight:500;color:var(--mut);font-size:11px;letter-spacing:1px}
-.links{display:flex;gap:24px;font-size:15px;color:var(--mut);font-weight:500}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mut);font-weight:500}
 .links a:hover{color:var(--txt)}
-@media(max-width:820px){.links{display:none}}
-/* Hero */
+@media(max-width:860px){.links{display:none}}
 .hero{padding:70px 0 40px;text-align:center}
 .pill{display:inline-block;background:#DCFCE7;color:#166534;border:1px solid #BBF7D0;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600}
 .hero h1{font-size:clamp(38px,7vw,72px);line-height:1.05;margin:18px 0 10px;font-weight:800;letter-spacing:-1px}
@@ -43,17 +41,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .stats div{text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 24px;box-shadow:0 6px 20px rgba(19,33,63,.05)}
 .stats b{display:block;font-size:28px;color:var(--txt)}
 .stats small{color:var(--mut);font-size:13px}
-/* Secciones */
 section{padding:50px 0}
 .st{text-align:center;margin-bottom:26px}
 .st h2{font-size:clamp(30px,5vw,44px);line-height:1.15}
 .st h2 span{color:var(--green)}
 .st p{color:var(--mut)}
-/* Filtros */
 .filters{display:flex;gap:8px;padding-bottom:8px;margin-bottom:24px;justify-content:center;flex-wrap:wrap}
 .f{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .f.on{background:var(--txt);color:#fff;border-color:var(--txt)}
-/* Tarjetas */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}}
@@ -75,7 +70,31 @@ section{padding:50px 0}
 .b-new{background:#FEF3C7;color:#92400E}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts .btn{flex:1;min-width:120px}
-/* Ficha (modal) */
+.cmp{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:0 10px 30px rgba(19,33,63,.06)}
+.cmp-range{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto 26px;text-align:center}
+.cmp-range label{font-weight:600}
+.cmp-range label b{color:var(--vio);font-size:22px}
+input[type=range]{width:100%;accent-color:var(--vio);height:28px}
+.cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.cmp-cols{grid-template-columns:1fr}.cmp{padding:22px}}
+.col{border-radius:22px;padding:22px;border:2px solid var(--line)}
+.col h3{font-size:16px;color:var(--mut);font-weight:600}
+.col .big{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.1;margin:6px 0}
+.col small{color:var(--mut);font-size:13px}
+.col.sub{background:#FEF2F2;border-color:#FECACA}
+.col.sub .big{color:var(--red)}
+.col.lv{background:#F0FDF4;border-color:#86EFAC}
+.col.lv .big{color:var(--green)}
+.save{margin-top:20px;text-align:center;background:var(--txt);color:#fff;border-radius:18px;padding:16px;font-size:18px;font-weight:600}
+.save b{color:#FDE68A}
+.cmp-note{text-align:center;color:var(--mut);font-size:12px;margin-top:12px}
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 4px 14px rgba(19,33,63,.04)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--vio);font-size:26px;line-height:1;flex:none}
+details[open] summary:after{content:"–"}
+details p{color:#334155;margin-top:10px;font-size:15px}
 .ov{position:fixed;inset:0;background:rgba(19,33,63,.45);backdrop-filter:blur(4px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
 .ov.on{display:flex}
 .sheet{background:var(--bg2);border-radius:26px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 30px 80px rgba(19,33,63,.25)}
@@ -98,7 +117,6 @@ section{padding:50px 0}
 .pbox small.how{display:block;color:var(--mut);font-size:13px;margin-top:4px}
 .sh-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:16px 26px;display:flex;gap:10px;flex-wrap:wrap}
 .sh-foot .btn{flex:1;min-width:140px}
-/* Webs */
 .webs{background:linear-gradient(135deg,#6D5DF6,#8B7CF6 55%,#A78BFA);color:#fff;border-radius:28px;padding:36px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;box-shadow:0 20px 50px rgba(109,93,246,.30)}
 @media(max-width:820px){.webs{grid-template-columns:1fr;padding:26px}}
 .webs .pill{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)}
@@ -108,15 +126,14 @@ section{padding:50px 0}
 .webs .btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .webs ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .webs li{background:rgba(255,255,255,.16);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;font-weight:600}
-.webs li span{color:#FDE68A}
-/* Pasos */
+.webs li span{color:#FDE68A;text-align:right}
+.webs li.mes{background:rgba(255,255,255,.28)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:820px){.steps{grid-template-columns:1fr}}
 .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(19,33,63,.05)}
 .step b{display:block;font-size:34px;color:var(--green);line-height:1}
 .step h4{font-size:18px;margin:8px 0 4px}
 .step p{color:var(--mut);font-size:14px}
-/* Footer */
 footer{background:#fff;border-top:1px solid var(--line);padding:34px 0;margin-top:30px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--txt);font-weight:600}
@@ -132,7 +149,7 @@ footer a{color:var(--txt);font-weight:600}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
       <span>LV STUDIO<small>APPS</small></span>
     </a>
-    <div class="links"><a href="#apps">Apps</a><a href="#webs">Páginas web</a><a href="#comprar">Cómo comprar</a><a href="#contacto">Contacto</a></div>
+    <div class="links"><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
     <a class="btn btn-g btn-s" data-wa="Hola LV Studio, quiero información sobre sus apps.">WhatsApp</a>
   </div>
 </nav>
@@ -160,22 +177,41 @@ footer a{color:var(--txt);font-weight:600}
   </div>
 </section>
 
+<section id="ahorro">
+  <div class="wrap">
+    <div class="st"><h2>Paga <span>una vez</span>, no cada mes</h2><p>Mira cuánto te ahorras con una app de LV Studio frente a una app de agenda por suscripción.</p></div>
+    <div class="cmp">
+      <div class="cmp-range">
+        <label for="meses">¿Cuántos meses usarías la app? <b id="mTxt">12 meses</b></label>
+        <input type="range" id="meses" min="1" max="36" value="12" aria-describedby="mTxt">
+      </div>
+      <div class="cmp-cols">
+        <div class="col sub"><h3>App de agenda por suscripción</h3><div class="big" id="subTot">$358.800</div><small>$29.900 cada mes · el pago nunca termina</small></div>
+        <div class="col lv"><h3>MiCita de LV Studio</h3><div class="big">$49.900</div><small>Pago único · es tuya para siempre</small></div>
+      </div>
+      <div class="save" id="saveTxt">Te ahorras <b>$308.900</b> en 12 meses</div>
+      <p class="cmp-note">Referencia: plan individual de una app de agenda por suscripción en Colombia ($29.900/mes, consultado en diciembre de 2026). Los precios de otras empresas pueden cambiar.</p>
+    </div>
+  </div>
+</section>
+
 <section id="webs">
   <div class="wrap">
     <div class="webs">
       <div>
         <span class="pill">NUEVO SERVICIO</span>
         <h2 style="margin-top:14px">Tu página web <span>con agenda de citas</span></h2>
-        <p>Diseño para celular, botón de WhatsApp y reservas en línea. Entrega desde 3 días.</p>
+        <p>Dominio propio, diseño para celular, botón de WhatsApp y reservas en línea. Elige pago único o mensual con cambios incluidos.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a href="https://luisvanegas15-wq.github.io/lv-studio-web/" class="btn btn-a">Ver planes y demos</a>
           <a class="btn btn-o" data-wa="Hola LV Studio, quiero una página web para mi negocio.">Cotizar por WhatsApp</a>
         </div>
       </div>
       <ul>
-        <li>Presencia<span>$250.000</span></li>
-        <li>Negocio<span>$450.000</span></li>
-        <li>Pro con agenda<span>$750.000</span></li>
+        <li>Presencia<span>$350.000</span></li>
+        <li>Negocio<span>$650.000</span></li>
+        <li>Pro con agenda<span>$1.200.000</span></li>
+        <li class="mes">Mensual con cambios<span>desde $49.900/mes</span></li>
       </ul>
     </div>
   </div>
@@ -192,6 +228,26 @@ footer a{color:var(--txt);font-weight:600}
   </div>
 </section>
 
+<section id="faq">
+  <div class="wrap">
+    <div class="st"><h2>Preguntas <span>frecuentes</span></h2></div>
+    <div class="faq">
+      <details><summary>¿De verdad es pago único?</summary><p>Sí. Las apps marcadas como «pago único» se pagan una sola vez y son tuyas para siempre, sin mensualidades. PsicoLV y PublicaLV tienen licencia anual, y Consulta LV es una suscripción mensual porque usa servidor en la nube. El tipo de pago siempre aparece en la ficha de cada app.</p></details>
+      <details><summary>¿Funciona en iPhone y en Android?</summary><p>Sí. Se abren desde el navegador y se instalan como una app: en iPhone con Safari (Compartir → «Agregar a inicio») y en Android con Chrome (menú ⋮ → «Instalar app»). También funcionan en tablet y computador.</p></details>
+      <details><summary>¿Necesito internet para usarlas?</summary><p>Muchas funcionan sin internet, como Respira, Respira Pro, Estudio LV y PlanFuerte. Las que guardan información en la nube, como Consulta LV, PsicoLV, PublicaLV y Academia IA, necesitan conexión.</p></details>
+      <details><summary>¿Qué pasa si cambio de celular?</summary><p>Haces una copia de seguridad desde la app y la restauras en el nuevo celular. Si tu app usa código por dispositivo, te lo liberamos por WhatsApp para que lo actives en el nuevo.</p></details>
+      <details><summary>¿Dónde quedan mis datos? ¿Son seguros?</summary><p>En la mayoría de apps tus datos quedan solo en tu dispositivo: no pedimos claves de bancos ni vendemos tu información. Las apps con nube usan servidores seguros y tratamos tus datos según la Ley 1581 de 2012 (habeas data).</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Por Hotmart, con tarjeta, PSE o Efecty, o directo por Nequi o Bancolombia: nos escribes por WhatsApp, envías el comprobante y te activamos.</p></details>
+      <details><summary>¿Tiene garantía?</summary><p>Las compras por Hotmart tienen 7 días de garantía. Además, casi todas las apps tienen prueba gratis, para que la conozcas antes de pagar.</p></details>
+      <details><summary>¿Cuánto tarda la activación?</summary><p>Normalmente el mismo día. Academia IA se activa de inmediato y de forma automática.</p></details>
+      <details><summary>¿Tienen soporte si algo no me funciona?</summary><p>Sí. Escríbenos al WhatsApp 318 717 9215 y te ayudamos a instalarla, activarla o resolver cualquier duda.</p></details>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <a class="btn btn-g" data-wa="Hola LV Studio, tengo una pregunta sobre sus apps.">¿Otra pregunta? Escríbenos</a>
+    </div>
+  </div>
+</section>
+
 <footer id="contacto">
   <div class="wrap">
     <div><b style="color:var(--txt)">LV Studio Apps</b><br>Una app para cada necesidad · Colombia</div>
@@ -200,7 +256,6 @@ footer a{color:var(--txt);font-weight:600}
   </div>
 </footer>
 
-<!-- Ficha de la app -->
 <div class="ov" id="ov" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
     <button class="close" id="shClose" aria-label="Cerrar">×</button>
@@ -222,8 +277,6 @@ const WHATSAPP = "573187179215";
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
 
 // ===== CATÁLOGO (edita aquí para agregar o cambiar apps) =====
-// estado: "venta" | "pronto" · compra: enlace de Hotmart o "" (compra por WhatsApp)
-// tag: frase corta · para: para quién es · inc: qué incluye · ven: ventajas · act: cómo se activa
 const APPS = [
   {n:"MiCita", cat:"negocios", ico:"📅", col:"#F472B6", d:"Agenda de citas, clientes y caja para uñas, cejas, peluquería y estética.",
    tag:"Tu negocio de belleza organizado en el celular", para:"Manicuristas, cejistas, peluqueras y estéticas que trabajan solas y llevan la agenda en un cuaderno o en WhatsApp.",
@@ -338,7 +391,6 @@ function pintarApps(){
   });
 }
 
-// ===== FICHA =====
 const ov = document.getElementById("ov");
 function abrirFicha(a){
   document.getElementById("shIco").textContent = a.ico;
@@ -346,9 +398,7 @@ function abrirFicha(a){
   document.getElementById("shCat").textContent = nombreCat(a.cat);
   document.getElementById("shName").textContent = a.n;
   document.getElementById("shTag").textContent = a.tag || a.d;
-
-  let h = "";
-  h += '<div><h4>Qué es</h4><p>' + a.d + '</p></div>';
+  let h = '<div><h4>Qué es</h4><p>' + a.d + '</p></div>';
   if (a.para) h += '<div><h4>Para quién es</h4><p>' + a.para + '</p></div>';
   if (a.inc && a.inc.length) h += '<div><h4>Qué incluye</h4><ul class="feat">' + a.inc.map(i => '<li>' + i + '</li>').join("") + '</ul></div>';
   if (a.ven && a.ven.length) h += '<div><h4>Ventajas</h4><div class="chips">' + a.ven.map(v => '<span>' + v + '</span>').join("") + '</div></div>';
@@ -361,11 +411,9 @@ function abrirFicha(a){
     h += '<div class="pbox"><h4>Estado</h4><p>Estamos terminando esta app. Escríbenos y te avisamos apenas salga, con precio de lanzamiento.</p></div>';
   }
   document.getElementById("shBody").innerHTML = h;
-
   document.getElementById("shFoot").innerHTML = a.estado === "venta"
     ? '<a class="btn btn-o" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a><a class="btn btn-g" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar ' + a.p + '</a>'
     : '<a class="btn btn-v" href="' + wa("Hola LV Studio, avísame cuando salga " + a.n + ".") + '" target="_blank" rel="noopener">Avísame cuando salga</a>';
-
   ov.classList.add("on"); ov.setAttribute("aria-hidden","false");
   document.body.classList.add("lock");
   ov.querySelector(".sheet").scrollTop = 0;
@@ -374,6 +422,20 @@ function cerrarFicha(){ ov.classList.remove("on"); ov.setAttribute("aria-hidden"
 document.getElementById("shClose").onclick = cerrarFicha;
 ov.addEventListener("click", e => { if (e.target === ov) cerrarFicha(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFicha(); });
+
+const SUSCRIPCION = 29900, PAGO_UNICO = 49900;
+const cop = n => "$" + n.toLocaleString("es-CO");
+function calcular(){
+  const m = Number(document.getElementById("meses").value);
+  const sub = SUSCRIPCION * m, ahorro = sub - PAGO_UNICO;
+  document.getElementById("mTxt").textContent = m + (m === 1 ? " mes" : " meses");
+  document.getElementById("subTot").textContent = cop(sub);
+  document.getElementById("saveTxt").innerHTML = ahorro > 0
+    ? "Te ahorras <b>" + cop(ahorro) + "</b> en " + m + (m === 1 ? " mes" : " meses")
+    : "Desde el <b>segundo mes</b> MiCita ya te sale más barata";
+}
+document.getElementById("meses").addEventListener("input", calcular);
+calcular();
 
 document.getElementById("nDisp").textContent = APPS.filter(a => a.estado === "venta").length;
 document.getElementById("nSoon").textContent = APPS.filter(a => a.estado === "pronto").length;
