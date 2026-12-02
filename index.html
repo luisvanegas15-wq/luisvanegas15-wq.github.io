@@ -13,6 +13,7 @@
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;
 background-image:radial-gradient(circle at 10% 0%,rgba(34,197,94,.14),transparent 35%),radial-gradient(circle at 95% 20%,rgba(245,181,68,.10),transparent 35%)}
+body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;border:none;cursor:pointer;font-family:inherit;transition:transform .15s}
@@ -48,19 +49,20 @@ section{padding:50px 0}
 .st h2 span{color:var(--green)}
 .st p{color:var(--mut)}
 /* Filtros */
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:24px;justify-content:center;flex-wrap:wrap}
+.filters{display:flex;gap:8px;padding-bottom:8px;margin-bottom:24px;justify-content:center;flex-wrap:wrap}
 .f{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mut);font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .f.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 /* Tarjetas */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}}
-.app{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
-.app.soon{opacity:.82}
+.app{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;cursor:pointer;transition:border-color .15s,transform .15s}
+.app:hover{border-color:#3A5288;transform:translateY(-2px)}
+.app.soon{opacity:.85}
 .top{display:flex;gap:14px;align-items:center}
 .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex:none}
 .app h3{font-size:19px;line-height:1.2}
-.app .cat{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.cat{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
 .app p{color:var(--mut);font-size:14px;flex:1}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price b{font-size:24px}
@@ -72,6 +74,29 @@ section{padding:50px 0}
 .b-new{background:rgba(245,181,68,.18);color:var(--amb)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts .btn{flex:1;min-width:120px}
+/* Ficha (modal) */
+.ov{position:fixed;inset:0;background:rgba(3,8,18,.72);backdrop-filter:blur(4px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.ov.on{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:26px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;position:relative}
+@media(max-width:620px){.ov{align-items:flex-end;padding:0}.sheet{border-radius:26px 26px 0 0;max-height:92vh}}
+.sh-head{padding:26px 26px 18px;display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--line)}
+.sh-head .ico{width:68px;height:68px;font-size:34px;border-radius:20px}
+.sh-head h2{font-size:24px;line-height:1.15}
+.sh-head .tagline{color:var(--mut);font-size:14px}
+.close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;cursor:pointer;line-height:1}
+.sh-body{padding:22px 26px;display:flex;flex-direction:column;gap:20px}
+.sh-body h4{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--amb);margin-bottom:8px}
+.sh-body p{color:#D3DAEC;font-size:15px}
+.feat{list-style:none;display:flex;flex-direction:column;gap:9px}
+.feat li{display:flex;gap:10px;font-size:15px;color:#D3DAEC}
+.feat li:before{content:"✓";color:var(--green);font-weight:800;flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.pbox .price b{font-size:28px}
+.pbox small.how{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.sh-foot{position:sticky;bottom:0;background:var(--bg2);border-top:1px solid var(--line);padding:16px 26px;display:flex;gap:10px;flex-wrap:wrap}
+.sh-foot .btn{flex:1;min-width:140px}
 /* Webs */
 .webs{background:linear-gradient(135deg,#2A1F5C,#14223F);border:1px solid #3B3180;border-radius:28px;padding:36px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
 @media(max-width:820px){.webs{grid-template-columns:1fr;padding:26px}}
@@ -126,7 +151,7 @@ footer a{color:var(--txt)}
 
 <section id="apps">
   <div class="wrap">
-    <div class="st"><h2>Nuestras <span>apps</span></h2><p>Elige una categoría.</p></div>
+    <div class="st"><h2>Nuestras <span>apps</span></h2><p>Toca una app para ver qué hace, para quién es y cuánto cuesta.</p></div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -157,7 +182,7 @@ footer a{color:var(--txt)}
   <div class="wrap">
     <div class="st"><h2>¿Cómo <span>comprar</span>?</h2></div>
     <div class="steps">
-      <div class="step"><b>01</b><h4>Pruébala gratis</h4><p>Toca «Probar gratis» y úsala en tu celular antes de pagar.</p></div>
+      <div class="step"><b>01</b><h4>Conócela y pruébala</h4><p>Toca la app para ver su ficha y luego «Probar gratis» para usarla en tu celular.</p></div>
       <div class="step"><b>02</b><h4>Paga como prefieras</h4><p>Por Hotmart (tarjeta, PSE, Efecty) o por Nequi y Bancolombia escribiéndonos por WhatsApp.</p></div>
       <div class="step"><b>03</b><h4>Recibe tu activación</h4><p>Te enviamos tu enlace o código personal y la guía para instalarla como app.</p></div>
     </div>
@@ -172,6 +197,19 @@ footer a{color:var(--txt)}
   </div>
 </footer>
 
+<!-- Ficha de la app -->
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+    <button class="close" id="shClose" aria-label="Cerrar">×</button>
+    <div class="sh-head">
+      <div class="ico" id="shIco"></div>
+      <div><div class="cat" id="shCat"></div><h2 id="shName"></h2><div class="tagline" id="shTag"></div></div>
+    </div>
+    <div class="sh-body" id="shBody"></div>
+    <div class="sh-foot" id="shFoot"></div>
+  </div>
+</div>
+
 <a class="float" aria-label="WhatsApp" data-wa="Hola LV Studio, quiero información sobre sus apps.">
   <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
@@ -181,23 +219,74 @@ const WHATSAPP = "573187179215";
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
 
 // ===== CATÁLOGO (edita aquí para agregar o cambiar apps) =====
-// estado: "venta" | "pronto"   ·   compra: enlace de Hotmart o "" (entonces compra por WhatsApp)
+// estado: "venta" | "pronto" · compra: enlace de Hotmart o "" (compra por WhatsApp)
+// tag: frase corta · para: para quién es · inc: qué incluye · ven: ventajas · act: cómo se activa
 const APPS = [
-  {n:"MiCita", cat:"negocios", ico:"📅", col:"#F472B6", d:"Agenda de citas, clientes y caja para uñas, cejas, peluquería y estética.", p:"$49.900", a:"$79.900", free:"Prueba 7 días", app:"https://luisvanegas15-wq.github.io/Mi-Cita/", compra:"https://pay.hotmart.com/S108502206I", estado:"venta"},
-  {n:"MiCita Salón", cat:"negocios", ico:"💇‍♀️", col:"#C084FC", d:"Para salones con varios profesionales: agenda por persona, comisiones y caja.", p:"$89.900", free:"Prueba 7 días", app:"https://luisvanegas15-wq.github.io/Mi-Cita-Salon/", compra:"https://pay.hotmart.com/F108502639Q", estado:"venta"},
-  {n:"MiCita Barber", cat:"negocios", ico:"💈", col:"#F59E0B", d:"Hecha para barberías: corte, barba y cejas, venta de bebidas y zona de espera.", p:"$99.900", free:"Prueba 7 días", app:"https://luisvanegas15-wq.github.io/Mi-Cita-Barber/", compra:"https://pay.hotmart.com/B108502943T", estado:"venta"},
-  {n:"PublicaLV", cat:"negocios", ico:"🗓️", col:"#38BDF8", d:"Calendario de contenido para emprendedores: ideas, estados de cada post y vista previa del feed.", p:"$29.900", per:"/año", free:"Prueba 7 días", app:"https://publicalv.pages.dev", compra:"", estado:"venta"},
-  {n:"Respira", cat:"finanzas", ico:"🌿", col:"#34D399", d:"Sal de deudas: qué pagar primero, en qué mes quedas libre y cuánto ahorras con tu prima.", p:"$39.900", a:"$59.900", free:"Demo gratis", app:"https://luisvanegas15-wq.github.io/Respira/", compra:"", estado:"venta"},
-  {n:"Respira Pro", cat:"finanzas", ico:"💰", col:"#10B981", d:"Todas tus finanzas: gastos, presupuesto con semáforo, pagos fijos, metas, deudas y patrimonio.", p:"$39.900", a:"$49.900", free:"Prueba gratis", app:"https://respira-pro.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
-  {n:"Refugio", cat:"bienestar", ico:"🫶", col:"#A78BFA", d:"Autoayuda en salud mental: ansiedad, pánico, duelo y botón SOS con ejercicios guiados.", p:"$29.900", a:"$39.900", free:"Prueba 7 días", app:"https://luisvanegas15-wq.github.io/Refugio/", compra:"https://pay.hotmart.com/W108491961V", estado:"venta"},
-  {n:"Consulta LV", cat:"bienestar", ico:"🩺", col:"#2DD4BF", d:"Para psicólogos: agenda, página de reservas y pacientes, con datos protegidos.", p:"$39.000", per:"/mes", free:"14 días gratis", app:"https://luisvanegas15-wq.github.io/Consulta-LV/", compra:"", estado:"venta"},
-  {n:"PsicoLV", cat:"estudio", ico:"🧠", col:"#F472B6", d:"Estudia psicología: 201 términos, quiz de 10 preguntas y tarjetas que repasan lo que fallas.", p:"$29.900", per:"/año", free:"Prueba 7 días", app:"https://psicolv.luisvanegas15.workers.dev", compra:"", estado:"venta"},
-  {n:"Estudio LV", cat:"estudio", ico:"🎓", col:"#60A5FA", d:"Organiza tu semestre: materias, entregas, horario, calculadora de notas y modo enfoque.", p:"$19.900", a:"$29.900", free:"Prueba gratis", app:"https://luisvanegas15-wq.github.io/Estudio-LV/", compra:"", estado:"venta"},
-  {n:"Academia IA", cat:"estudio", ico:"🤖", col:"#818CF8", d:"Aprende a usar Claude y otras IA: cursos básico, intermedio y avanzado con certificado.", p:"$39.900", free:"Lecciones gratis", app:"https://academia-ia-2mo.pages.dev", compra:"https://pay.hotmart.com/L108621024H?off=vjlrc1rh", estado:"venta", nuevo:true},
-  {n:"PlanFuerte", cat:"salud", ico:"💪", col:"#FB923C", d:"Tu entrenador en el celular: plan de gym o casa, 42 ejercicios animados y nutrición colombiana.", p:"$29.900", a:"$39.900", free:"Prueba 3 días", app:"https://luisvanegas15-wq.github.io/Plan-Fuerte/", compra:"https://pay.hotmart.com/D108492190R", estado:"venta"},
+  {n:"MiCita", cat:"negocios", ico:"📅", col:"#F472B6", d:"Agenda de citas, clientes y caja para uñas, cejas, peluquería y estética.",
+   tag:"Tu negocio de belleza organizado en el celular", para:"Manicuristas, cejistas, peluqueras y estéticas que trabajan solas y llevan la agenda en un cuaderno o en WhatsApp.",
+   inc:["Agenda de citas por día y hora","Registro de clientes y su historial","Caja: lo que entra cada día","Servicios con precio"],
+   ven:["Se instala como app","Licencia de por vida"], p:"$49.900", a:"$79.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://luisvanegas15-wq.github.io/Mi-Cita/", compra:"https://pay.hotmart.com/S108502206I", estado:"venta"},
+  {n:"MiCita Salón", cat:"negocios", ico:"💇‍♀️", col:"#C084FC", d:"Para salones con varios profesionales: agenda por persona, comisiones y caja.",
+   tag:"Todo tu salón en una sola app", para:"Salones de belleza con varias profesionales que necesitan saber quién atiende a quién y cuánto se le paga a cada una.",
+   inc:["Agenda por profesional","Comisiones de cada profesional","Caja del salón","Clientes y servicios"],
+   ven:["Se instala como app","Licencia de por vida"], p:"$89.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://luisvanegas15-wq.github.io/Mi-Cita-Salon/", compra:"https://pay.hotmart.com/F108502639Q", estado:"venta"},
+  {n:"MiCita Barber", cat:"negocios", ico:"💈", col:"#F59E0B", d:"Hecha para barberías: corte, barba y cejas, venta de bebidas y zona de espera.",
+   tag:"La app de las barberías", para:"Barberías que quieren organizar turnos, controlar la caja y vender más mientras el cliente espera.",
+   inc:["Servicios de barbería: corte, barba, cejas y corte con barba","Agenda y turnos","Venta de bebidas","Zona de espera con billar y videojuegos","Caja del día"],
+   ven:["Se instala como app","Licencia de por vida"], p:"$99.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://luisvanegas15-wq.github.io/Mi-Cita-Barber/", compra:"https://pay.hotmart.com/B108502943T", estado:"venta"},
+  {n:"PublicaLV", cat:"negocios", ico:"🗓️", col:"#38BDF8", d:"Calendario de contenido para emprendedores: ideas, estados de cada post y vista previa del feed.",
+   tag:"Planea, organiza y publica con constancia", para:"Emprendedores, negocios pequeños y creadores que publican «cuando se acuerdan» y quieren un plan mensual simple.",
+   inc:["Calendario mensual con el estado de cada publicación: idea, diseño, aprobado, programado y publicado","Banco de ideas por objetivo: educar, vender y entretener","Una o varias redes por publicación","Vista previa del feed de Instagram","Indicadores: meta semanal, constancia, seguidores y mensajes","Copia de seguridad"],
+   ven:["Celular, tablet o computador","Se instala como app","Todo en español"], p:"$29.900", per:"/año", free:"Prueba 7 días", act:"Al comprar recibes un código de activación anual (un dispositivo por código).",
+   app:"https://publicalv.pages.dev", compra:"", estado:"venta"},
+  {n:"Respira", cat:"finanzas", ico:"🌿", col:"#34D399", d:"Sal de deudas: qué pagar primero, en qué mes quedas libre y cuánto ahorras con tu prima.",
+   tag:"La app para salir de deudas", para:"Personas con tarjetas, créditos o préstamos que no saben por dónde empezar a pagar.",
+   inc:["Plan bola de nieve o avalancha con fecha exacta de libertad","Cronograma y gráfica mes a mes, y plan por quincena","Simulador de prima y cesantías, y calculadora de compra de cartera","Tarjetas en pesos, dólares y euros","Estado de cuenta en PDF y Excel","Gasto emocional y «Respira 1 minuto»","Perfiles con PIN para usarla en pareja o en familia"],
+   ven:["Funciona sin internet","No pide claves del banco","Tus datos quedan en tu dispositivo","Pago único"], p:"$39.900", a:"$59.900", free:"Demo gratis", act:"Al comprar recibes tu enlace de activación ligado a tu correo.",
+   app:"https://luisvanegas15-wq.github.io/Respira/", compra:"", estado:"venta"},
+  {n:"Respira Pro", cat:"finanzas", ico:"💰", col:"#10B981", d:"Todas tus finanzas: gastos, presupuesto con semáforo, pagos fijos, metas, deudas y patrimonio.",
+   tag:"Todo tu dinero en una sola app", para:"Quien siente que la plata se le va sin saber en qué, se le pasan los pagos o quiere empezar a ahorrar.",
+   inc:["Gastos e ingresos por categoría y cuenta (Efectivo, Nequi, Daviplata, Bancolombia…)","Gráfico de en qué se va tu plata y comparación con el mes anterior","Presupuesto mensual con semáforo","Pagos fijos con avisos","Plan para salir de deudas: Avalancha o Bola de nieve","Metas de ahorro y patrimonio neto","Copia de seguridad y descarga en Excel"],
+   ven:["Funciona sin internet","Hecha para Colombia","Tus datos quedan en tu celular","Pago único"], p:"$39.900", a:"$49.900", free:"Prueba gratis", act:"Al comprar recibes tu enlace de activación personal por WhatsApp.",
+   app:"https://respira-pro.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
+  {n:"Refugio", cat:"bienestar", ico:"🫶", col:"#A78BFA", d:"Autoayuda en salud mental: ansiedad, pánico, duelo y botón SOS con ejercicios guiados.",
+   tag:"Un refugio para tus días difíciles", para:"Personas que quieren herramientas prácticas para manejar la ansiedad, los ataques de pánico o un duelo.",
+   inc:["Herramientas para ansiedad y ataques de pánico","Acompañamiento en el duelo","Contenido sobre TDAH","Botón SOS con ejercicios guiados","Líneas de ayuda de Colombia"],
+   ven:["Se instala como app","Licencia de por vida","No reemplaza la atención profesional"], p:"$29.900", a:"$39.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://luisvanegas15-wq.github.io/Refugio/", compra:"https://pay.hotmart.com/W108491961V", estado:"venta"},
+  {n:"Consulta LV", cat:"bienestar", ico:"🩺", col:"#2DD4BF", d:"Para psicólogos: agenda, página de reservas y pacientes, con datos protegidos.",
+   tag:"Tu consultorio en línea", para:"Psicólogos independientes que quieren que sus pacientes reserven solos y tener la agenda organizada.",
+   inc:["Agenda de citas","Página de reservas para tus pacientes","Registro de pacientes","Datos protegidos en servidor seguro"],
+   ven:["Pensada para Colombia (habeas data)","Celular y computador"], p:"$39.000", per:"/mes", free:"14 días gratis", act:"Eliges tu plan (mensual $39.000, semestral $199.000 o anual $349.000), pagas por Nequi o Bancolombia y se activa desde la app.",
+   app:"https://luisvanegas15-wq.github.io/Consulta-LV/", compra:"", estado:"venta"},
+  {n:"PsicoLV", cat:"estudio", ico:"🧠", col:"#F472B6", d:"Estudia psicología: 201 términos, quiz de 10 preguntas y tarjetas que repasan lo que fallas.",
+   tag:"Estudia psicología desde el celular", para:"Estudiantes de psicología (UNAD y otras universidades) que preparan parciales, quices o exámenes de grado.",
+   inc:["201 términos en 6 áreas","Término del día y glosario con búsqueda","Quiz de 10 preguntas por área o mezclado","Tarjetas de repaso: lo que fallas vuelve a salir","Progreso y días seguidos","Agrega tus propias áreas y términos","Quiz, resúmenes y tarjetas en PDF"],
+   ven:["Creada por un estudiante de psicología"], p:"$29.900", per:"/año", free:"Prueba 7 días", act:"Al comprar recibes un código anual (un celular por código).",
+   app:"https://psicolv.luisvanegas15.workers.dev", compra:"", estado:"venta"},
+  {n:"Estudio LV", cat:"estudio", ico:"🎓", col:"#60A5FA", d:"Organiza tu semestre: materias, entregas, horario, calculadora de notas y modo enfoque.",
+   tag:"Tu semestre en un solo lugar", para:"Universitarios, estudiantes virtuales (UNAD y otras), técnicos, tecnólogos y bachilleres.",
+   inc:["Materias con colores y docente","Entregas con aviso: hoy, mañana o vencida","Horario semanal con enlace a la clase virtual","Calculadora: cuánto necesitas para aprobar","Modo Enfoque (Pomodoro) con minutos por materia","Copia de seguridad"],
+   ven:["Funciona sin internet","Tus datos quedan en tu celular","Pago único"], p:"$19.900", a:"$29.900", free:"Prueba gratis", act:"Al comprar recibes tu enlace de activación personal por WhatsApp.",
+   app:"https://luisvanegas15-wq.github.io/Estudio-LV/", compra:"", estado:"venta"},
+  {n:"Academia IA", cat:"estudio", ico:"🤖", col:"#818CF8", d:"Aprende a usar Claude y otras IA: cursos básico, intermedio y avanzado con certificado.",
+   tag:"Aprende IA desde cero hasta avanzado", para:"Personas, emprendedores y profesionales que quieren usar la inteligencia artificial en su trabajo y su día a día.",
+   inc:["Cursos nivel básico, intermedio y avanzado","Certificado dentro de la app","Gratis: IA desde cero, Reto 7 días y la primera lección de cada curso","Tu avance sincronizado en tus dispositivos"],
+   ven:["Pago único","Acceso de por vida"], p:"$39.900", free:"Lecciones gratis", act:"Activación automática: entras con el correo de tu compra y un código que te llega al correo.",
+   app:"https://academia-ia-2mo.pages.dev", compra:"https://pay.hotmart.com/L108621024H?off=vjlrc1rh", estado:"venta", nuevo:true},
+  {n:"PlanFuerte", cat:"salud", ico:"💪", col:"#FB923C", d:"Tu entrenador en el celular: plan de gym o casa, 42 ejercicios animados y nutrición colombiana.",
+   tag:"Tu entrenador personal en el celular", para:"Hombres y mujeres que entrenan o quieren empezar, en gimnasio o en casa.",
+   inc:["Plan según tu objetivo, nivel, días y equipo","42 ejercicios con animación, pasos y errores comunes","Programa de 12 semanas","Nutrición: calorías, proteína y menú con comida colombiana","Registro de kilos, récords y tarjeta de progreso"],
+   ven:["Funciona sin internet","En casa o en gimnasio","Pago único"], p:"$29.900", a:"$39.900", free:"Prueba 3 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://luisvanegas15-wq.github.io/Plan-Fuerte/", compra:"https://pay.hotmart.com/D108492190R", estado:"venta"},
 
-  {n:"Praxis Clínica + Praxi", cat:"bienestar", ico:"📋", col:"#4E7A5A", d:"Guía clínica TCC e historia clínica para psicólogos, con Praxi, tu asistente IA de sesiones.", estado:"pronto"},
-  {n:"Rumbo", cat:"bienestar", ico:"🧭", col:"#FBBF24", d:"Organiza tu vida y tus hábitos en 3 minutos al día, cuidando tu bienestar.", estado:"pronto"},
+  {n:"Praxis Clínica + Praxi", cat:"bienestar", ico:"📋", col:"#4E7A5A", d:"Guía clínica TCC e historia clínica para psicólogos, con Praxi, tu asistente IA de sesiones.",
+   tag:"Tu consulta TCC, guiada paso a paso", para:"Psicólogos clínicos en Colombia.", inc:["Qué preguntar, qué test aplicar y cómo seguir el tratamiento","Historia clínica y notas de evolución","Praxi: tu asistente IA que te arma la sesión"], estado:"pronto"},
+  {n:"Rumbo", cat:"bienestar", ico:"🧭", col:"#FBBF24", d:"Organiza tu vida y tus hábitos en 3 minutos al día, cuidando tu bienestar.",
+   tag:"Dale rumbo a tu día", para:"Personas que sienten que los días se les van sin avanzar en lo importante.", inc:["Ritual de la mañana y cierre del día","Hábitos con rachas","Planificador semanal, metas y sueños","Bienestar: ánimo y respiración guiada"], estado:"pronto"},
   {n:"Parquea LV", cat:"negocios", ico:"🅿️", col:"#94A3B8", d:"Administra tu parqueadero: motos, carros y bicicletas, tarifas, recibos y caja.", estado:"pronto"},
   {n:"Conduce LV", cat:"negocios", ico:"🚗", col:"#F87171", d:"Para conductores de plataformas: ¿vale la pena la carrera? y tu ganancia real del día.", estado:"pronto"},
   {n:"App de renta", cat:"finanzas", ico:"🧾", col:"#FCD34D", d:"Prepara tu declaración de renta de persona natural en Colombia, paso a paso.", estado:"pronto"},
@@ -208,6 +297,9 @@ const APPS = [
 ];
 
 const CATS = [["todas","Todas"],["negocios","Negocios"],["finanzas","Finanzas"],["bienestar","Psicología y bienestar"],["estudio","Estudio y productividad"],["salud","Salud y deporte"],["otros","Otros"]];
+const nombreCat = k => (CATS.find(c => c[0] === k) || ["",""])[1];
+const linkCompra = a => a.compra || wa("Hola LV Studio, quiero comprar " + a.n + " (" + a.p + (a.per || "") + "). ¿Cómo pago por Nequi o Bancolombia?");
+const precioHTML = a => '<div class="price"><b>' + a.p + '</b>' + (a.per ? '<small>' + a.per + '</small>' : '') + (a.a ? '<s>' + a.a + '</s>' : '') + (a.per ? '' : '<small>pago único</small>') + '</div>';
 let catSel = "todas";
 
 function pintarFiltros(){
@@ -222,34 +314,63 @@ function pintarFiltros(){
 
 function pintarApps(){
   const g = document.getElementById("grid"); g.innerHTML = "";
-  const lista = APPS.filter(a => catSel === "todas" || a.cat === catSel)
-                    .sort((x,y) => (x.estado === "pronto") - (y.estado === "pronto"));
-  lista.forEach(a => {
-    const nombreCat = (CATS.find(c => c[0] === a.cat) || ["",""])[1];
+  APPS.filter(a => catSel === "todas" || a.cat === catSel)
+      .sort((x,y) => (x.estado === "pronto") - (y.estado === "pronto"))
+      .forEach(a => {
     const el = document.createElement("article");
     el.className = "app" + (a.estado === "pronto" ? " soon" : "");
     let badge = "";
     if (a.estado === "pronto") badge = '<span class="badge b-soon">Próximamente</span>';
     else if (a.nuevo) badge = '<span class="badge b-new">Nuevo</span>';
     else if (a.free) badge = '<span class="badge b-free">' + a.free + '</span>';
-
-    let precio = "", botones = "";
-    if (a.estado === "venta") {
-      precio = '<div class="price"><b>' + a.p + '</b>' + (a.per ? '<small>' + a.per + '</small>' : '') + (a.a ? '<s>' + a.a + '</s>' : '') + '<small>' + (a.per ? '' : 'pago único') + '</small></div>';
-      const compra = a.compra || wa("Hola LV Studio, quiero comprar " + a.n + " (" + a.p + "). ¿Cómo pago por Nequi o Bancolombia?");
-      botones = '<div class="acts">' +
-        '<a class="btn btn-o btn-s" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a>' +
-        '<a class="btn btn-g btn-s" href="' + compra + '" target="_blank" rel="noopener">Comprar</a></div>';
-    } else {
-      botones = '<div class="acts"><a class="btn btn-o btn-s" href="' + wa("Hola LV Studio, avísame cuando salga " + a.n + ".") + '" target="_blank" rel="noopener">Avísame cuando salga</a></div>';
-    }
+    const botones = a.estado === "venta"
+      ? '<div class="acts"><button class="btn btn-o btn-s" type="button">Ver detalles</button><a class="btn btn-g btn-s buy" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar</a></div>'
+      : '<div class="acts"><button class="btn btn-o btn-s" type="button">Ver detalles</button></div>';
     el.innerHTML = badge +
       '<div class="top"><div class="ico" style="background:' + a.col + '22">' + a.ico + '</div>' +
-      '<div><div class="cat">' + nombreCat + '</div><h3>' + a.n + '</h3></div></div>' +
-      '<p>' + a.d + '</p>' + precio + botones;
+      '<div><div class="cat">' + nombreCat(a.cat) + '</div><h3>' + a.n + '</h3></div></div>' +
+      '<p>' + a.d + '</p>' + (a.estado === "venta" ? precioHTML(a) : '') + botones;
+    el.addEventListener("click", e => { if (e.target.closest(".buy")) return; abrirFicha(a); });
     g.appendChild(el);
   });
 }
+
+// ===== FICHA =====
+const ov = document.getElementById("ov");
+function abrirFicha(a){
+  document.getElementById("shIco").textContent = a.ico;
+  document.getElementById("shIco").style.background = a.col + "22";
+  document.getElementById("shCat").textContent = nombreCat(a.cat);
+  document.getElementById("shName").textContent = a.n;
+  document.getElementById("shTag").textContent = a.tag || a.d;
+
+  let h = "";
+  h += '<div><h4>Qué es</h4><p>' + a.d + '</p></div>';
+  if (a.para) h += '<div><h4>Para quién es</h4><p>' + a.para + '</p></div>';
+  if (a.inc && a.inc.length) h += '<div><h4>Qué incluye</h4><ul class="feat">' + a.inc.map(i => '<li>' + i + '</li>').join("") + '</ul></div>';
+  if (a.ven && a.ven.length) h += '<div><h4>Ventajas</h4><div class="chips">' + a.ven.map(v => '<span>' + v + '</span>').join("") + '</div></div>';
+  if (a.estado === "venta") {
+    h += '<div class="pbox"><h4>Precio</h4>' + precioHTML(a) +
+      (a.free ? '<small class="how">🎁 ' + a.free + ' antes de comprar.</small>' : '') +
+      (a.act ? '<small class="how">🔑 ' + a.act + '</small>' : '') +
+      '<small class="how">💳 ' + (a.compra ? 'Paga en Hotmart (tarjeta, PSE, Efecty) o por Nequi/Bancolombia por WhatsApp.' : 'Paga por Nequi o Bancolombia escribiéndonos por WhatsApp.') + '</small></div>';
+  } else {
+    h += '<div class="pbox"><h4>Estado</h4><p>Estamos terminando esta app. Escríbenos y te avisamos apenas salga, con precio de lanzamiento.</p></div>';
+  }
+  document.getElementById("shBody").innerHTML = h;
+
+  document.getElementById("shFoot").innerHTML = a.estado === "venta"
+    ? '<a class="btn btn-o" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a><a class="btn btn-g" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar ' + a.p + '</a>'
+    : '<a class="btn btn-a" href="' + wa("Hola LV Studio, avísame cuando salga " + a.n + ".") + '" target="_blank" rel="noopener">Avísame cuando salga</a>';
+
+  ov.classList.add("on"); ov.setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+  ov.querySelector(".sheet").scrollTop = 0;
+}
+function cerrarFicha(){ ov.classList.remove("on"); ov.setAttribute("aria-hidden","true"); document.body.classList.remove("lock"); }
+document.getElementById("shClose").onclick = cerrarFicha;
+ov.addEventListener("click", e => { if (e.target === ov) cerrarFicha(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFicha(); });
 
 document.getElementById("nDisp").textContent = APPS.filter(a => a.estado === "venta").length;
 document.getElementById("nSoon").textContent = APPS.filter(a => a.estado === "pronto").length;
