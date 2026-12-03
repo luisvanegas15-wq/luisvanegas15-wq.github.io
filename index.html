@@ -144,6 +144,73 @@ footer a{color:var(--txt);font-weight:600}
 .shotwrap{display:flex;justify-content:center;background:linear-gradient(180deg,#EEF2FA,#F8FAFD);border-radius:20px;padding:20px 0}
 .shotwrap img{width:220px;border-radius:26px;border:6px solid #13213F;box-shadow:0 16px 40px rgba(19,33,63,.25);display:block}
 .shotwrap small{display:block;text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
+
+/* ===== Secciones nuevas ===== */
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--vio);text-transform:uppercase;margin-bottom:8px}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about h2{font-size:clamp(30px,4.6vw,44px);line-height:1.15}
+.about h2 span{color:var(--vio)}
+.about p{color:#334155;font-size:17px;margin-top:14px}
+.about .sign{margin-top:18px;font-size:14px;color:var(--mut)}
+.about .sign b{color:var(--txt)}
+.mission{background:var(--txt);color:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 50px rgba(19,33,63,.25)}
+.mission h3{font-size:14px;letter-spacing:2px;color:#FDE68A;text-transform:uppercase}
+.mission p{color:#E2E8F5;font-size:17px;margin:0}
+.mission .m{border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+@media(max-width:960px){.pillars{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pillars{grid-template-columns:1fr}}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 6px 20px rgba(19,33,63,.05)}
+.pl .pi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:12px}
+.pl b{display:block;font-size:17px;margin-bottom:4px}
+.pl p{color:var(--mut);font-size:14px}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.segs{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.segs{grid-template-columns:1fr}}
+.seg{border-radius:24px;padding:24px;color:#fff;cursor:pointer;border:none;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:8px;min-height:210px;transition:transform .15s}
+.seg:hover{transform:translateY(-3px)}
+.seg .se{font-size:34px}
+.seg b{font-size:20px;line-height:1.2}
+.seg span{font-size:14px;opacity:.92;flex:1}
+.seg i{font-style:normal;font-weight:700;font-size:14px;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;align-self:flex-start}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.why{grid-template-columns:1fr}}
+.w{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.w .wi{font-size:26px;flex:none;width:46px;height:46px;border-radius:14px;background:#F1F5F9;display:grid;place-items:center}
+.w b{display:block;font-size:16px}
+.w p{color:var(--mut);font-size:14px}
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:860px){.diff{grid-template-columns:1fr}}
+.dcard{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px 18px}
+.dcard b{display:block;font-size:16px;color:#fff}
+.dcard p{font-size:14px;color:#EDE9FE;margin:4px 0 0}
+.vs{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;margin-top:26px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(19,33,63,.08);font-size:15px}
+.vs th,.vs td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.vs th{background:#F8FAFD;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
+.vs th.lv{background:#EEF0FF;color:var(--vio)}
+.vs td.lv{background:#F7F7FF;font-weight:700;color:var(--txt)}
+.vs tr:last-child td{border-bottom:none}
+.vs-wrap{overflow-x:auto}
+.vs-note{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.trust{grid-template-columns:1fr 1fr}}
+.tr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.tr .ti{font-size:30px}
+.tr b{display:block;font-size:15px;margin-top:6px}
+.tr p{color:var(--mut);font-size:13px}
+.finalcta{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;border-radius:30px;padding:44px 30px;text-align:center;box-shadow:0 20px 50px rgba(22,163,74,.3)}
+.finalcta h2{font-size:clamp(28px,5vw,44px);line-height:1.15}
+.finalcta p{color:#ECFDF5;margin:10px auto 22px;max-width:600px}
+.finalcta .btn{background:#fff;color:#166534}
+.finalcta .btn-ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+.fgrid h5{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--txt);margin-bottom:10px}
+.fgrid a{display:block;color:var(--mut);font-weight:500;margin-bottom:6px}
+.fgrid a:hover{color:var(--txt)}
+.fbottom{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
@@ -154,25 +221,77 @@ footer a{color:var(--txt);font-weight:600}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
       <span>LV STUDIO<small>APPS</small></span>
     </a>
-    <div class="links"><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
+    <div class="links"><a href="#nosotros">Nosotros</a><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a></div>
     <a class="btn btn-g btn-s" data-wa="Hola LV Studio, quiero información sobre sus apps.">WhatsApp</a>
   </div>
 </nav>
 
 <header class="hero wrap">
-  <span class="pill">Hecho en Colombia · Pago único · Funciona en tu celular</span>
-  <h1>Una app para<br><span>cada necesidad</span></h1>
-  <p>Tecnología que simplifica tu vida: apps para tu negocio, tus finanzas, tu estudio y tu bienestar. Sin mensualidades y con prueba gratis.</p>
+  <span class="pill">Hecho en Colombia · Pago único · Prueba gratis</span>
+  <h1>Tecnología que <span>simplifica</span><br>tu vida y tu negocio</h1>
+  <p>Apps para tu negocio, tus finanzas, tu estudio y tu bienestar, y páginas web con agenda de citas. Sin mensualidades, en español y pensadas para Colombia.</p>
   <div class="cta">
-    <a href="#apps" class="btn btn-g">Ver todas las apps</a>
+    <a href="#apps" class="btn btn-g">Ver las apps</a>
     <a href="#webs" class="btn btn-o">Quiero mi página web</a>
   </div>
   <div class="stats">
     <div><b id="nDisp">0</b><small>apps disponibles</small></div>
     <div><b id="nSoon">0</b><small>en camino</small></div>
+    <div><b>1 pago</b><small>sin mensualidades</small></div>
     <div><b>7 días</b><small>de garantía en Hotmart</small></div>
   </div>
 </header>
+
+<section id="nosotros">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <span class="eyebrow">Sobre LV Studio</span>
+        <h2>Creamos apps útiles, <span>sin complicaciones</span> y al alcance de todos</h2>
+        <p>LV Studio es un estudio colombiano que crea herramientas digitales para resolver problemas reales del día a día: organizar la agenda de un negocio, salir de deudas, estudiar mejor, cuidar la salud mental o tener presencia en internet.</p>
+        <p>Cada app se prueba gratis, se instala en tu celular en segundos y se paga una sola vez. Sin contratos, sin letra pequeña y con soporte directo por WhatsApp.</p>
+        <div class="sign">Creado por <b>Luis Vanegas</b>, estudiante de psicología y desarrollador de LV Studio.</div>
+      </div>
+      <div class="mission">
+        <div><h3>Nuestro objetivo</h3><p>Que cualquier persona o pequeño negocio en Colombia pueda usar tecnología profesional sin pagar mensualidades caras ni saber de programación.</p></div>
+        <div class="m"><h3>Lo que ofrecen nuestras apps</h3><p>Orden, ahorro de tiempo y tranquilidad: tu agenda, tu dinero, tus estudios y tu bienestar en un solo lugar, en tu celular.</p></div>
+        <div class="m"><h3>Por qué la gente las compra</h3><p>Porque las prueban antes de pagar, las pagan una sola vez y funcionan como necesitan en Colombia: pesos, Nequi, festivos y WhatsApp.</p></div>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pl"><div class="pi" style="background:#DCFCE7">💸</div><b>Pago único</b><p>Pagas una vez y la app es tuya. Nada de cobros cada mes.</p></div>
+      <div class="pl"><div class="pi" style="background:#FEF3C7">🇨🇴</div><b>Hechas para Colombia</b><p>Pesos sin decimales, Nequi, Daviplata, prima, cesantías y festivos.</p></div>
+      <div class="pl"><div class="pi" style="background:#EDE9FE">🔒</div><b>Tus datos, tuyos</b><p>En la mayoría de apps tu información queda solo en tu celular.</p></div>
+      <div class="pl"><div class="pi" style="background:#DBEAFE">💬</div><b>Soporte humano</b><p>Te ayudamos por WhatsApp a instalar, activar y usar tu app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="para-quien" style="padding-top:20px">
+  <div class="wrap">
+    <div class="st"><span class="eyebrow">Para quién es</span><h2>Encuentra la app <span>para ti</span></h2><p>Toca tu perfil y te mostramos las apps que te sirven.</p></div>
+    <div class="segs">
+      <button class="seg" type="button" data-go="negocios" style="background:linear-gradient(135deg,#EC4899,#F472B6)"><span class="se">💈</span><b>Tengo un negocio</b><span>Barberías, salones, uñas, parqueaderos, conductores y emprendedores.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="bienestar" style="background:linear-gradient(135deg,#0F766E,#2DD4BF)"><span class="se">🧠</span><b>Psicología y bienestar</b><span>Para psicólogos y para quien quiere cuidar su salud mental.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="finanzas" style="background:linear-gradient(135deg,#15803D,#34D399)"><span class="se">💰</span><b>Quiero ordenar mi dinero</b><span>Gastos, presupuesto, ahorro y un plan real para salir de deudas.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="estudio" style="background:linear-gradient(135deg,#4F46E5,#818CF8)"><span class="se">🎓</span><b>Estudio y aprendo</b><span>Organiza tu semestre, repasa psicología y aprende inteligencia artificial.</span><i>Ver apps →</i></button>
+    </div>
+  </div>
+</section>
+
+<section id="porque" style="padding-top:20px">
+  <div class="wrap">
+    <div class="st"><span class="eyebrow">Por qué elegirnos</span><h2>Lo que hace diferentes <span>nuestras apps</span></h2></div>
+    <div class="why">
+      <div class="w"><div class="wi">🎁</div><div><b>Pruébala antes de pagar</b><p>Casi todas tienen prueba gratis o demo para que veas si te sirve.</p></div></div>
+      <div class="w"><div class="wi">📲</div><div><b>Sin tiendas ni descargas pesadas</b><p>Se instala desde el navegador como una app, en iPhone, Android o computador.</p></div></div>
+      <div class="w"><div class="wi">📶</div><div><b>Muchas funcionan sin internet</b><p>Úsalas donde estés, aunque no tengas datos.</p></div></div>
+      <div class="w"><div class="wi">✨</div><div><b>Diseño simple y en español</b><p>Hechas para usarse sin manual: abres, tocas y listo.</p></div></div>
+      <div class="w"><div class="wi">💳</div><div><b>Pagas como quieras</b><p>Hotmart (tarjeta, PSE, Efecty) o Nequi y Bancolombia.</p></div></div>
+      <div class="w"><div class="wi">🤝</div><div><b>Acompañamiento real</b><p>Una persona te responde por WhatsApp, no un robot.</p></div></div>
+    </div>
+  </div>
+</section>
 
 <section id="apps">
   <div class="wrap">
@@ -202,23 +321,38 @@ footer a{color:var(--txt);font-weight:600}
 
 <section id="webs">
   <div class="wrap">
-    <div class="webs">
+    <div class="webs" style="grid-template-columns:1fr">
       <div>
-        <span class="pill">NUEVO SERVICIO</span>
-        <h2 style="margin-top:14px">Tu página web <span>con agenda de citas</span></h2>
-        <p>Dominio propio, diseño para celular, botón de WhatsApp y reservas en línea. Elige pago único o mensual con cambios incluidos.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a href="https://luisvanegas15-wq.github.io/lv-studio-web/" class="btn btn-a">Ver planes y demos</a>
+        <span class="pill">SERVICIO · PÁGINAS WEB</span>
+        <h2 style="margin-top:14px">Tu página web profesional <span>con agenda de citas</span></h2>
+        <p>Te creamos una página moderna, pensada para celular, con tu propio dominio y un botón directo a tu WhatsApp. Si tu negocio trabaja con citas, tus clientes podrán reservar solos, a cualquier hora.</p>
+        <div class="diff">
+          <div class="dcard"><b>🌐 Dominio propio incluido</b><p>tunegocio.com, a tu nombre. Nada de enlaces gratuitos que se ven poco serios.</p></div>
+          <div class="dcard"><b>📅 Agenda de citas propia</b><p>Tus clientes reservan solos y tú administras todo desde un panel privado.</p></div>
+          <div class="dcard"><b>⚡ Lista en 3 a 10 días</b><p>Según el plan, desde que recibimos tu material completo.</p></div>
+          <div class="dcard"><b>💰 Precio justo</b><p>Desde $350.000, muy por debajo de lo que cobra una agencia por una landing page.</p></div>
+          <div class="dcard"><b>🔁 Pago único o mensual</b><p>Paga una vez, o paga mensual con cambios de textos, fotos y precios incluidos.</p></div>
+          <div class="dcard"><b>🧩 Conectada con nuestras apps</b><p>La podemos integrar con MiCita o Consulta LV para manejar tu negocio completo.</p></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+          <a href="https://luisvanegas15-wq.github.io/lv-studio-web/" class="btn btn-a">Ver planes y demos reales</a>
           <a class="btn btn-o" data-wa="Hola LV Studio, quiero una página web para mi negocio.">Cotizar por WhatsApp</a>
         </div>
       </div>
-      <ul>
-        <li>Presencia<span>$350.000</span></li>
-        <li>Negocio<span>$650.000</span></li>
-        <li>Pro con agenda<span>$1.200.000</span></li>
-        <li class="mes">Mensual con cambios<span>desde $49.900/mes</span></li>
-      </ul>
     </div>
+    <div class="vs-wrap">
+      <table class="vs">
+        <thead><tr><th></th><th>Agencia tradicional</th><th>Plataforma de reservas</th><th class="lv">LV Studio</th></tr></thead>
+        <tbody>
+          <tr><td>Precio</td><td>$1.500.000 – $3.000.000 por una landing</td><td>Desde $29.900 cada mes, para siempre</td><td class="lv">Desde $350.000 (o $49.900/mes con cambios)</td></tr>
+          <tr><td>Dominio propio</td><td>Normalmente aparte</td><td>No: usas el enlace de la plataforma</td><td class="lv">✓ Incluido</td></tr>
+          <tr><td>Agenda de citas</td><td>Costo adicional</td><td>✓ Sí</td><td class="lv">✓ Sí, en el plan Pro</td></tr>
+          <tr><td>Página web completa</td><td>✓ Sí</td><td>Solo página de reservas</td><td class="lv">✓ Sí</td></tr>
+          <tr><td>Tiempo de entrega</td><td>Varias semanas</td><td>Inmediato, pero genérico</td><td class="lv">3 a 10 días, con tu marca</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="vs-note">Valores de referencia del mercado colombiano consultados en diciembre de 2026. Pueden variar según cada proveedor.</p>
   </div>
 </section>
 
@@ -253,11 +387,40 @@ footer a{color:var(--txt);font-weight:600}
   </div>
 </section>
 
-<footer id="contacto">
+<section id="confianza" style="padding-top:10px">
   <div class="wrap">
-    <div><b style="color:var(--txt)">LV Studio Apps</b><br>Una app para cada necesidad · Colombia</div>
-    <div>WhatsApp: <a data-wa="Hola LV Studio, tengo una pregunta.">318 717 9215</a><br>Instagram: <a href="https://instagram.com/lv.studio.apps" target="_blank" rel="noopener">@lv.studio.apps</a></div>
-    <div>© 2026 LV Studio</div>
+    <div class="st"><span class="eyebrow">Compra con confianza</span><h2>Tu compra está <span>protegida</span></h2></div>
+    <div class="trust">
+      <div class="tr"><div class="ti">🛡️</div><b>Garantía de 7 días</b><p>En todas las compras por Hotmart.</p></div>
+      <div class="tr"><div class="ti">🎁</div><b>Prueba gratis</b><p>Conoce la app antes de pagar.</p></div>
+      <div class="tr"><div class="ti">🔐</div><b>Datos protegidos</b><p>Tratamiento según la Ley 1581 de 2012.</p></div>
+      <div class="tr"><div class="ti">💬</div><b>Soporte por WhatsApp</b><p>Te acompañamos en la instalación.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="finalcta">
+      <h2>¿Listo para simplificar tu vida o tu negocio?</h2>
+      <p>Escríbenos, cuéntanos qué necesitas y te recomendamos la app o el plan ideal para ti. Sin compromiso.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn" data-wa="Hola LV Studio, quiero que me recomienden una app o plan para mí.">Escríbenos por WhatsApp</a>
+        <a href="#apps" class="btn btn-ghost2">Ver todas las apps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap" style="display:block">
+    <div class="fgrid">
+      <div><b style="color:var(--txt);font-size:18px">LV Studio Apps</b><p style="margin-top:6px">Tecnología que simplifica tu vida.<br>Apps y páginas web hechas en Colombia.</p></div>
+      <div><h5>Apps</h5><a href="#apps">Todas las apps</a><a href="#para-quien">Para quién es</a><a href="#ahorro">Ahorra con pago único</a></div>
+      <div><h5>Servicios</h5><a href="https://luisvanegas15-wq.github.io/lv-studio-web/">Páginas web</a><a href="https://luisvanegas15-wq.github.io/lv-studio-web/#portafolio">Demos</a><a href="#faq">Preguntas frecuentes</a></div>
+      <div><h5>Contacto</h5><a data-wa="Hola LV Studio, tengo una pregunta.">WhatsApp 318 717 9215</a><a href="https://instagram.com/lv.studio.apps" target="_blank" rel="noopener">Instagram @lv.studio.apps</a><a href="mailto:lvstudio.apps@gmail.com">lvstudio.apps@gmail.com</a></div>
+    </div>
+    <div class="fbottom"><span>© 2026 LV Studio · Colombia</span><span>Tratamiento de datos conforme a la Ley 1581 de 2012</span></div>
   </div>
 </footer>
 
@@ -367,7 +530,7 @@ const MEDIA = {
 };
 APPS.forEach(a => { const m = MEDIA[a.n]; if (m) { a.img = m[0]; a.shot = m[1]; } });
 const icoHTML = (a, extra) => a.img
-  ? '<div class="ico has-img"' + (extra||'') + '><img src="' + a.img + '" alt="Ícono de ' + a.n + '" loading="lazy"></div>'
+  ? '<div class="ico has-img"' + (extra||'') + '><img src="' + a.img + '" alt="Ícono de ' + a.n + '"></div>'
   : '<div class="ico" style="background:' + a.col + '26"' + (extra||'') + '>' + a.ico + '</div>';
 
 const CATS = [["todas","Todas"],["negocios","Negocios"],["finanzas","Finanzas"],["bienestar","Psicología y bienestar"],["estudio","Estudio y productividad"],["salud","Salud y deporte"],["otros","Otros"]];
@@ -462,6 +625,11 @@ document.getElementById("nSoon").textContent = APPS.filter(a => a.estado === "pr
 pintarFiltros(); pintarApps();
 
 document.querySelectorAll("[data-wa]").forEach(el => { el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; });
+
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+  catSel = b.dataset.go; pintarFiltros(); pintarApps();
+  document.getElementById("apps").scrollIntoView({behavior:"smooth"});
+}));
 </script>
 </body>
 </html>
