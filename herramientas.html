@@ -83,6 +83,11 @@ details.tab summary{cursor:pointer;font-weight:600;color:var(--vio)}
 .tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
 .tbl th,.tbl td{padding:6px 4px;text-align:right;border-bottom:1px solid #E3E8F2}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
+.deuda{background:#F8FAFD;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;position:relative}
+.deuda .x{position:absolute;top:8px;right:10px;border:none;background:none;font-size:20px;color:var(--mut);cursor:pointer}
+.deuda input,.deuda select{padding:10px 12px;font-size:15px}
+.deuda .row2{margin-top:8px}
+.req{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px}
 .note{font-size:12px;color:var(--mut);margin-top:12px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 @media(max-width:520px){.facts{gap:6px}.facts div{padding:10px 4px}.facts b{font-size:14px}.facts small{font-size:10.5px}}
@@ -131,6 +136,7 @@ footer a{color:var(--txt);font-weight:600}
   <button class="tool" data-t="prima"><span class="i" style="background:#FEF3C7">🎁</span><span><b>Calculadora de prima</b><small>Cuánto te toca este diciembre</small></span></button>
   <button class="tool" data-t="liquidacion"><span class="i" style="background:#DCFCE7">📄</span><span><b>Calculadora de liquidación</b><small>Si renuncias o te despiden</small><br><span class="tag">NUEVA</span></span></button>
   <button class="tool" data-t="credito"><span class="i" style="background:#DBEAFE">💳</span><span><b>Calculadora de créditos</b><small>Tu cuota real y la tasa que de verdad pagas</small><br><span class="tag">NUEVA</span></span></button>
+  <button class="tool" data-t="insolvencia"><span class="i" style="background:#FEE2E2">⚖️</span><span><b>¿Puedes acogerte a la insolvencia?</b><small>Revisa si cumples los requisitos de la ley</small><br><span class="tag">NUEVA</span></span></button>
   <button class="tool" data-t="negocio"><span class="i" style="background:#FCE7F3">📈</span><span><b>¿Cuánto gana tu negocio?</b><small>Ganancia real, tu sueldo y punto de equilibrio</small></span></button>
 </div>
 
@@ -199,6 +205,16 @@ footer a{color:var(--txt);font-weight:600}
   <label class="f">Seguros y cargos fijos al mes <small>(opcional)</small></label>
   <input type="text" inputmode="numeric" class="money" id="cSeg" value="0">
   <div class="res" id="cRes"></div>
+</div>
+
+<!-- INSOLVENCIA -->
+<div class="panel" id="p-insolvencia">
+  <h3>⚖️ ¿Puedes acogerte a la insolvencia?</h3>
+  <p class="sub">Insolvencia de persona natural no comerciante (Ley 2445 de 2025). Anota tus deudas y te decimos si cumples los requisitos básicos.</p>
+  <div id="iDeudas"></div>
+  <button type="button" class="btn btn-o" id="iAdd" style="width:100%;margin-top:10px">+ Agregar otra deuda</button>
+  <label class="chk"><input type="checkbox" id="iCom"> Soy comerciante con negocio grande (no pequeño comerciante)</label>
+  <div class="res" id="iRes"></div>
 </div>
 
 <!-- NEGOCIO -->
@@ -429,6 +445,65 @@ function calcCred(){
     '<p class="note">Cálculo con cuota fija (sistema francés). La tasa de usura es la de crédito de consumo y ordinario certificada por la Superfinanciera; cambia cada mes.</p>';
 }
 
+/* ---------- INSOLVENCIA ---------- */
+let deudas = [
+  {a:"Banco", v:"8.000.000", m:"91", p:false},
+  {a:"Tarjeta de crédito", v:"4.000.000", m:"91", p:false},
+  {a:"Cooperativa", v:"6.000.000", m:"0", p:false}
+];
+function pintarDeudas(){
+  document.getElementById("iDeudas").innerHTML = deudas.map((d, k) =>
+    '<div class="deuda"><button type="button" class="x" data-del="' + k + '" aria-label="Quitar">×</button>' +
+    '<b style="font-size:14px">Deuda ' + (k + 1) + '</b>' +
+    '<div class="row2"><input type="text" placeholder="¿Con quién?" data-k="' + k + '" data-f="a" value="' + d.a.replace(/"/g, "") + '">' +
+    '<input type="text" inputmode="numeric" placeholder="Saldo" data-k="' + k + '" data-f="v" value="' + d.v + '"></div>' +
+    '<div class="row2"><select data-k="' + k + '" data-f="m"><option value="0"' + (d.m === "0" ? " selected" : "") + '>Al día</option><option value="30"' + (d.m === "30" ? " selected" : "") + '>Mora de 1 a 90 días</option><option value="91"' + (d.m === "91" ? " selected" : "") + '>Mora de más de 90 días</option></select>' +
+    '<label class="chk" style="margin:0"><input type="checkbox" data-k="' + k + '" data-f="p"' + (d.p ? " checked" : "") + '> Me demandaron</label></div></div>').join("");
+}
+document.getElementById("iDeudas").addEventListener("input", e => {
+  const t = e.target, k = t.dataset.k; if (k === undefined) return;
+  if (t.dataset.f === "v"){ const n = t.value.replace(/\D/g, ""); t.value = n ? Number(n).toLocaleString("es-CO") : ""; }
+  deudas[k][t.dataset.f] = t.type === "checkbox" ? t.checked : t.value; calcInsol();
+});
+document.getElementById("iDeudas").addEventListener("change", e => {
+  const t = e.target, k = t.dataset.k; if (k === undefined) return;
+  deudas[k][t.dataset.f] = t.type === "checkbox" ? t.checked : t.value; calcInsol();
+});
+document.getElementById("iDeudas").addEventListener("click", e => {
+  const k = e.target.dataset.del; if (k === undefined) return;
+  deudas.splice(Number(k), 1); pintarDeudas(); calcInsol();
+});
+document.getElementById("iAdd").addEventListener("click", () => { deudas.push({a:"", v:"", m:"0", p:false}); pintarDeudas(); calcInsol(); });
+function calcInsol(){
+  const box = document.getElementById("iRes");
+  const val = d => Number(String(d.v).replace(/\D/g, "")) || 0;
+  const total = deudas.reduce((t, d) => t + val(d), 0);
+  if (!total){ box.className = "res"; box.innerHTML = '<div class="lbl">Anota tus deudas</div><div class="msg">Con quién, cuánto debes y cuántos días llevas sin pagar.</div>'; return; }
+  const mora90 = deudas.filter(d => d.m === "91" && val(d) > 0);
+  const acreedores90 = new Set(mora90.map(d => (d.a || "").trim().toLowerCase() || Math.random())).size;
+  const procesos = deudas.filter(d => d.p && val(d) > 0).length;
+  const enMora = deudas.filter(d => (d.m === "91" || d.p) && val(d) > 0).reduce((t, d) => t + val(d), 0);
+  const porc = enMora / total;
+  const r1 = (mora90.length >= 2 && acreedores90 >= 2) || procesos >= 2;
+  const r2 = porc >= 0.30;
+  const r3 = !document.getElementById("iCom").checked;
+  const ok = r1 && r2 && r3;
+  const fila = (c, t) => '<div class="req"><span>' + (c ? "✅" : "❌") + '</span><span>' + t + '</span></div>';
+  box.className = "res" + (ok ? "" : " bad");
+  box.innerHTML = '<div class="lbl">Resultado</div><div class="big" style="font-size:clamp(26px,7vw,34px)">' + (ok ? "Podrías acogerte" : "Aún no cumples") + '</div>' +
+    '<div class="msg">' + (ok ? "Según lo que anotaste, cumples los requisitos básicos para pedir la insolvencia de persona natural." : "Según lo que anotaste, todavía no cumples todos los requisitos básicos. Mira cuál falta:") + '</div>' +
+    '<div class="det">' +
+    fila(r1, "Estar en cesación de pagos: 2 o más deudas con 2 o más acreedores en mora de más de 90 días, o 2 o más demandas de cobro. <b>Tienes " + mora90.length + " en mora de +90 días y " + procesos + " demanda(s).</b>") +
+    fila(r2, "La plata en mora debe ser al menos el 30 % de todo lo que debes. <b>La tuya es " + Math.round(porc * 100) + " % (" + cop(enMora) + " de " + cop(total) + ").</b>") +
+    fila(r3, "Ser persona natural no comerciante o pequeña comerciante.") + '</div>' +
+    (ok ? '<p class="msg" style="margin-top:10px">Si se admite tu solicitud, se suspenden los cobros y los embargos mientras negocias un acuerdo de pago con tus acreedores. El trámite se hace en un centro de conciliación o una notaría.</p>' : '') +
+    acciones(ok ? "Revisé si puedo acogerme a la ley de insolvencia ⚖️" : "Revisé si puedo acogerme a la ley de insolvencia ⚖️", "insolvencia") +
+    hook("¿Prefieres organizarte antes de llegar a eso? Respira te arma el plan para salir de deudas, con fecha exacta.", "./#apps", "Ver Respira") +
+    '<p class="note">Orientación general según la Ley 2445 de 2025, que modificó el Código General del Proceso. No es asesoría jurídica: antes de iniciar el trámite consulta con un abogado o un centro de conciliación. Los créditos de libranza que se siguen pagando no cuentan como mora.</p>';
+}
+pintarDeudas();
+document.getElementById("iCom").addEventListener("change", calcInsol);
+
 /* ---------- NEGOCIO ---------- */
 function calcNeg(){
   const ven = num("nVen"), cos = num("nCos"), fijos = num("nArr") + num("nSer") + num("nEmp") + num("nOtr"), sue = num("nSue");
@@ -456,7 +531,7 @@ function calcNeg(){
 }
 
 /* ---------- PESTAÑAS ---------- */
-const CALC = {recargos:calcRec, prima:calcPrima, liquidacion:calcLiq, credito:calcCred, negocio:calcNeg};
+const CALC = {recargos:calcRec, prima:calcPrima, liquidacion:calcLiq, credito:calcCred, insolvencia:calcInsol, negocio:calcNeg};
 function abrir(t, scroll){
   if (!CALC[t]) return;
   document.querySelectorAll(".tool").forEach(b => b.classList.toggle("on", b.dataset.t === t));
