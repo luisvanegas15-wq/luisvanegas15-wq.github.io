@@ -537,6 +537,12 @@ const APPS = [
    inc:["Cursos nivel básico, intermedio y avanzado","Certificado dentro de la app","Gratis: IA desde cero, Reto 7 días y la primera lección de cada curso","Tu avance sincronizado en tus dispositivos"],
    ven:["Pago único","Acceso de por vida"], p:"$39.900", free:"Lecciones gratis", act:"Activación automática: entras con el correo de tu compra y un código que te llega al correo.",
    app:"https://academia-ia-2mo.pages.dev", compra:"https://pay.hotmart.com/L108621024H?off=vjlrc1rh", estado:"venta", nuevo:true},
+  {n:"Contable LV", cat:"estudio", ico:"📊", col:"#0F766E", d:"Toda la carrera de Contaduría Pública: 37 materias, guías DIAN, empresa ficticia de 12 meses y Saber Pro.",
+   tag:"Tu carrera de contaduría, en el celular", para:"Estudiantes de Contaduría Pública de cualquier universidad de Colombia, desde primer semestre hasta Saber Pro.",
+   inc:["Pensum de 9 semestres: 37 materias con resúmenes y ejemplos","Glosario de 443 términos contables y tributarios","12 guías DIAN con simuladores: RUT, 210, 110, 300, 350, 220, ICA y más","Empresa ficticia de 12 meses: asientos, nómina, balance, estado de resultados y declaración de renta","Informes descargables en PDF y Excel","8 calculadoras con valores 2026 (UVT, IVA, retención, nómina…)","Simulacros Saber Pro de 90 preguntas","Plantillas de Excel y certificados"],
+   ven:["Sirve para cualquier universidad","Valores 2026 actualizados","Se instala como app"], p:"$59.900", free:"Prueba 7 días",
+   act:"Planes: Ciclo básico (semestres 1 a 4) $59.900, Ciclo profesional (semestres 5 a 9) $79.900, Carrera completa $119.900 y Pro con IA $149.900 al año. Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://luisvanegas15-wq.github.io/Contable-LV/", compra:"", estado:"venta", nuevo:true},
   {n:"PlanFuerte", cat:"salud", ico:"💪", col:"#FB923C", d:"Tu entrenador en el celular: plan de gym o casa, 42 ejercicios animados y nutrición colombiana.",
    tag:"Tu entrenador personal en el celular", para:"Hombres y mujeres que entrenan o quieren empezar, en gimnasio o en casa.",
    inc:["Plan según tu objetivo, nivel, días y equipo","42 ejercicios con animación, pasos y errores comunes","Programa de 12 semanas","Nutrición: calorías, proteína y menú con comida colombiana","Registro de kilos, récords y tarjeta de progreso"],
@@ -561,7 +567,7 @@ const MEDIA = {
   "MiCita":["mc-icon.png","micita.jpg"], "MiCita Salón":["ms-icon.png","salon.jpg"], "MiCita Barber":["mb-icon.png","barber.jpg"],
   "PublicaLV":["pu-icon.png","publicalv.jpg"], "Respira":["rs-icon.png","respira.jpg"], "Respira Pro":["rp-icon.png","respirapro.jpg"],
   "Refugio":["rf-icon.png","refugio.jpg"], "PsicoLV":["pl-icon.png","psicolv.jpg"], "Estudio LV":["el-icon.png","estudio.jpg"],
-  "Academia IA":["ai-icon.png","academia.jpg"], "PlanFuerte":["pf-icon.png","planfuerte.jpg"], "Rumbo":["ru-icon.png","rumbo.jpg"],
+  "Academia IA":["ai-icon.png","academia.jpg"], "Contable LV":["cl-icon.png","contable.jpg"], "PlanFuerte":["pf-icon.png","planfuerte.jpg"], "Rumbo":["ru-icon.png","rumbo.jpg"],
   "Tránsito Claro":["tc-icon.png","transito.jpg"]
 };
 APPS.forEach(a => { const m = MEDIA[a.n]; if (m) { a.img = m[0]; a.shot = m[1]; } });
@@ -571,8 +577,8 @@ const icoHTML = (a, extra) => a.img
 
 const CATS = [["todas","Todas"],["negocios","Negocios"],["finanzas","Finanzas"],["bienestar","Psicología y bienestar"],["estudio","Estudio y productividad"],["salud","Salud y deporte"],["otros","Otros"]];
 const nombreCat = k => (CATS.find(c => c[0] === k) || ["",""])[1];
-const linkCompra = a => a.compra || wa("Hola LV Studio, quiero comprar " + a.n + " (" + a.p + (a.per || "") + "). ¿Cómo pago por Nequi o Bancolombia?");
-const precioHTML = a => '<div class="price"><b>' + a.p + '</b>' + (a.per ? '<small>' + a.per + '</small>' : '') + (a.a ? '<s>' + a.a + '</s>' : '') + (a.per ? '' : '<small>pago único</small>') + '</div>';
+const linkCompra = a => a.compra || wa("Hola LV Studio, quiero comprar " + a.n + " (" + (a.n === "Contable LV" ? "quiero saber qué plan me conviene" : a.p + (a.per || "")) + "). ¿Cómo pago por Nequi o Bancolombia?");
+const precioHTML = a => '<div class="price"><b>' + (a.n === "Contable LV" ? "Desde " : "") + a.p + '</b>' + (a.per ? '<small>' + a.per + '</small>' : '') + (a.a ? '<s>' + a.a + '</s>' : '') + (a.per ? '' : '<small>pago único</small>') + '</div>';
 let catSel = "todas";
 
 function pintarFiltros(){
@@ -630,7 +636,7 @@ function abrirFicha(a){
   }
   document.getElementById("shBody").innerHTML = h;
   document.getElementById("shFoot").innerHTML = a.estado === "venta"
-    ? '<a class="btn btn-o" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a><a class="btn btn-g" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar ' + a.p + '</a>'
+    ? '<a class="btn btn-o" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a><a class="btn btn-g" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar ' + (a.n === "Contable LV" ? "desde " : "") + a.p + '</a>'
     : '<a class="btn btn-v" href="' + wa("Hola LV Studio, avísame cuando salga " + a.n + ".") + '" target="_blank" rel="noopener">Avísame cuando salga</a>';
   ov.classList.add("on"); ov.setAttribute("aria-hidden","false");
   document.body.classList.add("lock");
