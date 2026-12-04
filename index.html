@@ -278,6 +278,26 @@ footer a{color:var(--txt);font-weight:600}
 .hero .pill{justify-self:start}
 }
 @media(max-width:620px){.hero-vid{margin:-40px auto 24px;border-radius:24px}}
+.about-c{grid-template-columns:1fr;max-width:760px;margin:0 auto;text-align:center}
+@media(max-width:620px){
+.why{grid-template-columns:1fr 1fr;gap:10px}
+.w{flex-direction:column;gap:8px;padding:14px}
+.w .wi{width:40px;height:40px;font-size:22px}
+.w b{font-size:14px;line-height:1.25}.w p{font-size:12.5px}
+}
+.more-apps{display:flex;justify-content:center;margin-top:18px}
+.vs-det>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;color:var(--vio);margin-top:22px;padding:12px;border:1.5px dashed #C4B5FD;border-radius:16px;background:#F5F3FF}
+.vs-det>summary::-webkit-details-marker{display:none}
+.vs-det[open]>summary{display:none}
+@media(max-width:620px){.vs-det[open]>summary{display:block;margin-bottom:6px}}
+.faq-more>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;color:var(--vio);padding:12px;margin-top:10px;border:1.5px dashed #C4B5FD;border-radius:16px;background:#F5F3FF}
+.faq-more>summary::-webkit-details-marker{display:none}
+.faq-more[open]>summary{display:none}
+@media(max-width:620px){
+.diff{grid-template-columns:1fr 1fr !important;gap:8px}
+.dcard{padding:12px !important}
+.dcard b{font-size:13.5px}.dcard p{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -323,31 +343,6 @@ footer a{color:var(--txt);font-weight:600}
   </div>
 </section>
 
-<section id="nosotros">
-  <div class="wrap">
-    <div class="about">
-      <div>
-        <span class="eyebrow">Sobre LV Studio</span>
-        <h2>Creamos apps útiles, <span>sin complicaciones</span> y al alcance de todos</h2>
-        <p>LV Studio es un estudio colombiano que crea herramientas digitales para resolver problemas reales del día a día: organizar la agenda de un negocio, salir de deudas, estudiar mejor, cuidar la salud mental o tener presencia en internet.</p>
-        <p>Cada app se prueba gratis, se instala en tu celular en segundos y se paga una sola vez. Sin contratos, sin letra pequeña y con soporte directo por WhatsApp.</p>
-        <div class="sign">Creado por <b>Luis Vanegas</b>, estudiante de psicología y desarrollador de LV Studio.</div>
-      </div>
-      <div class="mission">
-        <div><h3>Nuestro objetivo</h3><p>Que cualquier persona o pequeño negocio en Colombia pueda usar tecnología profesional sin pagar mensualidades caras ni saber de programación.</p></div>
-        <div class="m"><h3>Lo que ofrecen nuestras apps</h3><p>Orden, ahorro de tiempo y tranquilidad: tu agenda, tu dinero, tus estudios y tu bienestar en un solo lugar, en tu celular.</p></div>
-        <div class="m"><h3>Por qué la gente las compra</h3><p>Porque las prueban antes de pagar, las pagan una sola vez y funcionan como necesitan en Colombia: pesos, Nequi, festivos y WhatsApp.</p></div>
-      </div>
-    </div>
-    <div class="pillars">
-      <div class="pl"><div class="pi" style="background:#DCFCE7">💸</div><b>Pago único</b><p>Pagas una vez y la app es tuya. Nada de cobros cada mes.</p></div>
-      <div class="pl"><div class="pi" style="background:#FEF3C7">🇨🇴</div><b>Hechas para Colombia</b><p>Pesos sin decimales, Nequi, Daviplata, prima, cesantías y festivos.</p></div>
-      <div class="pl"><div class="pi" style="background:#EDE9FE">🔒</div><b>Tus datos, tuyos</b><p>En la mayoría de apps tu información queda solo en tu celular.</p></div>
-      <div class="pl"><div class="pi" style="background:#DBEAFE">💬</div><b>Soporte humano</b><p>Te ayudamos por WhatsApp a instalar, activar y usar tu app.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="para-quien" style="padding-top:20px">
   <div class="wrap">
     <div class="st"><span class="eyebrow">Para quién es</span><h2>Encuentra la app <span>para ti</span></h2><p>Toca tu perfil y te mostramos las apps que te sirven.</p></div>
@@ -357,6 +352,16 @@ footer a{color:var(--txt);font-weight:600}
       <button class="seg" type="button" data-go="finanzas" style="background:linear-gradient(135deg,#15803D,#34D399)"><span class="se">💰</span><b>Quiero ordenar mi dinero</b><span>Gastos, presupuesto, ahorro y un plan real para salir de deudas.</span><i>Ver apps →</i></button>
       <button class="seg" type="button" data-go="estudio" style="background:linear-gradient(135deg,#4F46E5,#818CF8)"><span class="se">🎓</span><b>Estudio y aprendo</b><span>Organiza tu semestre, repasa psicología y aprende inteligencia artificial.</span><i>Ver apps →</i></button>
     </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <div class="st"><h2>Nuestras <span>apps</span></h2><p>Toca una app para ver qué hace, para quién es y cuánto cuesta.</p></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+    <div class="more-apps" id="moreApps"><button class="btn btn-o" type="button" onclick="verTodas=true;pintarApps()">Ver todas las apps</button></div>
+    <div class="soon-box" id="soonBox"><p id="soonTxt"></p><a class="btn btn-o btn-s" data-wa="Hola LV Studio, avísenme cuando salgan sus apps nuevas.">Avísame cuando salgan</a></div>
   </div>
 </section>
 
@@ -370,33 +375,6 @@ footer a{color:var(--txt);font-weight:600}
       <div class="w"><div class="wi">✨</div><div><b>Diseño simple y en español</b><p>Hechas para usarse sin manual: abres, tocas y listo.</p></div></div>
       <div class="w"><div class="wi">💳</div><div><b>Pagas como quieras</b><p>Hotmart (tarjeta, PSE, Efecty) o Nequi y Bancolombia.</p></div></div>
       <div class="w"><div class="wi">🤝</div><div><b>Acompañamiento real</b><p>Una persona te responde por WhatsApp, no un robot.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="apps">
-  <div class="wrap">
-    <div class="st"><h2>Nuestras <span>apps</span></h2><p>Toca una app para ver qué hace, para quién es y cuánto cuesta.</p></div>
-    <div class="filters" id="filters"></div>
-    <div class="grid" id="grid"></div>
-    <div class="soon-box" id="soonBox"><p id="soonTxt"></p><a class="btn btn-o btn-s" data-wa="Hola LV Studio, avísenme cuando salgan sus apps nuevas.">Avísame cuando salgan</a></div>
-  </div>
-</section>
-
-<section id="ahorro">
-  <div class="wrap">
-    <div class="st"><h2>Paga <span>una vez</span>, no cada mes</h2><p>Mira cuánto te ahorras con una app de LV Studio frente a una app de agenda por suscripción.</p></div>
-    <div class="cmp">
-      <div class="cmp-range">
-        <label for="meses">¿Cuántos meses usarías la app? <b id="mTxt">12 meses</b></label>
-        <input type="range" id="meses" min="1" max="36" value="12" aria-describedby="mTxt">
-      </div>
-      <div class="cmp-cols">
-        <div class="col sub"><h3>App de agenda por suscripción</h3><div class="big" id="subTot">$358.800</div><small>$29.900 cada mes · el pago nunca termina</small></div>
-        <div class="col lv"><h3>MiCita de LV Studio</h3><div class="big">$49.900</div><small>Pago único · es tuya para siempre</small></div>
-      </div>
-      <div class="save" id="saveTxt">Te ahorras <b>$308.900</b> en 12 meses</div>
-      <p class="cmp-note">Referencia: plan individual de una app de agenda por suscripción en Colombia ($29.900/mes, consultado en diciembre de 2026). Los precios de otras empresas pueden cambiar.</p>
     </div>
   </div>
 </section>
@@ -422,6 +400,7 @@ footer a{color:var(--txt);font-weight:600}
         </div>
       </div>
     </div>
+    <details class="vs-det" id="vsDet" open><summary>📊 Comparar con agencias y plataformas</summary>
     <div class="vs-wrap">
       <table class="vs">
         <thead><tr><th></th><th>Agencia tradicional</th><th>Plataforma de reservas</th><th class="lv">LV Studio</th></tr></thead>
@@ -435,6 +414,39 @@ footer a{color:var(--txt);font-weight:600}
       </table>
     </div>
     <p class="vs-note">Valores de referencia del mercado colombiano consultados en diciembre de 2026. Pueden variar según cada proveedor.</p>
+    </details>
+  </div>
+</section>
+
+<section id="ahorro">
+  <div class="wrap">
+    <div class="st"><h2>Paga <span>una vez</span>, no cada mes</h2><p>Mira cuánto te ahorras con una app de LV Studio frente a una app de agenda por suscripción.</p></div>
+    <div class="cmp">
+      <div class="cmp-range">
+        <label for="meses">¿Cuántos meses usarías la app? <b id="mTxt">12 meses</b></label>
+        <input type="range" id="meses" min="1" max="36" value="12" aria-describedby="mTxt">
+      </div>
+      <div class="cmp-cols">
+        <div class="col sub"><h3>App de agenda por suscripción</h3><div class="big" id="subTot">$358.800</div><small>$29.900 cada mes · el pago nunca termina</small></div>
+        <div class="col lv"><h3>MiCita de LV Studio</h3><div class="big">$49.900</div><small>Pago único · es tuya para siempre</small></div>
+      </div>
+      <div class="save" id="saveTxt">Te ahorras <b>$308.900</b> en 12 meses</div>
+      <p class="cmp-note">Referencia: plan individual de una app de agenda por suscripción en Colombia ($29.900/mes, consultado en diciembre de 2026). Los precios de otras empresas pueden cambiar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap">
+    <div class="about about-c">
+      <div>
+        <span class="eyebrow">Sobre LV Studio</span>
+        <h2>Creamos apps útiles, <span>sin complicaciones</span> y al alcance de todos</h2>
+        <p>LV Studio es un estudio colombiano que crea herramientas digitales para resolver problemas reales del día a día: organizar la agenda de un negocio, salir de deudas, estudiar mejor, cuidar la salud mental o tener presencia en internet.</p>
+        <p>Cada app se prueba gratis, se instala en tu celular en segundos y se paga una sola vez. Sin contratos, sin letra pequeña y con soporte directo por WhatsApp.</p>
+        <div class="sign">Creado por <b>Luis Vanegas</b>, estudiante de psicología y desarrollador de LV Studio.</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -474,6 +486,7 @@ footer a{color:var(--txt);font-weight:600}
       <details><summary>¿Las apps reciben mejoras?</summary><p>Sí. Como funcionan desde la web, cuando publicamos una mejora la recibes automáticamente, sin reinstalar nada.</p></details>
       <details><summary>¿Refugio o Rumbo reemplazan a un psicólogo?</summary><p>No. Son herramientas de bienestar y autoayuda que acompañan tu día a día, pero no reemplazan la atención psicológica ni médica. Si estás en crisis, comunícate con la Línea 106, la Línea 192 opción 4 o el 123.</p></details>
 
+      <details class="faq-more"><summary>Ver más preguntas (8)</summary>
       <h3 style="font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--vio);margin:16px 0 2px">Pagos y garantía</h3>
       <details><summary>¿Cómo pago?</summary><p>Por Hotmart, con tarjeta, PSE o Efecty, o directo por Nequi o Bancolombia: nos escribes por WhatsApp, envías el comprobante y te activamos.</p></details>
       <details><summary>¿Cuánto tarda la activación?</summary><p>Normalmente el mismo día. Academia IA se activa de inmediato y de forma automática.</p></details>
@@ -487,6 +500,7 @@ footer a{color:var(--txt);font-weight:600}
       <h3 style="font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--vio);margin:16px 0 2px">Datos y soporte</h3>
       <details><summary>¿Dónde quedan mis datos? ¿Son seguros?</summary><p>En la mayoría de apps tus datos quedan solo en tu dispositivo: no pedimos claves de bancos ni vendemos tu información. Las apps con nube usan servidores seguros. Lee nuestra <a href="privacidad.html" style="color:var(--vio);font-weight:600">Política de privacidad</a> (Ley 1581 de 2012).</p></details>
       <details><summary>¿Qué soporte me dan?</summary><p>Te atendemos por WhatsApp (318 717 9215) y lvstudio.apps@gmail.com, de lunes a sábado de 8 a. m. a 6 p. m., con respuesta en máximo 24 horas hábiles. Si una app o tu web deja de funcionar, lo atendemos el mismo día. Sin costo te ayudamos a instalar y activar, corregimos fallas de la app, liberamos tu código si cambias de celular y resolvemos dudas de uso. Funciones nuevas o capacitaciones personalizadas se cotizan. Detalles en los <a href="terminos.html" style="color:var(--vio);font-weight:600">Términos</a>.</p></details>
+      </details>
     </div>
     <div style="text-align:center;margin-top:24px">
       <a class="btn btn-g" data-wa="Hola LV Studio, tengo una pregunta sobre sus apps.">¿Otra pregunta? Escríbenos</a>
@@ -677,10 +691,14 @@ function pintarFiltros(){
   });
 }
 
+let verTodas = false;
 function pintarApps(){
   const g = document.getElementById("grid"); g.innerHTML = "";
-  APPS.filter(a => a.estado !== "pronto" && (catSel === "todas" || a.cat === catSel))
-      .forEach(a => {
+  const lista = APPS.filter(a => a.estado !== "pronto" && (catSel === "todas" || a.cat === catSel));
+  const corta = catSel === "todas" && !verTodas && lista.length > 6;
+  const mb = document.getElementById("moreApps");
+  if (mb){ mb.style.display = corta ? "" : "none"; mb.querySelector("button").textContent = "Ver todas las apps (" + lista.length + ")"; }
+  (corta ? lista.slice(0, 6) : lista).forEach(a => {
     const el = document.createElement("article");
     el.className = "app" + (a.estado === "pronto" ? " soon" : "");
     let badge = "";
@@ -797,6 +815,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
   if (REDES.correo) L.push([ "mailto:" + REDES.correo, IC.ml, "#F5B544", "Correo", REDES.correo ]);
   document.getElementById("redLinks").innerHTML = L.map(x => '<a class="rl" href="' + x[0] + '" target="_blank" rel="noopener"><i style="background:' + x[2] + '">' + x[1] + '</i><span><b>' + x[3] + '</b><small>' + x[4] + '</small></span><em>›</em></a>').join("");
 })();
+if (window.innerWidth <= 620) document.getElementById("vsDet").removeAttribute("open");
 </script>
 </body>
 </html>
