@@ -38,7 +38,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .links{display:flex;gap:22px;font-size:15px;color:var(--mut);font-weight:500}
 .links a:hover{color:var(--txt)}
 @media(max-width:860px){.links{display:none}}
-.hero{padding:70px 0 40px;text-align:center}
+.hero{padding:70px 20px 40px;text-align:center}
 .pill{display:inline-block;background:#DCFCE7;color:#166534;border:1px solid #BBF7D0;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600}
 .hero h1{font-size:clamp(38px,7vw,72px);line-height:1.05;margin:18px 0 10px;font-weight:800;letter-spacing:-1px}
 .hero h1 span{color:var(--vio)}
@@ -262,6 +262,17 @@ footer a{color:var(--txt);font-weight:600}
 .rl em{margin-left:auto;font-style:normal;font-size:20px;opacity:.7}
 .hero-vid{max-width:420px;margin:-30px auto 28px;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#0F1E3D;box-shadow:0 24px 50px rgba(19,33,63,.28)}
 .hero-vid video{width:100%;height:100%;display:block;object-fit:cover}
+@media(min-width:900px){
+.hero{display:grid;grid-template-columns:1.15fr .85fr;column-gap:48px;align-items:center;text-align:left;padding-top:56px;padding-bottom:48px}
+.hero>*{grid-column:1}
+.hero-vid{grid-column:2;grid-row:1 / span 6;margin:0;max-width:440px;width:100%;justify-self:end}
+.hero h1{font-size:clamp(44px,5vw,64px)}
+.hero p{margin:0}
+.hero .cta{justify-content:flex-start}
+.hero .stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px;margin-top:30px}
+.hero .stats div{padding:12px 18px}
+.hero .pill{justify-self:start}
+}
 @media(max-width:620px){.hero-vid{margin:-40px auto 24px;border-radius:24px}}
 </style>
 </head>
@@ -273,7 +284,7 @@ footer a{color:var(--txt);font-weight:600}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
       <span>LV STUDIO<small>APPS</small></span>
     </a>
-    <div class="links"><a href="#calculadoras">Calculadoras</a><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a><a href="#calculadoras">Calculadoras</a></div>
+    <div class="links"><a href="#calculadoras">Calculadoras</a><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a></div>
     <a class="btn btn-g btn-s" data-wa="Hola LV Studio, quiero información sobre sus apps.">WhatsApp</a>
   </div>
 </nav>
