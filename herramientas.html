@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadoras gratis · Recargos, prima, liquidación y negocio | LV Studio</title>
-<meta name="description" content="¿Cuánto te deben por ese turno? Calcula gratis recargos y horas extra, prima, liquidación y la ganancia real de tu negocio, con la ley colombiana vigente.">
+<meta name="description" content="¿Cuánto te deben por ese turno? Calcula gratis recargos y horas extra, prima, liquidación, la tasa real de tu crédito y la ganancia real de tu negocio, con la ley colombiana vigente.">
 <meta property="og:title" content="Calculadoras gratis · LV Studio">
 <meta property="og:description" content="Recargos, horas extra, prima, liquidación y ganancia de tu negocio. Gratis y con la ley colombiana vigente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +72,17 @@ input:focus,select:focus{outline:none;border-color:var(--vio)}
 .acts .btn{flex:1;min-width:150px;padding:11px 14px;font-size:14px}
 .hook{margin-top:14px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:16px;padding:14px;font-size:14px;display:flex;gap:10px;align-items:center}
 .hook a{color:var(--vio);font-weight:700}
+.seg{display:flex;background:#F1F4FA;border-radius:999px;padding:4px;gap:4px;margin-top:4px}
+.seg button{flex:1;border:none;background:transparent;padding:10px 8px;border-radius:999px;font-family:inherit;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--txt);box-shadow:0 2px 8px rgba(19,33,63,.1)}
+.rate{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.usura{margin-top:12px;border-radius:14px;padding:12px;font-size:14px;font-weight:600}
+.usura.ok{background:#DCFCE7;color:#166534}.usura.no{background:#FEE2E2;color:#991B1B}.usura.mid{background:#FEF3C7;color:#92400E}
+details.tab{margin-top:12px;font-size:13px}
+details.tab summary{cursor:pointer;font-weight:600;color:var(--vio)}
+.tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+.tbl th,.tbl td{padding:6px 4px;text-align:right;border-bottom:1px solid #E3E8F2}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
 .note{font-size:12px;color:var(--mut);margin-top:12px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 @media(max-width:520px){.facts{gap:6px}.facts div{padding:10px 4px}.facts b{font-size:14px}.facts small{font-size:10.5px}}
@@ -119,6 +130,7 @@ footer a{color:var(--txt);font-weight:600}
   <button class="tool" data-t="recargos"><span class="i" style="background:#EDE9FE">🌙</span><span><b>Festivos, recargos y horas extra</b><small>¿Cuánto te deben por ese turno?</small></span></button>
   <button class="tool" data-t="prima"><span class="i" style="background:#FEF3C7">🎁</span><span><b>Calculadora de prima</b><small>Cuánto te toca este diciembre</small></span></button>
   <button class="tool" data-t="liquidacion"><span class="i" style="background:#DCFCE7">📄</span><span><b>Calculadora de liquidación</b><small>Si renuncias o te despiden</small><br><span class="tag">NUEVA</span></span></button>
+  <button class="tool" data-t="credito"><span class="i" style="background:#DBEAFE">💳</span><span><b>Calculadora de créditos</b><small>Tu cuota real y la tasa que de verdad pagas</small><br><span class="tag">NUEVA</span></span></button>
   <button class="tool" data-t="negocio"><span class="i" style="background:#FCE7F3">📈</span><span><b>¿Cuánto gana tu negocio?</b><small>Ganancia real, tu sueldo y punto de equilibrio</small></span></button>
 </div>
 
@@ -167,6 +179,28 @@ footer a{color:var(--txt);font-weight:600}
   <div class="res" id="lRes"></div>
 </div>
 
+<!-- CREDITO -->
+<div class="panel" id="p-credito">
+  <h3>💳 Calculadora de créditos</h3>
+  <p class="sub">Préstamos, libranzas, tarjetas o compras a cuotas. Descubre cuánto pagas de verdad.</p>
+  <div class="seg" id="cModo"><button type="button" data-m="tasa" class="on">Sé la tasa</button><button type="button" data-m="cuota">Sé la cuota</button></div>
+  <label class="f">Valor del crédito</label>
+  <input type="text" inputmode="numeric" class="money" id="cMon" value="5.000.000">
+  <label class="f">Plazo <small>(en meses)</small></label>
+  <input type="text" inputmode="numeric" id="cPla" value="24">
+  <div id="cTasaBox">
+    <label class="f">Tasa de interés</label>
+    <div class="rate"><input type="text" inputmode="decimal" id="cTas" value="24,5"><select id="cTip"><option value="ea">% efectivo anual (E.A.)</option><option value="mv">% mensual (M.V.)</option><option value="na">% nominal anual (N.A.M.V.)</option></select></div>
+  </div>
+  <div id="cCuoBox" style="display:none">
+    <label class="f">Cuota mensual que te cobran <small>(con seguros y todo)</small></label>
+    <input type="text" inputmode="numeric" class="money" id="cCuo" value="280.000">
+  </div>
+  <label class="f">Seguros y cargos fijos al mes <small>(opcional)</small></label>
+  <input type="text" inputmode="numeric" class="money" id="cSeg" value="0">
+  <div class="res" id="cRes"></div>
+</div>
+
 <!-- NEGOCIO -->
 <div class="panel" id="p-negocio">
   <h3>📈 ¿Cuánto gana tu negocio?</h3>
@@ -211,6 +245,7 @@ const REDES = {
 };
 /* Cifras 2026 (revisar cada enero / julio) */
 const SMLMV = 1750905, AUX = 249095, HORAS_MES = 210;   // 42 h/semana desde 15-jul-2026
+const USURA = 0.2927, MES_USURA = "diciembre 2026";                 // tasa de usura consumo (Superfinanciera), actualizar cada mes
 const DOM = 0.90;                                        // recargo dominical/festivo jul-2026 a jun-2027
 /* ========================================== */
 
@@ -331,6 +366,69 @@ function calcLiq(){
     '<p class="note">Supone que las cesantías de años anteriores ya fueron consignadas al fondo. Si te deben salario de días trabajados del último mes, súmalo aparte. Tienen hasta el día de la salida para pagarte; si no, puede generarse indemnización moratoria.</p>';
 }
 
+/* ---------- CRÉDITO ---------- */
+let modoC = "tasa";
+document.querySelectorAll("#cModo button").forEach(b => b.addEventListener("click", () => {
+  modoC = b.dataset.m;
+  document.querySelectorAll("#cModo button").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("cTasaBox").style.display = modoC === "tasa" ? "block" : "none";
+  document.getElementById("cCuoBox").style.display = modoC === "cuota" ? "block" : "none";
+  calcCred();
+}));
+const pct = (x, d = 2) => (x * 100).toLocaleString("es-CO", {minimumFractionDigits:d, maximumFractionDigits:d}) + " %";
+const cuotaDe = (P, i, n) => i > 0 ? P * i / (1 - Math.pow(1 + i, -n)) : P / n;
+function tasaDe(P, C, n){              /* tasa mensual que hace que n cuotas C paguen P */
+  if (C * n <= P) return 0;
+  let lo = 0, hi = 1;
+  for (let k = 0; k < 200; k++){ const m = (lo + hi) / 2; cuotaDe(P, m, n) > C ? hi = m : lo = m; }
+  return (lo + hi) / 2;
+}
+function calcCred(){
+  const box = document.getElementById("cRes");
+  const P = num("cMon"), n = Math.round(num("cPla")), seg = num("cSeg");
+  if (!P || !n){ box.className = "res"; box.innerHTML = '<div class="lbl">Escribe el valor y el plazo</div>'; return; }
+  let im, cuota, cuotaTot;
+  if (modoC === "tasa"){
+    const t = Number(String(document.getElementById("cTas").value).replace(",", ".")) / 100 || 0, tip = document.getElementById("cTip").value;
+    im = tip === "mv" ? t : tip === "na" ? t / 12 : Math.pow(1 + t, 1 / 12) - 1;
+    cuota = cuotaDe(P, im, n); cuotaTot = cuota + seg;
+  } else {
+    cuotaTot = num("cCuo"); cuota = Math.max(0, cuotaTot - seg);
+    if (cuotaTot * n < P){ box.className = "res bad"; box.innerHTML = '<div class="lbl">Revisa los datos</div><div class="msg">Con esa cuota no alcanzas a pagar el valor prestado.</div>'; return; }
+    im = tasaDe(P, cuota, n);
+  }
+  const ea = Math.pow(1 + im, 12) - 1;
+  const imReal = tasaDe(P, cuotaTot, n), eaReal = Math.pow(1 + imReal, 12) - 1;   /* costo total con seguros */
+  const total = cuotaTot * n, intereses = cuota * n - P;
+  const u = USURA;
+  const semaf = ea > u ? ["no", "🚨 Supera la tasa de usura de " + MES_USURA + " (" + pct(u) + " E.A.). Cobrar por encima de ese tope es ilegal en Colombia."] :
+    ea > u * 0.9 ? ["mid", "⚠️ Está muy cerca del tope de usura (" + pct(u) + " E.A.). Es un crédito caro: compara antes de firmar."] :
+    ["ok", "✅ Está por debajo del tope de usura de " + MES_USURA + " (" + pct(u) + " E.A.)."];
+  let filas = "", saldo = P;
+  for (let k = 1; k <= n; k++){
+    const int = saldo * im, cap = cuota - int; saldo = Math.max(0, saldo - cap);
+    filas += '<tr><td>' + k + '</td><td>' + cop(cuotaTot) + '</td><td>' + cop(int) + '</td><td>' + cop(cap) + '</td><td>' + cop(saldo) + '</td></tr>';
+  }
+  box.className = "res" + (ea > u ? " bad" : "");
+  box.innerHTML = (modoC === "tasa"
+      ? '<div class="lbl">Tu cuota mensual</div><div class="big">' + cop(cuotaTot) + '</div><div class="msg">Durante ' + n + ' meses. Al final pagas ' + cop(total) + ' por ' + cop(P) + ' prestados.</div>'
+      : '<div class="lbl">La tasa que de verdad te cobran</div><div class="big">' + pct(eaReal) + ' E.A.</div><div class="msg">Es decir, ' + pct(imReal) + ' mensual. Al final pagas ' + cop(total) + ' por ' + cop(P) + ' prestados.</div>') +
+    '<div class="usura ' + semaf[0] + '">' + semaf[1] + '</div>' +
+    '<div class="det">' +
+    '<div><span>Tasa mensual</span><b>' + pct(im) + '</b></div>' +
+    '<div><span>Tasa efectiva anual</span><b>' + pct(ea) + '</b></div>' +
+    (seg ? '<div><span>Costo real con seguros (E.A.)</span><b>' + pct(eaReal) + '</b></div>' : '') +
+    '<div><span>Cuota sin seguros</span><b>' + cop(cuota) + '</b></div>' +
+    '<div><span>Total en intereses</span><b>' + cop(intereses) + '</b></div>' +
+    (seg ? '<div><span>Total en seguros y cargos</span><b>' + cop(seg * n) + '</b></div>' : '') +
+    '<div><span>Total a pagar</span><b>' + cop(total) + '</b></div>' +
+    '<div><span>Por cada $100 prestados pagas</span><b>' + cop(total / P * 100) + '</b></div></div>' +
+    '<details class="tab"><summary>Ver tabla de pagos mes a mes</summary><table class="tbl"><tr><th>Mes</th><th>Cuota</th><th>Interés</th><th>Abono</th><th>Saldo</th></tr>' + filas + '</table></details>' +
+    acciones(modoC === "tasa" ? "Mi crédito me sale en " + cop(total) + " en total 😳" : "Descubrí que mi crédito me cobra " + pct(eaReal) + " efectivo anual 😳", "credito") +
+    hook("¿Tienes varios créditos? Respira te dice cuál pagar primero y en qué mes quedas libre de deudas.", "./#apps", "Ver Respira") +
+    '<p class="note">Cálculo con cuota fija (sistema francés). La tasa de usura es la de crédito de consumo y ordinario certificada por la Superfinanciera; cambia cada mes.</p>';
+}
+
 /* ---------- NEGOCIO ---------- */
 function calcNeg(){
   const ven = num("nVen"), cos = num("nCos"), fijos = num("nArr") + num("nSer") + num("nEmp") + num("nOtr"), sue = num("nSue");
@@ -358,7 +456,7 @@ function calcNeg(){
 }
 
 /* ---------- PESTAÑAS ---------- */
-const CALC = {recargos:calcRec, prima:calcPrima, liquidacion:calcLiq, negocio:calcNeg};
+const CALC = {recargos:calcRec, prima:calcPrima, liquidacion:calcLiq, credito:calcCred, negocio:calcNeg};
 function abrir(t, scroll){
   if (!CALC[t]) return;
   document.querySelectorAll(".tool").forEach(b => b.classList.toggle("on", b.dataset.t === t));
@@ -372,6 +470,8 @@ document.getElementById("p-recargos").addEventListener("input", calcRec);
 document.getElementById("p-prima").addEventListener("input", calcPrima);
 document.getElementById("p-liquidacion").addEventListener("input", calcLiq);
 document.getElementById("p-negocio").addEventListener("input", calcNeg);
+document.getElementById("p-credito").addEventListener("input", calcCred);
+document.getElementById("p-credito").addEventListener("change", calcCred);
 document.getElementById("lRet").value = iso(hoy);
 abrir(CALC[location.hash.slice(1)] ? location.hash.slice(1) : "recargos", !!location.hash);
 
