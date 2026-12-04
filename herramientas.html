@@ -141,6 +141,8 @@ body.embed .tool .i{width:38px;height:38px;font-size:20px;border-radius:12px}
 body.embed .tool b{font-size:13.5px}
 body.embed .tool small,body.embed .tool .tag,body.embed .tool br{display:none}
 }
+body.solo #tools{display:none}
+body.solo .panel{margin-top:0}
 </style>
 </head>
 <body>
@@ -619,6 +621,7 @@ document.getElementById("p-credito").addEventListener("input", calcCred);
 document.getElementById("p-credito").addEventListener("change", calcCred);
 document.getElementById("lRet").value = iso(hoy);
 if (EMBED) document.body.classList.add("embed");
+if (/[?&]solo=1/.test(location.search)) document.body.classList.add("solo");
 const tab0 = location.hash.slice(1);
 abrir(CALC[tab0] ? tab0 : "recargos", false);
 /* avisar a la página principal la altura, para que no haya scroll doble */
