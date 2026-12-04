@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadoras gratis · Recargos, prima, liquidación y negocio | LV Studio</title>
+<meta name="description" content="¿Cuánto te deben por ese turno? Calcula gratis recargos y horas extra, prima, liquidación y la ganancia real de tu negocio, con la ley colombiana vigente.">
+<meta property="og:title" content="Calculadoras gratis · LV Studio">
+<meta property="og:description" content="Recargos, horas extra, prima, liquidación y ganancia de tu negocio. Gratis y con la ley colombiana vigente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F8FC;--line:#E3E8F2;--txt:#13213F;--mut:#5B6785;--green:#16A34A;--amb:#F5B544;--vio:#6D5DF6;--red:#DC2626;--navy:#14254A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;
+background-image:radial-gradient(circle at 8% 0%,rgba(34,197,94,.16),transparent 32%),radial-gradient(circle at 95% 8%,rgba(245,181,68,.22),transparent 30%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;border:none;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-g{background:var(--green);color:#fff}.btn-o{border:1.5px solid #C9D2E4;background:#fff;color:var(--txt)}.btn-v{background:var(--vio);color:#fff}
+header.top{padding:22px 0 6px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:48px;height:48px;flex:none}
+.brand b{display:block;font-size:17px}
+.brand small{color:var(--mut);font-size:13px}
+.hero{padding:26px 0 10px}
+.pill{display:inline-block;background:#DCFCE7;color:#166534;border:1px solid #BBF7D0;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(32px,8vw,48px);line-height:1.08;margin:14px 0 10px;font-weight:800;letter-spacing:-.5px}
+.hero h1 em{color:var(--vio);font-style:italic}
+.hero p{color:var(--mut);font-size:16px}
+h2.sec{font-size:22px;margin:30px 0 14px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.tools{grid-template-columns:1fr}}
+.tool{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;text-align:left;font-family:inherit;color:var(--txt);transition:border-color .15s,transform .15s;display:flex;gap:12px;align-items:flex-start}
+.tool:hover{transform:translateY(-2px)}
+.tool.on{border-color:var(--vio);box-shadow:0 10px 26px rgba(109,93,246,.18)}
+.tool .i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
+.tool b{display:block;font-size:15px;line-height:1.25}
+.tool small{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:10px;font-weight:700;background:#FEF3C7;color:#92400E;border-radius:999px;padding:2px 8px;margin-top:4px}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:18px;box-shadow:0 10px 30px rgba(19,33,63,.06)}
+.panel.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h3{font-size:21px;line-height:1.2}
+.panel .sub{color:var(--mut);font-size:14px;margin:4px 0 16px}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+label.f small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=date],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:16px;color:var(--txt);background:#FBFCFE}
+input:focus,select:focus{outline:none;border-color:var(--vio)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hrs{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.hr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F8FAFD;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.hr b{font-size:14px;display:block;line-height:1.2}
+.hr small{color:var(--mut);font-size:12px}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700;cursor:pointer;color:var(--txt);font-family:inherit}
+.step input{width:52px;text-align:center;padding:7px 4px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:16px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--mut)}
+.res{margin-top:18px;border-radius:20px;padding:20px;background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border:2px solid #BBF7D0}
+.res.bad{background:linear-gradient(135deg,#FEF2F2,#FFF7ED);border-color:#FECACA}
+.res .lbl{font-size:14px;color:var(--mut);font-weight:600}
+.res .big{font-size:clamp(32px,9vw,44px);font-weight:800;line-height:1.1;margin:4px 0 6px;color:#166534}
+.res.bad .big{color:var(--red)}
+.res .msg{font-size:14px;color:var(--txt)}
+.det{margin-top:12px;border-top:1px dashed #A7D7B6;padding-top:10px;font-size:14px}
+.res.bad .det{border-color:#F5B5B5}
+.det div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.det span{color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts .btn{flex:1;min-width:150px;padding:11px 14px;font-size:14px}
+.hook{margin-top:14px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:16px;padding:14px;font-size:14px;display:flex;gap:10px;align-items:center}
+.hook a{color:var(--vio);font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+@media(max-width:520px){.facts{gap:6px}.facts div{padding:10px 4px}.facts b{font-size:14px}.facts small{font-size:10.5px}}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.facts b{display:block;font-size:18px}
+.facts small{color:var(--mut);font-size:12px}
+.social{background:var(--navy);color:#fff;border-radius:28px;padding:28px 22px;margin:34px 0 20px;text-align:center}
+.social h2{font-size:24px;line-height:1.2}
+.social p{color:#C7D2E8;font-size:14px;margin:6px 0 18px}
+.slinks{display:flex;flex-direction:column;gap:10px}
+.sl{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 16px;text-align:left;transition:background .15s}
+.sl:hover{background:rgba(255,255,255,.16)}
+.sl .si{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.sl .si svg{width:22px;height:22px;fill:#fff}
+.sl b{display:block;font-size:15px}
+.sl small{color:#C7D2E8;font-size:12px}
+.sl .go{margin-left:auto;font-size:20px;opacity:.7}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 34px}
+footer a{color:var(--txt);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
+    <div><b>LV Studio Apps</b><small>@lv.studio.apps · Colombia 🇨🇴</small></div>
+  </a>
+</header>
+
+<section class="hero">
+  <span class="pill">100 % gratis · Ley colombiana vigente</span>
+  <h1>Descubre cuánto te deben y cuánto <em>gana tu plata</em></h1>
+  <p>Calculadoras sencillas para trabajadores y emprendedores en Colombia. Sin registrarte, desde tu celular.</p>
+  <div class="facts">
+    <div><b>$1.750.905</b><small>Salario mínimo 2026</small></div>
+    <div><b>$249.095</b><small>Auxilio de transporte</small></div>
+    <div><b>42 h</b><small>Jornada semanal</small></div>
+  </div>
+</section>
+
+<h2 class="sec">🧮 Herramientas gratis</h2>
+<div class="tools" id="tools">
+  <button class="tool" data-t="recargos"><span class="i" style="background:#EDE9FE">🌙</span><span><b>Festivos, recargos y horas extra</b><small>¿Cuánto te deben por ese turno?</small></span></button>
+  <button class="tool" data-t="prima"><span class="i" style="background:#FEF3C7">🎁</span><span><b>Calculadora de prima</b><small>Cuánto te toca este diciembre</small></span></button>
+  <button class="tool" data-t="liquidacion"><span class="i" style="background:#DCFCE7">📄</span><span><b>Calculadora de liquidación</b><small>Si renuncias o te despiden</small><br><span class="tag">NUEVA</span></span></button>
+  <button class="tool" data-t="negocio"><span class="i" style="background:#FCE7F3">📈</span><span><b>¿Cuánto gana tu negocio?</b><small>Ganancia real, tu sueldo y punto de equilibrio</small></span></button>
+</div>
+
+<!-- RECARGOS -->
+<div class="panel" id="p-recargos">
+  <h3>🌙 Festivos, recargos y horas extra</h3>
+  <p class="sub">Pon tu sueldo y las horas que trabajaste de más este mes.</p>
+  <label class="f">Tu salario mensual</label>
+  <input type="text" inputmode="numeric" class="money" id="rSal" value="1.750.905">
+  <label class="f">Horas trabajadas <small>(de noche = 7:00 p. m. a 6:00 a. m.)</small></label>
+  <div class="hrs" id="rHrs"></div>
+  <div class="res" id="rRes"></div>
+</div>
+
+<!-- PRIMA -->
+<div class="panel" id="p-prima">
+  <h3>🎁 Calculadora de prima</h3>
+  <p class="sub" id="pSub"></p>
+  <label class="f">Tu salario mensual</label>
+  <input type="text" inputmode="numeric" class="money" id="pSal" value="1.750.905">
+  <label class="f">¿Desde cuándo trabajas ahí? <small>(déjalo vacío si llevas todo el semestre)</small></label>
+  <input type="date" id="pIng">
+  <div class="res" id="pRes"></div>
+</div>
+
+<!-- LIQUIDACION -->
+<div class="panel" id="p-liquidacion">
+  <h3>📄 Calculadora de liquidación</h3>
+  <p class="sub">Contrato laboral con salario fijo. Calcula todo lo que te deben al salir.</p>
+  <label class="f">Tu salario mensual</label>
+  <input type="text" inputmode="numeric" class="money" id="lSal" value="1.750.905">
+  <div class="row2">
+    <div><label class="f">Fecha de ingreso</label><input type="date" id="lIng"></div>
+    <div><label class="f">Fecha de salida</label><input type="date" id="lRet"></div>
+  </div>
+  <label class="f">¿Por qué terminó?</label>
+  <select id="lMot">
+    <option value="renuncia">Renuncié</option>
+    <option value="justa">Me despidieron con justa causa</option>
+    <option value="sinind">Me despidieron sin justa causa (contrato indefinido)</option>
+    <option value="sinfijo">Me despidieron sin justa causa (contrato a término fijo)</option>
+  </select>
+  <div id="lFinBox" style="display:none"><label class="f">¿Cuándo terminaba tu contrato?</label><input type="date" id="lFin"></div>
+  <label class="f">Días de vacaciones que ya disfrutaste <small>(en todo el contrato)</small></label>
+  <input type="text" inputmode="numeric" id="lVac" value="0">
+  <div class="res" id="lRes"></div>
+</div>
+
+<!-- NEGOCIO -->
+<div class="panel" id="p-negocio">
+  <h3>📈 ¿Cuánto gana tu negocio?</h3>
+  <p class="sub">Con números de un mes normal. Muchos negocios venden bien… y aun así pierden.</p>
+  <label class="f">Ventas del mes</label>
+  <input type="text" inputmode="numeric" class="money" id="nVen" value="6.000.000">
+  <label class="f">Costo de lo que vendiste <small>(mercancía, insumos, materiales)</small></label>
+  <input type="text" inputmode="numeric" class="money" id="nCos" value="2.400.000">
+  <div class="row2">
+    <div><label class="f">Arriendo</label><input type="text" inputmode="numeric" class="money" id="nArr" value="1.200.000"></div>
+    <div><label class="f">Servicios e internet</label><input type="text" inputmode="numeric" class="money" id="nSer" value="350.000"></div>
+  </div>
+  <div class="row2">
+    <div><label class="f">Empleados</label><input type="text" inputmode="numeric" class="money" id="nEmp" value="0"></div>
+    <div><label class="f">Otros gastos fijos</label><input type="text" inputmode="numeric" class="money" id="nOtr" value="250.000"></div>
+  </div>
+  <label class="f">Tu sueldo <small>(lo que necesitas para vivir)</small></label>
+  <input type="text" inputmode="numeric" class="money" id="nSue" value="1.750.905">
+  <div class="res" id="nRes"></div>
+</div>
+
+<section class="social" id="redes">
+  <h2>Síguenos para más tips de plata y tecnología 📲</h2>
+  <p>Publicamos herramientas nuevas, cambios de ley y apps que te simplifican la vida.</p>
+  <div class="slinks" id="slinks"></div>
+</section>
+
+<footer>
+  Contenido educativo con base en la normativa colombiana vigente (Código Sustantivo del Trabajo, Ley 2101 de 2021 y Ley 2466 de 2025). Los resultados son aproximados y no reemplazan la asesoría de un profesional para tu caso concreto.<br><br>
+  <a href="./">LV Studio Apps</a> · <a href="privacidad.html">Privacidad</a> · © 2026
+</footer>
+</div>
+
+<script>
+/* ====== CONFIGURACIÓN (cambia aquí) ====== */
+const WHATSAPP = "573187179215";
+const REDES = {
+  instagram: "lv.studio.apps",
+  tiktok: "",          // ← usuario de TikTok sin @ (si está vacío, no se muestra)
+  facebook: "",        // ← enlace completo de la página (si está vacío, no se muestra)
+  correo: "lvstudio.apps@gmail.com"
+};
+/* Cifras 2026 (revisar cada enero / julio) */
+const SMLMV = 1750905, AUX = 249095, HORAS_MES = 210;   // 42 h/semana desde 15-jul-2026
+const DOM = 0.90;                                        // recargo dominical/festivo jul-2026 a jun-2027
+/* ========================================== */
+
+const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
+const num = id => Number(String(document.getElementById(id).value).replace(/\D/g, "")) || 0;
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+const URL_PAG = "https://luisvanegas15-wq.github.io/herramientas.html";
+const compartir = (t, h) => "https://wa.me/?text=" + encodeURIComponent(t + " Calcula el tuyo gratis aquí 👉 " + URL_PAG + "#" + h);
+const parseD = v => { if (!v) return null; const [y, m, d] = v.split("-").map(Number); return {y, m, d}; };
+const iso = d => d.y + "-" + String(d.m).padStart(2, "0") + "-" + String(d.d).padStart(2, "0");
+const lastFeb = d => d.m === 2 && d.d >= (new Date(d.y, 2, 0).getDate());
+/* Días en año comercial de 360 (incluye el día inicial y el final) */
+function d360(a, b){
+  const d1 = Math.min(a.d, 30), d2 = (b.d >= 30 || lastFeb(b)) ? 30 : b.d;
+  return (b.y - a.y) * 360 + (b.m - a.m) * 30 + (d2 - d1) + 1;
+}
+const maxD = (a, b) => iso(a) > iso(b) ? a : b;
+const hoy = (() => { const t = new Date(); return {y:t.getFullYear(), m:t.getMonth() + 1, d:t.getDate()}; })();
+
+/* formato de miles al escribir */
+document.querySelectorAll(".money").forEach(el => el.addEventListener("input", () => {
+  const n = el.value.replace(/\D/g, ""); el.value = n ? Number(n).toLocaleString("es-CO") : "";
+}));
+
+function hook(txt, link, btn){ return '<div class="hook">💡<div>' + txt + ' <a href="' + link + '">' + btn + ' →</a></div></div>'; }
+function acciones(share, hash){
+  return '<div class="acts"><a class="btn btn-g" target="_blank" rel="noopener" href="' + compartir(share, hash) + '">Compartir por WhatsApp</a>' +
+    '<a class="btn btn-o" href="#redes">Ver más herramientas</a></div>';
+}
+
+/* ---------- RECARGOS ---------- */
+const TIPOS = [
+  {k:"rn",  n:"Recargo nocturno",            s:"Jornada normal de noche · +35 %",              f:0.35, extra:false},
+  {k:"dd",  n:"Domingo o festivo de día",    s:"Jornada normal · +" + DOM * 100 + " %",          f:DOM, extra:false},
+  {k:"dn",  n:"Domingo o festivo de noche",  s:"Jornada normal · +" + Math.round((DOM + .35) * 100) + " %", f:DOM + 0.35, extra:false},
+  {k:"ed",  n:"Hora extra de día",           s:"Se paga la hora + 25 %",                        f:1.25, extra:true},
+  {k:"en",  n:"Hora extra de noche",         s:"Se paga la hora + 75 %",                        f:1.75, extra:true},
+  {k:"edd", n:"Extra de día en domingo/festivo",  s:"Se paga la hora + " + Math.round((DOM + .25) * 100) + " %", f:1 + DOM + 0.25, extra:true},
+  {k:"edn", n:"Extra de noche en domingo/festivo",s:"Se paga la hora + " + Math.round((DOM + .75) * 100) + " %", f:1 + DOM + 0.75, extra:true}
+];
+document.getElementById("rHrs").innerHTML = TIPOS.map(t =>
+  '<div class="hr"><div><b>' + t.n + '</b><small>' + t.s + '</small></div><div class="step">' +
+  '<button type="button" data-k="' + t.k + '" data-d="-1">−</button><input type="text" inputmode="numeric" id="h_' + t.k + '" value="0">' +
+  '<button type="button" data-k="' + t.k + '" data-d="1">+</button></div></div>').join("");
+document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => {
+  const i = document.getElementById("h_" + b.dataset.k); i.value = Math.max(0, (Number(i.value) || 0) + Number(b.dataset.d)); calcRec();
+}));
+function calcRec(){
+  const sal = num("rSal"), h = sal / HORAS_MES;
+  let tot = 0, det = "", horas = 0;
+  TIPOS.forEach(t => {
+    const n = Number(document.getElementById("h_" + t.k).value) || 0; if (!n) return;
+    const v = n * h * t.f; tot += v; horas += n;
+    det += '<div><span>' + n + ' h · ' + t.n + '</span><b>' + cop(v) + '</b></div>';
+  });
+  const box = document.getElementById("rRes");
+  if (!horas){ box.innerHTML = '<div class="lbl">Tu hora ordinaria vale</div><div class="big">' + cop(h) + '</div><div class="msg">Suma con los botones + las horas nocturnas, de domingo, festivo o extra que trabajaste.</div>'; return; }
+  box.innerHTML = '<div class="lbl">Te deben sumar a tu sueldo</div><div class="big">' + cop(tot) + '</div>' +
+    '<div class="msg">Por ' + horas + ' horas con recargo o extra. Tu hora ordinaria vale ' + cop(h) + '.</div><div class="det">' + det + '</div>' +
+    acciones("Me deben " + cop(tot) + " en recargos y horas extra este mes 😳", "recargos") +
+    hook("¿Ese dinero se te va sin darte cuenta? Organízalo con Respira Pro, nuestra app de finanzas.", "./#apps", "Conócela") +
+    '<p class="note">Los recargos (nocturno, dominical) se suman a tu sueldo porque la hora base ya está incluida en él; las horas extra se pagan completas. Máximo 2 horas extra al día y 12 a la semana.</p>';
+}
+
+/* ---------- PRIMA ---------- */
+function semestre(){ return hoy.m >= 7 ? {ini:{y:hoy.y, m:7, d:1}, fin:{y:hoy.y, m:12, d:30}, paga:"20 de diciembre"} : {ini:{y:hoy.y, m:1, d:1}, fin:{y:hoy.y, m:6, d:30}, paga:"30 de junio"}; }
+function calcPrima(){
+  const s = semestre(), sal = num("pSal");
+  document.getElementById("pSub").textContent = "Semestre actual · se paga a más tardar el " + s.paga + ".";
+  const ing = parseD(document.getElementById("pIng").value);
+  const desde = ing ? maxD(ing, s.ini) : s.ini;
+  const dias = Math.max(0, Math.min(180, d360(desde, s.fin)));
+  const aux = sal <= 2 * SMLMV ? AUX : 0;
+  const prima = (sal + aux) * dias / 360;
+  document.getElementById("pRes").innerHTML = '<div class="lbl">Tu prima de este semestre</div><div class="big">' + cop(prima) + '</div>' +
+    '<div class="msg">Por ' + dias + ' días trabajados' + (dias >= 180 ? ' (semestre completo)' : '') + '.</div>' +
+    '<div class="det"><div><span>Salario</span><b>' + cop(sal) + '</b></div><div><span>Auxilio de transporte</span><b>' + (aux ? cop(aux) : 'No aplica') + '</b></div><div><span>Fórmula</span><b>(salario + auxilio) × ' + dias + ' / 360</b></div></div>' +
+    acciones("Mi prima de este semestre es de " + cop(prima) + " 🎁", "prima") +
+    hook("¿Tienes deudas? Con Respira ves cuánto ahorras si abonas tu prima y en qué mes quedas libre.", "./#apps", "Ver Respira") +
+    '<p class="note">El auxilio de transporte se incluye si ganas hasta 2 salarios mínimos (' + cop(2 * SMLMV) + ').</p>';
+}
+
+/* ---------- LIQUIDACIÓN ---------- */
+document.getElementById("lMot").addEventListener("change", () => {
+  document.getElementById("lFinBox").style.display = document.getElementById("lMot").value === "sinfijo" ? "block" : "none"; calcLiq();
+});
+function calcLiq(){
+  const box = document.getElementById("lRes"), sal = num("lSal");
+  const ing = parseD(document.getElementById("lIng").value), ret = parseD(document.getElementById("lRet").value);
+  if (!ing || !ret || iso(ret) < iso(ing)){ box.className = "res"; box.innerHTML = '<div class="lbl">Pon tu fecha de ingreso y de salida</div><div class="msg">Y te mostramos cesantías, intereses, prima, vacaciones e indemnización, uno por uno.</div>'; return; }
+  const total = d360(ing, ret);
+  const aux = sal <= 2 * SMLMV ? AUX : 0, base = sal + aux;
+  const dCes = d360(maxD(ing, {y:ret.y, m:1, d:1}), ret);
+  const dPri = d360(maxD(ing, {y:ret.y, m:ret.m <= 6 ? 1 : 7, d:1}), ret);
+  const ces = base * dCes / 360, int = ces * 0.12 * dCes / 360, pri = base * dPri / 360;
+  const vacGan = total * 15 / 360, vacPen = Math.max(0, vacGan - num("lVac")), vac = sal / 30 * vacPen;
+  const mot = document.getElementById("lMot").value;
+  let ind = 0, indTxt = "";
+  if (mot === "sinind"){
+    const alto = sal >= 10 * SMLMV, p1 = alto ? 20 : 30, pn = alto ? 15 : 20;
+    const dias = total <= 360 ? p1 : p1 + (total - 360) / 360 * pn;
+    ind = sal / 30 * dias; indTxt = Math.round(dias * 10) / 10 + " días de salario";
+  } else if (mot === "sinfijo"){
+    const fin = parseD(document.getElementById("lFin").value);
+    if (fin && iso(fin) > iso(ret)){ const dias = d360(ret, fin) - 1; ind = sal / 30 * dias; indTxt = dias + " días que faltaban del contrato"; }
+    else indTxt = "pon la fecha en que terminaba tu contrato";
+  }
+  const tot = ces + int + pri + vac + ind;
+  const fila = (t, v, s) => '<div><span>' + t + (s ? ' <small>(' + s + ')</small>' : '') + '</span><b>' + cop(v) + '</b></div>';
+  box.className = "res";
+  box.innerHTML = '<div class="lbl">Tu liquidación aproximada</div><div class="big">' + cop(tot) + '</div>' +
+    '<div class="msg">Por ' + total + ' días trabajados (año comercial de 360 días).</div><div class="det">' +
+    fila("Cesantías", ces, dCes + " días de " + ret.y) + fila("Intereses de cesantías (12 %)", int) + fila("Prima", pri, dPri + " días del semestre") +
+    fila("Vacaciones pendientes", vac, (Math.round(vacPen * 10) / 10) + " días") +
+    (mot === "sinind" || mot === "sinfijo" ? fila("Indemnización", ind, indTxt) : "") + '</div>' +
+    acciones("Calculé mi liquidación: " + cop(tot) + " 📄", "liquidacion") +
+    hook("Antes de gastarla, haz un plan: Respira Pro te arma presupuesto, metas y control de deudas.", "./#apps", "Conócela") +
+    '<p class="note">Supone que las cesantías de años anteriores ya fueron consignadas al fondo. Si te deben salario de días trabajados del último mes, súmalo aparte. Tienen hasta el día de la salida para pagarte; si no, puede generarse indemnización moratoria.</p>';
+}
+
+/* ---------- NEGOCIO ---------- */
+function calcNeg(){
+  const ven = num("nVen"), cos = num("nCos"), fijos = num("nArr") + num("nSer") + num("nEmp") + num("nOtr"), sue = num("nSue");
+  const bruta = ven - cos, neta = bruta - fijos, libre = neta - sue;
+  const mc = ven ? bruta / ven : 0;
+  const pe = mc > 0 ? (fijos + sue) / mc : 0;
+  const box = document.getElementById("nRes");
+  box.className = "res" + (libre < 0 ? " bad" : "");
+  const veredicto = !ven ? "Escribe las ventas de un mes normal." :
+    libre >= 0 ? "Tu negocio te paga tu sueldo y además deja " + cop(libre) + " de ganancia. ¡Bien!" :
+    neta >= 0 ? "El negocio deja " + cop(neta) + ", pero no alcanza para tu sueldo completo. Te faltan " + cop(-libre) + "." :
+    "Ojo: el negocio está perdiendo " + cop(-neta) + " al mes, incluso antes de tu sueldo.";
+  box.innerHTML = '<div class="lbl">Ganancia real (después de tu sueldo)</div><div class="big">' + cop(libre) + '</div>' +
+    '<div class="msg">' + veredicto + '</div><div class="det">' +
+    '<div><span>Ventas</span><b>' + cop(ven) + '</b></div>' +
+    '<div><span>− Costo de lo vendido</span><b>' + cop(cos) + '</b></div>' +
+    '<div><span>= Ganancia bruta (' + Math.round(mc * 100) + ' % de cada venta)</span><b>' + cop(bruta) + '</b></div>' +
+    '<div><span>− Gastos fijos</span><b>' + cop(fijos) + '</b></div>' +
+    '<div><span>− Tu sueldo</span><b>' + cop(sue) + '</b></div>' +
+    '<div><span>🎯 Punto de equilibrio</span><b>' + (pe ? cop(pe) + '/mes' : '—') + '</b></div>' +
+    (pe ? '<div><span>Eso es vender al día (26 días)</span><b>' + cop(pe / 26) + '</b></div>' : '') + '</div>' +
+    acciones(libre >= 0 ? "Mi negocio deja " + cop(libre) + " al mes después de mi sueldo 📈" : "Descubrí cuánto gana de verdad mi negocio 📈", "negocio") +
+    hook("Para saber esto cada día sin hacer cuentas, lleva tu caja y tus citas con MiCita.", "./#apps", "Ver MiCita") +
+    '<p class="note">Punto de equilibrio: lo mínimo que debes vender al mes para cubrir gastos fijos y tu sueldo sin perder.</p>';
+}
+
+/* ---------- PESTAÑAS ---------- */
+const CALC = {recargos:calcRec, prima:calcPrima, liquidacion:calcLiq, negocio:calcNeg};
+function abrir(t, scroll){
+  if (!CALC[t]) return;
+  document.querySelectorAll(".tool").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + t));
+  CALC[t]();
+  if (scroll) document.getElementById("p-" + t).scrollIntoView({behavior:"smooth", block:"start"});
+  history.replaceState(null, "", "#" + t);
+}
+document.querySelectorAll(".tool").forEach(b => b.addEventListener("click", () => abrir(b.dataset.t, true)));
+document.getElementById("p-recargos").addEventListener("input", calcRec);
+document.getElementById("p-prima").addEventListener("input", calcPrima);
+document.getElementById("p-liquidacion").addEventListener("input", calcLiq);
+document.getElementById("p-negocio").addEventListener("input", calcNeg);
+document.getElementById("lRet").value = iso(hoy);
+abrir(CALC[location.hash.slice(1)] ? location.hash.slice(1) : "recargos", !!location.hash);
+
+/* ---------- REDES ---------- */
+const IC = {
+  ig:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.2C14.3 1.1 9.7 1.1 8 1.2 6.4 1.3 5 1.6 3.8 2.8S2.2 5.5 2.1 7.1C2 8.8 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.2 0-7.9zm-2.1 9.9a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.2 3.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/></svg>',
+  tt:'<svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.2V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8l-1-.1z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.8v4h2.3V22.5H14V12.5h3.3l.4-4H14z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+  ml:'<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>',
+  web:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8.1 8h-3a8 8 0 0 1 4.4-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4z"/></svg>'
+};
+const L = [];
+if (REDES.instagram) L.push({u:"https://instagram.com/" + REDES.instagram, i:IC.ig, c:"linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)", t:"Instagram", s:"@" + REDES.instagram});
+if (REDES.tiktok) L.push({u:"https://www.tiktok.com/@" + REDES.tiktok, i:IC.tt, c:"#000", t:"TikTok", s:"@" + REDES.tiktok});
+if (REDES.facebook) L.push({u:REDES.facebook, i:IC.fb, c:"#1877F2", t:"Facebook", s:"LV Studio Apps"});
+L.push({u:wa("Hola LV Studio, vengo de las calculadoras gratis."), i:IC.wa, c:"#22C55E", t:"WhatsApp", s:"318 717 9215"});
+L.push({u:"./", i:IC.web, c:"#6D5DF6", t:"Nuestras apps", s:"Apps colombianas con pago único", self:true});
+if (REDES.correo) L.push({u:"mailto:" + REDES.correo, i:IC.ml, c:"#F5B544", t:"Correo", s:REDES.correo, self:true});
+document.getElementById("slinks").innerHTML = L.map(x =>
+  '<a class="sl" href="' + x.u + '"' + (x.self ? '' : ' target="_blank" rel="noopener"') + '><span class="si" style="background:' + x.c + '">' + x.i + '</span><span><b>' + x.t + '</b><small>' + x.s + '</small></span><span class="go">›</span></a>').join("");
+</script>
+</body>
+</html>
