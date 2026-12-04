@@ -99,6 +99,15 @@ details.tab summary{cursor:pointer;font-weight:600;color:var(--vio)}
 .facts div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
 .facts b{display:block;font-size:18px}
 .facts small{color:var(--mut);font-size:12px}
+.apps3{display:flex;flex-direction:column;gap:10px}
+.a3{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 6px 18px rgba(19,33,63,.05)}
+.a3 img{width:54px;height:54px;border-radius:14px;flex:none;object-fit:cover}
+.a3 div{flex:1;min-width:0}.a3 b{font-size:15px;display:block}.a3 small{color:var(--mut);font-size:12.5px;display:block;line-height:1.35}
+.a3 .pr{font-weight:800;font-size:15px;margin-top:2px}.a3 .pr s{color:#94A0BC;font-weight:500;font-size:12px;margin-left:4px}
+.a3 .btn{padding:9px 14px;font-size:13px;flex:none}
+.lista{background:#fff;border:2px solid #DDD6FE;border-radius:24px;padding:20px;margin-top:26px}
+.lista h3{font-size:20px;line-height:1.2}.lista p{color:var(--mut);font-size:14px;margin-top:4px}
+.lista .chk{align-items:flex-start;font-size:12.5px}
 .social{background:var(--navy);color:#fff;border-radius:28px;padding:28px 22px;margin:34px 0 20px;text-align:center}
 .social h2{font-size:24px;line-height:1.2}
 .social p{color:#C7D2E8;font-size:14px;margin:6px 0 18px}
@@ -242,6 +251,32 @@ footer a{color:var(--txt);font-weight:600}
   <input type="text" inputmode="numeric" class="money" id="nSue" value="1.750.905">
   <div class="res" id="nRes"></div>
 </div>
+
+<h2 class="sec">⭐ Apps más pedidas</h2>
+<div class="apps3">
+  <div class="a3"><img src="rs-icon.png" alt="Respira"><div><b>Respira</b><small>Sal de deudas: qué pagar primero y en qué mes quedas libre.</small><div class="pr">$39.900<s>$59.900</s></div></div><a class="btn btn-g" href="https://luisvanegas15-wq.github.io/Respira/" target="_blank" rel="noopener">Probar</a></div>
+  <div class="a3"><img src="mc-icon.png" alt="MiCita"><div><b>MiCita</b><small>Agenda, clientes y caja para negocios de belleza.</small><div class="pr">$49.900<s>$79.900</s></div></div><a class="btn btn-g" href="https://luisvanegas15-wq.github.io/Mi-Cita/" target="_blank" rel="noopener">Probar</a></div>
+  <div class="a3"><img src="pf-icon.png" alt="PlanFuerte"><div><b>PlanFuerte</b><small>Tu entrenador en el celular: gym o casa.</small><div class="pr">$29.900<s>$39.900</s></div></div><a class="btn btn-g" href="https://luisvanegas15-wq.github.io/Plan-Fuerte/" target="_blank" rel="noopener">Probar</a></div>
+  <a class="btn btn-o" href="./#apps">Ver todas las apps →</a>
+</div>
+
+<form class="lista" id="lista">
+  <h3>🔔 Únete a la lista VIP</h3>
+  <p>Te avisamos primero de calculadoras nuevas, cambios de ley y lanzamientos con precio especial.</p>
+  <label class="f">Tu nombre</label>
+  <input type="text" id="lNom" required placeholder="Ej: Laura">
+  <label class="f">¿Qué te interesa más?</label>
+  <select id="lInt">
+    <option>Salir de deudas y organizar mi plata</option>
+    <option>Mis derechos laborales (prima, liquidación, recargos)</option>
+    <option>Una app para mi negocio</option>
+    <option>Una página web para mi negocio</option>
+    <option>Apps de bienestar o estudio</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="lOk" required> Autorizo a LV Studio a usar mis datos solo para enviarme novedades, según la Ley 1581 de 2012. Puedo pedir que los eliminen cuando quiera.</label>
+  <button class="btn btn-v" type="submit" style="width:100%;margin-top:14px">Quiero estar en la lista 🚀</button>
+  <p class="note" style="text-align:center">Se abre WhatsApp con tu mensaje listo; solo dale enviar.</p>
+</form>
 
 <section class="social" id="redes">
   <h2>Síguenos para más tips de plata y tecnología 📲</h2>
@@ -554,6 +589,13 @@ document.getElementById("p-credito").addEventListener("input", calcCred);
 document.getElementById("p-credito").addEventListener("change", calcCred);
 document.getElementById("lRet").value = iso(hoy);
 abrir(CALC[location.hash.slice(1)] ? location.hash.slice(1) : "recargos", !!location.hash);
+
+/* ---------- LISTA VIP ---------- */
+document.getElementById("lista").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = document.getElementById("lNom").value.trim(), i = document.getElementById("lInt").value;
+  window.open(wa("Hola LV Studio, soy " + n + ". Quiero unirme a la lista VIP. Me interesa: " + i + "."), "_blank");
+});
 
 /* ---------- REDES ---------- */
 const IC = {
