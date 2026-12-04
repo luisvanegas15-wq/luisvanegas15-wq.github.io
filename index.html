@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LV Studio Apps · Una app para cada necesidad</title>
 <meta name="description" content="Apps colombianas para tu negocio, tus finanzas, tu estudio y tu bienestar. Pago único, funcionan en tu celular. LV Studio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luisvanegas15-wq.github.io/">
+<meta property="og:title" content="LV Studio Apps · Una app para cada necesidad">
+<meta property="og:description" content="Apps colombianas con pago único y páginas web con agenda de citas. Prueba gratis y calculadoras gratis.">
+<meta property="og:image" content="https://luisvanegas15-wq.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -41,6 +48,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .stats div{text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 24px;box-shadow:0 6px 20px rgba(19,33,63,.05)}
 .stats b{display:block;font-size:28px;color:var(--txt)}
 .stats small{color:var(--mut);font-size:13px}
+@media(max-width:620px){.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{padding:12px 6px}.stats b{font-size:20px}.stats small{font-size:11px;display:block;line-height:1.3}}
 section{padding:50px 0}
 .st{text-align:center;margin-bottom:26px}
 .st h2{font-size:clamp(30px,5vw,44px);line-height:1.15}
@@ -193,6 +201,20 @@ footer a{color:var(--txt);font-weight:600}
 .vs td.lv{background:#F7F7FF;font-weight:700;color:var(--txt)}
 .vs tr:last-child td{border-bottom:none}
 .vs-wrap{overflow-x:auto}
+.soon-box{margin-top:22px;background:#fff;border:1px dashed #C9D2E4;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.soon-box p{flex:1;min-width:220px}.soon-box b{color:var(--txt)}
+@media(max-width:700px){
+.vs{min-width:0;box-shadow:none;background:transparent;border-radius:0;font-size:14px}
+.vs thead{display:none}
+.vs tbody,.vs tr,.vs td{display:block}
+.vs tr{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;box-shadow:0 6px 18px rgba(19,33,63,.06)}
+.vs td{border-bottom:1px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between;gap:12px;text-align:right}
+.vs td:first-child{background:#F8FAFD;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.6px;color:var(--mut);text-align:left}
+.vs td:nth-child(2)::before{content:"Agencia";font-weight:600;color:var(--mut);text-align:left;flex:none}
+.vs td:nth-child(3)::before{content:"Plataforma";font-weight:600;color:var(--mut);text-align:left;flex:none}
+.vs td.lv::before{content:"LV Studio";color:var(--vio);font-weight:800;text-align:left;flex:none}
+.vs td.lv{border-bottom:none}
+}
 .vs-note{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:860px){.trust{grid-template-columns:1fr 1fr}}
@@ -237,7 +259,6 @@ footer a{color:var(--txt);font-weight:600}
   </div>
   <div class="stats">
     <div><b id="nDisp">0</b><small>apps disponibles</small></div>
-    <div><b id="nSoon">0</b><small>en camino</small></div>
     <div><b>1 pago</b><small>sin mensualidades</small></div>
     <div><b>7 días</b><small>de garantía en Hotmart</small></div>
   </div>
@@ -299,6 +320,7 @@ footer a{color:var(--txt);font-weight:600}
     <div class="st"><h2>Nuestras <span>apps</span></h2><p>Toca una app para ver qué hace, para quién es y cuánto cuesta.</p></div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
+    <div class="soon-box" id="soonBox"><p id="soonTxt"></p><a class="btn btn-o btn-s" data-wa="Hola LV Studio, avísenme cuando salgan sus apps nuevas.">Avísame cuando salgan</a></div>
   </div>
 </section>
 
@@ -555,7 +577,7 @@ let catSel = "todas";
 
 function pintarFiltros(){
   const f = document.getElementById("filters"); f.innerHTML = "";
-  CATS.forEach(([k,t]) => {
+  CATS.filter(([k]) => k === "todas" || APPS.some(a => a.cat === k && a.estado !== "pronto")).forEach(([k,t]) => {
     const b = document.createElement("button");
     b.className = "f" + (k === catSel ? " on" : ""); b.textContent = t;
     b.onclick = () => { catSel = k; pintarFiltros(); pintarApps(); };
@@ -565,8 +587,7 @@ function pintarFiltros(){
 
 function pintarApps(){
   const g = document.getElementById("grid"); g.innerHTML = "";
-  APPS.filter(a => catSel === "todas" || a.cat === catSel)
-      .sort((x,y) => (x.estado === "pronto") - (y.estado === "pronto"))
+  APPS.filter(a => a.estado !== "pronto" && (catSel === "todas" || a.cat === catSel))
       .forEach(a => {
     const el = document.createElement("article");
     el.className = "app" + (a.estado === "pronto" ? " soon" : "");
@@ -635,7 +656,9 @@ document.getElementById("meses").addEventListener("input", calcular);
 calcular();
 
 document.getElementById("nDisp").textContent = APPS.filter(a => a.estado === "venta").length;
-document.getElementById("nSoon").textContent = APPS.filter(a => a.estado === "pronto").length;
+const PRONTO = APPS.filter(a => a.estado === "pronto");
+document.getElementById("soonTxt").innerHTML = PRONTO.length ? "<b>Vienen en camino:</b> " + PRONTO.map(a => a.ico + " " + a.n).join(" · ") : "";
+document.getElementById("soonBox").style.display = PRONTO.length ? "" : "none";
 pintarFiltros(); pintarApps();
 
 document.querySelectorAll("[data-wa]").forEach(el => { el.href = wa(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; });
