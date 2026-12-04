@@ -67,6 +67,10 @@ input:focus,select:focus{outline:none;border-color:var(--vio)}
 .step{display:flex;align-items:center;gap:6px;flex:none}
 .step button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700;cursor:pointer;color:var(--txt);font-family:inherit}
 .step input{width:52px;text-align:center;padding:7px 4px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:16px}
+.hrs .hr.mas{display:none}
+.hrs.abierto .hr.mas{display:flex;animation:fade .25s}
+.vermas{border:1.5px dashed #C4B5FD;background:#F5F3FF;color:#5B21B6;border-radius:14px;padding:12px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:center}
+.vermas small{display:block;font-weight:500;color:#7C6FB0;font-size:12px}
 .chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--mut)}
 .res{margin-top:18px;border-radius:20px;padding:20px;background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border:2px solid #BBF7D0}
 .res.bad{background:linear-gradient(135deg,#FEF2F2,#FFF7ED);border-color:#FECACA}
@@ -358,10 +362,17 @@ const TIPOS = [
   {k:"edd", n:"Extra de día en domingo/festivo",  s:"Se paga la hora + " + Math.round((DOM + .25) * 100) + " %", f:1 + DOM + 0.25, extra:true},
   {k:"edn", n:"Extra de noche en domingo/festivo",s:"Se paga la hora + " + Math.round((DOM + .75) * 100) + " %", f:1 + DOM + 0.75, extra:true}
 ];
+const TOP = ["dd", "ed"];                       /* las 2 que se ven primero */
+TIPOS.sort((a, b) => TOP.includes(b.k) - TOP.includes(a.k));
 document.getElementById("rHrs").innerHTML = TIPOS.map(t =>
-  '<div class="hr"><div><b>' + t.n + '</b><small>' + t.s + '</small></div><div class="step">' +
+  '<div class="hr' + (TOP.includes(t.k) ? '' : ' mas') + '"><div><b>' + t.n + '</b><small>' + t.s + '</small></div><div class="step">' +
   '<button type="button" data-k="' + t.k + '" data-d="-1">−</button><input type="text" inputmode="numeric" id="h_' + t.k + '" value="0">' +
-  '<button type="button" data-k="' + t.k + '" data-d="1">+</button></div></div>').join("");
+  '<button type="button" data-k="' + t.k + '" data-d="1">+</button></div></div>').join("") +
+  '<button type="button" class="vermas" id="rMas">＋ Ver más tipos de horas (' + (TIPOS.length - TOP.length) + ')<small>Nocturnas, extras de noche y en domingo</small></button>';
+document.getElementById("rMas").addEventListener("click", () => {
+  const box = document.getElementById("rHrs"), abierto = box.classList.toggle("abierto");
+  document.getElementById("rMas").innerHTML = abierto ? "－ Ver menos" : "＋ Ver más tipos de horas (" + (TIPOS.length - TOP.length) + ")<small>Nocturnas, extras de noche y en domingo</small>";
+});
 document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => {
   const i = document.getElementById("h_" + b.dataset.k); i.value = Math.max(0, (Number(i.value) || 0) + Number(b.dataset.d)); calcRec();
 }));
