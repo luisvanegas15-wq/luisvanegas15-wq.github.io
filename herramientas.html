@@ -2,6 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Las calculadoras viven dentro de la web principal. Si alguien abre esta página sola, lo llevamos allá. */
+var EMBED = /[?&]embed=1/.test(location.search);
+if (!EMBED && window.top === window.self) location.replace("./" + (location.hash || "#calculadoras"));
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadoras gratis · Recargos, prima, liquidación y negocio | LV Studio</title>
 <meta name="description" content="¿Cuánto te deben por ese turno? Calcula gratis recargos y horas extra, prima, liquidación, la tasa real de tu crédito y la ganancia real de tu negocio, con la ley colombiana vigente.">
@@ -121,6 +126,17 @@ details.tab summary{cursor:pointer;font-weight:600;color:var(--vio)}
 .sl .go{margin-left:auto;font-size:20px;opacity:.7}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 34px}
 footer a{color:var(--txt);font-weight:600}
+body.embed{background:transparent;background-image:none}
+body.embed header.top,body.embed .hero,body.embed h2.sec,body.embed .apps3,body.embed #lista,body.embed #redes,body.embed footer{display:none}
+body.embed .wrap{padding:0 2px}
+body.embed .panel{margin-top:14px}
+@media(max-width:520px){
+body.embed .tools{grid-template-columns:1fr 1fr;gap:8px}
+body.embed .tool{flex-direction:column;gap:6px;padding:12px;border-radius:16px}
+body.embed .tool .i{width:38px;height:38px;font-size:20px;border-radius:12px}
+body.embed .tool b{font-size:13.5px}
+body.embed .tool small,body.embed .tool .tag,body.embed .tool br{display:none}
+}
 </style>
 </head>
 <body>
@@ -257,7 +273,7 @@ footer a{color:var(--txt);font-weight:600}
   <div class="a3"><img src="rs-icon.png" alt="Respira"><div><b>Respira</b><small>Sal de deudas: qué pagar primero y en qué mes quedas libre.</small><div class="pr">$39.900<s>$59.900</s></div></div><a class="btn btn-g" href="https://luisvanegas15-wq.github.io/Respira/" target="_blank" rel="noopener">Probar</a></div>
   <div class="a3"><img src="mc-icon.png" alt="MiCita"><div><b>MiCita</b><small>Agenda, clientes y caja para negocios de belleza.</small><div class="pr">$49.900<s>$79.900</s></div></div><a class="btn btn-g" href="https://luisvanegas15-wq.github.io/Mi-Cita/" target="_blank" rel="noopener">Probar</a></div>
   <div class="a3"><img src="pf-icon.png" alt="PlanFuerte"><div><b>PlanFuerte</b><small>Tu entrenador en el celular: gym o casa.</small><div class="pr">$29.900<s>$39.900</s></div></div><a class="btn btn-g" href="https://luisvanegas15-wq.github.io/Plan-Fuerte/" target="_blank" rel="noopener">Probar</a></div>
-  <a class="btn btn-o" href="./#apps">Ver todas las apps →</a>
+  <a class="btn btn-o" href="./#apps" target="_top">Ver todas las apps →</a>
 </div>
 
 <form class="lista" id="lista">
@@ -308,7 +324,7 @@ const DOM = 0.90;                                        // recargo dominical/fe
 const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
 const num = id => Number(String(document.getElementById(id).value).replace(/\D/g, "")) || 0;
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
-const URL_PAG = "https://luisvanegas15-wq.github.io/herramientas.html";
+const URL_PAG = "https://luisvanegas15-wq.github.io/";
 const compartir = (t, h) => "https://wa.me/?text=" + encodeURIComponent(t + " Calcula el tuyo gratis aquí 👉 " + URL_PAG + "#" + h);
 const parseD = v => { if (!v) return null; const [y, m, d] = v.split("-").map(Number); return {y, m, d}; };
 const iso = d => d.y + "-" + String(d.m).padStart(2, "0") + "-" + String(d.d).padStart(2, "0");
@@ -326,10 +342,10 @@ document.querySelectorAll(".money").forEach(el => el.addEventListener("input", (
   const n = el.value.replace(/\D/g, ""); el.value = n ? Number(n).toLocaleString("es-CO") : "";
 }));
 
-function hook(txt, link, btn){ return '<div class="hook">💡<div>' + txt + ' <a href="' + link + '">' + btn + ' →</a></div></div>'; }
+function hook(txt, link, btn){ return '<div class="hook">💡<div>' + txt + ' <a href="' + link + '" target="_top">' + btn + ' →</a></div></div>'; }
 function acciones(share, hash){
   return '<div class="acts"><a class="btn btn-g" target="_blank" rel="noopener" href="' + compartir(share, hash) + '">Compartir por WhatsApp</a>' +
-    '<a class="btn btn-o" href="#redes">Ver más herramientas</a></div>';
+    '<a class="btn btn-o" href="./#redes" target="_top">Síguenos en redes</a></div>';
 }
 
 /* ---------- RECARGOS ---------- */
@@ -577,8 +593,11 @@ function abrir(t, scroll){
   document.querySelectorAll(".tool").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + t));
   CALC[t]();
-  if (scroll) document.getElementById("p-" + t).scrollIntoView({behavior:"smooth", block:"start"});
-  history.replaceState(null, "", "#" + t);
+  if (scroll){
+    if (EMBED && window.parent !== window) window.parent.postMessage({lvCalcScroll: document.getElementById("p-" + t).offsetTop}, "*");
+    else document.getElementById("p-" + t).scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  if (!EMBED) history.replaceState(null, "", "#" + t);
 }
 document.querySelectorAll(".tool").forEach(b => b.addEventListener("click", () => abrir(b.dataset.t, true)));
 document.getElementById("p-recargos").addEventListener("input", calcRec);
@@ -588,7 +607,14 @@ document.getElementById("p-negocio").addEventListener("input", calcNeg);
 document.getElementById("p-credito").addEventListener("input", calcCred);
 document.getElementById("p-credito").addEventListener("change", calcCred);
 document.getElementById("lRet").value = iso(hoy);
-abrir(CALC[location.hash.slice(1)] ? location.hash.slice(1) : "recargos", !!location.hash);
+if (EMBED) document.body.classList.add("embed");
+const tab0 = location.hash.slice(1);
+abrir(CALC[tab0] ? tab0 : "recargos", false);
+/* avisar a la página principal la altura, para que no haya scroll doble */
+if (EMBED && window.parent !== window){
+  const aviso = () => window.parent.postMessage({lvCalcH: document.documentElement.scrollHeight}, "*");
+  new ResizeObserver(aviso).observe(document.body); aviso();
+}
 
 /* ---------- LISTA VIP ---------- */
 document.getElementById("lista").addEventListener("submit", e => {

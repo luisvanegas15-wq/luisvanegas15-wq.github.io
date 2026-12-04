@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LV Studio Apps · Una app para cada necesidad</title>
-<meta name="description" content="Apps colombianas para tu negocio, tus finanzas, tu estudio y tu bienestar. Pago único, funcionan en tu celular. LV Studio.">
+<meta name="description" content="Calculadoras gratis de prima, liquidación, recargos y créditos, apps colombianas con pago único y páginas web para tu negocio. LV Studio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luisvanegas15-wq.github.io/">
 <meta property="og:title" content="LV Studio Apps · Una app para cada necesidad">
@@ -233,6 +233,33 @@ footer a{color:var(--txt);font-weight:600}
 .fgrid a{display:block;color:var(--mut);font-weight:500;margin-bottom:6px}
 .fgrid a:hover{color:var(--txt)}
 .fbottom{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#calculadoras .eyebrow{display:block;text-align:center}
+.calc-h{text-align:center;font-size:clamp(28px,6vw,42px);line-height:1.1;margin-top:6px}
+.calc-h span{color:var(--green,#16A34A);display:block}
+.calc-p{text-align:center;color:var(--mut);max-width:620px;margin:10px auto 0}
+#calcFrame{display:block;width:100%;max-width:720px;margin:18px auto 0;border:0;height:900px;background:transparent;overflow:hidden}
+.calc-legal{font-size:12px;color:var(--mut);text-align:center;max-width:620px;margin:10px auto 0}
+.calc-web{display:flex;gap:14px;align-items:center;max-width:720px;margin:18px auto 0;background:linear-gradient(135deg,#6D5DF6,#8B7BFF);color:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 10px 26px rgba(109,93,246,.25)}
+.calc-web>span:first-child{font-size:30px}
+.calc-web b{display:block;font-size:16px;line-height:1.25}.calc-web small{opacity:.9;font-size:13px}
+.red-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.red-grid{grid-template-columns:1fr}}
+.vip{background:#fff;border:2px solid #DDD6FE;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.vip h3,.redes h3{font-size:21px;line-height:1.2}
+.vip p{color:var(--mut);font-size:14px}
+.vip input[type=text],.vip select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:16px;background:#FBFCFE;color:var(--txt)}
+.vip-ok{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mut)}
+.vip .btn{width:100%}
+.vip-n{text-align:center;color:var(--mut);font-size:12px}
+.redes{background:#14254A;color:#fff;border-radius:24px;padding:22px}
+.redes p{color:#C7D2E8;font-size:14px;margin:4px 0 14px}
+#redLinks{display:flex;flex-direction:column;gap:10px}
+.rl{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;color:#fff}
+.rl:hover{background:rgba(255,255,255,.16)}
+.rl i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;font-style:normal}
+.rl i svg{width:22px;height:22px;fill:#fff}
+.rl b{display:block;font-size:15px}.rl small{color:#C7D2E8;font-size:12px}
+.rl em{margin-left:auto;font-style:normal;font-size:20px;opacity:.7}
 </style>
 </head>
 <body>
@@ -243,7 +270,7 @@ footer a{color:var(--txt);font-weight:600}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
       <span>LV STUDIO<small>APPS</small></span>
     </a>
-    <div class="links"><a href="#nosotros">Nosotros</a><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a><a href="herramientas.html">Calculadoras</a></div>
+    <div class="links"><a href="#calculadoras">Calculadoras</a><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a><a href="#calculadoras">Calculadoras</a></div>
     <a class="btn btn-g btn-s" data-wa="Hola LV Studio, quiero información sobre sus apps.">WhatsApp</a>
   </div>
 </nav>
@@ -255,7 +282,7 @@ footer a{color:var(--txt);font-weight:600}
   <div class="cta">
     <a href="#apps" class="btn btn-g">Ver las apps</a>
     <a href="#webs" class="btn btn-o">Quiero mi página web</a>
-    <a href="herramientas.html" class="btn btn-a">🧮 Calculadoras gratis</a>
+    <a href="#calculadoras" class="btn btn-a">🧮 Calculadoras gratis</a>
   </div>
   <div class="stats">
     <div><b id="nDisp">0</b><small>apps disponibles</small></div>
@@ -263,6 +290,17 @@ footer a{color:var(--txt);font-weight:600}
     <div><b>7 días</b><small>de garantía en Hotmart</small></div>
   </div>
 </header>
+
+<section id="calculadoras" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow">Gratis · Ley colombiana 2026</span>
+    <h2 class="calc-h">¿Cuánto te deben? <span>Calcúlalo gratis</span></h2>
+    <p class="calc-p">Recargos y festivos, prima, liquidación, créditos, insolvencia y la ganancia real de tu negocio. Sin registrarte.</p>
+    <iframe id="calcFrame" title="Calculadoras gratis" src="herramientas.html?embed=1" loading="eager" scrolling="no"></iframe>
+    <p class="calc-legal">Contenido educativo con base en la normativa colombiana vigente. Los resultados son aproximados y no reemplazan la asesoría de un profesional para tu caso.</p>
+    <a class="calc-web" href="#webs"><span>🖥️</span><span><b>¿Quieres una página como esta para tu negocio?</b><small>Con tu dominio, WhatsApp y agenda de citas. Ver planes →</small></span></a>
+  </div>
+</section>
 
 <section id="nosotros">
   <div class="wrap">
@@ -435,6 +473,33 @@ footer a{color:var(--txt);font-weight:600}
   </div>
 </section>
 
+<section id="redes" style="padding-top:10px">
+  <div class="wrap">
+    <div class="red-grid">
+      <form class="vip" id="vipForm">
+        <h3>🔔 Únete a la lista VIP</h3>
+        <p>Te avisamos primero de calculadoras nuevas, cambios de ley y lanzamientos con precio especial.</p>
+        <input type="text" id="vipNom" required placeholder="Tu nombre">
+        <select id="vipInt">
+          <option>Salir de deudas y organizar mi plata</option>
+          <option>Mis derechos laborales (prima, liquidación, recargos)</option>
+          <option>Una app para mi negocio</option>
+          <option>Una página web para mi negocio</option>
+          <option>Apps de bienestar o estudio</option>
+        </select>
+        <label class="vip-ok"><input type="checkbox" required> Autorizo a LV Studio a usar mis datos solo para enviarme novedades (Ley 1581 de 2012). Puedo pedir que los eliminen cuando quiera.</label>
+        <button class="btn btn-v" type="submit">Quiero estar en la lista 🚀</button>
+        <small class="vip-n">Se abre WhatsApp con tu mensaje listo; solo dale enviar.</small>
+      </form>
+      <div class="redes">
+        <h3>Síguenos 📲</h3>
+        <p>Tips de plata, cambios de ley y apps que te simplifican la vida.</p>
+        <div id="redLinks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:10px">
   <div class="wrap">
     <div class="finalcta">
@@ -453,7 +518,7 @@ footer a{color:var(--txt);font-weight:600}
     <div class="fgrid">
       <div><b style="color:var(--txt);font-size:18px">LV Studio Apps</b><p style="margin-top:6px">Tecnología que simplifica tu vida.<br>Apps y páginas web hechas en Colombia.</p></div>
       <div><h5>Apps</h5><a href="#apps">Todas las apps</a><a href="#para-quien">Para quién es</a><a href="#ahorro">Ahorra con pago único</a></div>
-      <div><h5>Servicios</h5><a href="https://luisvanegas15-wq.github.io/lv-studio-web/">Páginas web</a><a href="https://luisvanegas15-wq.github.io/lv-studio-web/#portafolio">Demos</a><a href="#faq">Preguntas frecuentes</a><a href="herramientas.html">Calculadoras gratis</a></div>
+      <div><h5>Servicios</h5><a href="https://luisvanegas15-wq.github.io/lv-studio-web/">Páginas web</a><a href="https://luisvanegas15-wq.github.io/lv-studio-web/#portafolio">Demos</a><a href="#faq">Preguntas frecuentes</a><a href="#calculadoras">Calculadoras gratis</a></div>
       <div><h5>Contacto</h5><a data-wa="Hola LV Studio, tengo una pregunta.">WhatsApp 318 717 9215</a><a href="https://instagram.com/lv.studio.apps" target="_blank" rel="noopener">Instagram @lv.studio.apps</a><a href="mailto:lvstudio.apps@gmail.com">lvstudio.apps@gmail.com</a></div>
     </div>
     <div class="fbottom"><span>© 2026 LV Studio · Colombia</span><span><a href="privacidad.html" style="display:inline;color:var(--mut)">Política de privacidad</a> · <a href="terminos.html" style="display:inline;color:var(--mut)">Términos y condiciones</a></span></div>
@@ -673,6 +738,44 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
   catSel = b.dataset.go; pintarFiltros(); pintarApps();
   document.getElementById("apps").scrollIntoView({behavior:"smooth"});
 }));
+
+/* ===== Calculadoras (iframe) ===== */
+(function(){
+  const fr = document.getElementById("calcFrame");
+  const TABS = ["recargos","prima","liquidacion","credito","insolvencia","negocio"];
+  const h = location.hash.slice(1);
+  if (TABS.includes(h)) { fr.src = "herramientas.html?embed=1#" + h; setTimeout(() => document.getElementById("calculadoras").scrollIntoView(), 300); }
+  window.addEventListener("message", e => {
+    if (e.source !== fr.contentWindow || !e.data) return;
+    if (e.data.lvCalcH) fr.style.height = (e.data.lvCalcH + 4) + "px";
+    if (e.data.lvCalcScroll !== undefined) window.scrollTo({top: fr.getBoundingClientRect().top + window.scrollY + e.data.lvCalcScroll - 80, behavior: "smooth"});
+  });
+})();
+
+/* ===== Lista VIP y redes ===== */
+(function(){
+  const NUM = "573187179215";
+  const REDES = { instagram:"lv.studio.apps", tiktok:"", facebook:"", correo:"lvstudio.apps@gmail.com" };  // tiktok: usuario sin @
+  const waL = t => "https://wa.me/" + NUM + "?text=" + encodeURIComponent(t);
+  document.getElementById("vipForm").addEventListener("submit", e => {
+    e.preventDefault();
+    window.open(waL("Hola LV Studio, soy " + document.getElementById("vipNom").value.trim() + ". Quiero unirme a la lista VIP. Me interesa: " + document.getElementById("vipInt").value + "."), "_blank");
+  });
+  const IC = {
+    ig:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.2C14.3 1.1 9.7 1.1 8 1.2 6.4 1.3 5 1.6 3.8 2.8S2.2 5.5 2.1 7.1C2 8.8 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.2 0-7.9zm-2.1 9.9a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.2 3.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/></svg>',
+    tt:'<svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.2V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8l-1-.1z"/></svg>',
+    fb:'<svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.8v4h2.3V22.5H14V12.5h3.3l.4-4H14z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+    ml:'<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>'
+  };
+  const L = [];
+  if (REDES.instagram) L.push([ "https://instagram.com/" + REDES.instagram, IC.ig, "linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)", "Instagram", "@" + REDES.instagram ]);
+  if (REDES.tiktok) L.push([ "https://www.tiktok.com/@" + REDES.tiktok, IC.tt, "#000", "TikTok", "@" + REDES.tiktok ]);
+  if (REDES.facebook) L.push([ REDES.facebook, IC.fb, "#1877F2", "Facebook", "LV Studio Apps" ]);
+  L.push([ waL("Hola LV Studio, vengo de su página web."), IC.wa, "#22C55E", "WhatsApp", "318 717 9215" ]);
+  if (REDES.correo) L.push([ "mailto:" + REDES.correo, IC.ml, "#F5B544", "Correo", REDES.correo ]);
+  document.getElementById("redLinks").innerHTML = L.map(x => '<a class="rl" href="' + x[0] + '" target="_blank" rel="noopener"><i style="background:' + x[2] + '">' + x[1] + '</i><span><b>' + x[3] + '</b><small>' + x[4] + '</small></span><em>›</em></a>').join("");
+})();
 </script>
 </body>
 </html>
