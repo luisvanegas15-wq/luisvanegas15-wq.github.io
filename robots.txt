@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /herramientas.html
-
-Sitemap: https://luisvanegas15-wq.github.io/sitemap.xml
 Disallow: /admin-resenas.html
 Disallow: /supabase/
+
+Sitemap: https://luisvanegas15-wq.github.io/sitemap.xml
