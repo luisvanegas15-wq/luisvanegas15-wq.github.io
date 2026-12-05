@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Aprobar reseñas · LV Studio</title>
+<style>
+:root{--bg:#F6F8FC;--card:#fff;--line:#E3E8F2;--txt:#13213F;--mut:#5B6785;--green:#16A34A;--amb:#F5B544;--red:#DC2626;--vio:#6D5DF6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+main{max-width:640px;margin:0 auto;padding:18px;display:grid;gap:14px}
+h1{font-size:24px;margin:6px 0 0}p{margin:0}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+input{font:inherit;font-size:17px;padding:13px;border:1.5px solid var(--line);border-radius:12px;width:100%}
+button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:12px 14px;cursor:pointer}
+.g{background:var(--green);color:#fff}.o{background:#fff;border:1.5px solid var(--line);color:var(--txt)}.r{background:#FDE2E2;color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs .on{background:var(--txt);color:#fff}
+.st{color:var(--amb);letter-spacing:2px;font-size:18px}.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.p{background:#FFF3D6;color:#8A5A00}.a{background:#DCFCE7;color:#166534}
+#msg{font-weight:600;min-height:20px}
+</style></head><body><main>
+<h1>Aprobar reseñas</h1><p class="mut">Solo tú puedes entrar. Las reseñas aprobadas salen en la web.</p>
+<div class="card" id="login">
+  <label class="mut">Tu correo</label><input id="em" type="email" placeholder="luisvanegas15@gmail.com" autocomplete="email">
+  <button class="g" id="send">Enviarme el código</button>
+  <input id="code" inputmode="numeric" maxlength="6" placeholder="Código de 6 números" style="display:none">
+  <button class="o" id="ver" style="display:none">Entrar</button>
+</div>
+<div id="panel" style="display:none;gap:14px">
+  <div class="tabs"><button class="o on" data-f="p">Pendientes <span id="np"></span></button><button class="o" data-f="a">Publicadas <span id="na"></span></button></div>
+  <div id="list" style="display:grid;gap:12px"></div>
+  <button class="o" id="out">Cerrar sesión</button>
+</div>
+<p id="msg" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var sb=supabase.createClient("https://dpyaydojbnycnnvnzdjv.supabase.co","sb_publishable_7LiTxG5I2-4_dH-3bxcX1A_vfKOVdmj");
+var $=function(i){return document.getElementById(i)}, filtro="p", datos=[];
+function msg(t){$("msg").textContent=t||""}
+function esc(t){return String(t||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+$("send").onclick=async function(){var e=$("em").value.trim();if(!e)return msg("Escribe tu correo.");
+  var r=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:false}});
+  if(r.error)return msg("No se pudo enviar: "+r.error.message);
+  $("code").style.display="";$("ver").style.display="";msg("Te llegó un código al correo.")};
+$("ver").onclick=async function(){var r=await sb.auth.verifyOtp({email:$("em").value.trim(),token:$("code").value.trim(),type:"email"});
+  if(r.error)return msg("Código inválido o vencido.");abrir()};
+$("out").onclick=async function(){await sb.auth.signOut();location.reload()};
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){filtro=b.dataset.f;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});pintar()}});
+async function cargar(){var r=await sb.from("resenas").select("id,creado,nombre,ciudad,estrellas,comentario,aprobada").order("creado",{ascending:false});
+  if(r.error){msg("No tienes permiso o falta correr el SQL de permisos.");return}
+  datos=r.data;$("np").textContent="("+datos.filter(function(x){return!x.aprobada}).length+")";$("na").textContent="("+datos.filter(function(x){return x.aprobada}).length+")";pintar()}
+function pintar(){var l=datos.filter(function(x){return filtro==="a"?x.aprobada:!x.aprobada});
+  $("list").innerHTML=l.length?l.map(function(x){return '<div class="card"><div><span class="pill '+(x.aprobada?"a":"p")+'">'+(x.aprobada?"Publicada":"Pendiente")+'</span> <span class="st">'+"★★★★★".slice(0,x.estrellas)+'</span></div><p>“'+esc(x.comentario)+'”</p><p class="mut"><b>'+esc(x.nombre)+'</b>'+(x.ciudad?" · "+esc(x.ciudad):"")+" · "+new Date(x.creado).toLocaleDateString("es-CO")+'</p><div class="row">'+(x.aprobada?'<button class="o" data-a="ocultar" data-id="'+x.id+'">Ocultar</button>':'<button class="g" data-a="aprobar" data-id="'+x.id+'">✅ Aprobar</button>')+'<button class="r" data-a="borrar" data-id="'+x.id+'">Borrar</button></div></div>'}).join(""):'<p class="mut">No hay reseñas aquí.</p>'}
+$("list").onclick=async function(e){var b=e.target.closest("button");if(!b)return;var id=+b.dataset.id,a=b.dataset.a,r;
+  if(a==="borrar"){if(!confirm("¿Borrar esta reseña para siempre?"))return;r=await sb.from("resenas").delete().eq("id",id)}
+  else r=await sb.from("resenas").update({aprobada:a==="aprobar"}).eq("id",id);
+  msg(r.error?"No se pudo guardar.":(a==="aprobar"?"Publicada en la web.":a==="ocultar"?"Ya no sale en la web.":"Borrada."));cargar()};
+async function abrir(){$("login").style.display="none";$("panel").style.display="grid";msg("");cargar()}
+sb.auth.getSession().then(function(r){if(r.data.session)abrir()});
+</script></body></html>
