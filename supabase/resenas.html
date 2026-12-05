@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SQL reseñas</title><style>body{font-family:system-ui,Arial;margin:0;padding:16px;background:#F6F8FC;color:#13213F}
+button{width:100%;padding:16px;font-size:18px;font-weight:700;border:0;border-radius:14px;background:#16A34A;color:#fff;margin:10px 0}
+textarea{width:100%;height:60vh;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid #E3E8F2;border-radius:12px;padding:10px;box-sizing:border-box}</style></head>
+<body><h2>Tabla de reseñas</h2><p>1. Toca «Copiar todo». 2. Pégalo en Supabase → SQL Editor. 3. Toca Run.</p>
+<button id="b">📋 Copiar todo</button><textarea id="t" readonly>-- Reseñas de la web de LV Studio (proyecto Supabase Academia-LV)
+-- Pega todo en Supabase → SQL Editor → Run. Se puede correr más de una vez.
+
+create table if not exists public.resenas (
+  id bigint generated always as identity primary key,
+  creado timestamptz not null default now(),
+  nombre text not null check (char_length(nombre) between 2 and 60),
+  ciudad text check (ciudad is null or char_length(ciudad) &lt;= 40),
+  estrellas int not null check (estrellas between 1 and 5),
+  comentario text not null check (char_length(comentario) between 10 and 500),
+  autoriza boolean not null check (autoriza = true),
+  aprobada boolean not null default false
+);
+
+alter table public.resenas enable row level security;
+
+-- Cualquiera puede enviar una reseña, pero siempre queda pendiente de aprobación
+drop policy if exists &quot;enviar resena&quot; on public.resenas;
+create policy &quot;enviar resena&quot; on public.resenas
+  for insert to anon with check (aprobada = false);
+
+-- En la web solo se ven las reseñas que tú apruebas
+drop policy if exists &quot;ver aprobadas&quot; on public.resenas;
+create policy &quot;ver aprobadas&quot; on public.resenas
+  for select to anon using (aprobada = true);
+
+revoke all on public.resenas from anon;
+grant insert (nombre, ciudad, estrellas, comentario, autoriza) on public.resenas to anon;
+grant select (nombre, ciudad, estrellas, comentario, creado) on public.resenas to anon;
+</textarea>
+<script>document.getElementById("b").onclick=function(){var t=document.getElementById("t");t.select();t.setSelectionRange(0,99999);
+(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand("copy")});this.textContent="✅ Copiado";};</script></body></html>
