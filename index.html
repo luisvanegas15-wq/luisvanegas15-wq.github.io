@@ -323,6 +323,26 @@ footer a{color:var(--txt);font-weight:600}
 .pack .pr{font-size:30px;font-weight:900}
 .pack .pr s{font-size:17px;opacity:.6;font-weight:600;margin-left:8px}
 .tpl-note{text-align:center;color:var(--mut);font-size:13.5px;margin-top:14px}
+
+/* Reseñas */
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:800px){.rv-grid{grid-template-columns:1fr}}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rv .st5{color:var(--amb);font-size:18px;letter-spacing:2px}
+.rv p{margin:0;color:var(--txt);font-size:15px}
+.rv small{color:var(--mut)}
+.rv-empty{text-align:center;color:var(--mut);margin-bottom:18px}
+.rv-form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;max-width:640px;margin:0 auto;display:grid;gap:12px}
+.rv-form label{font-size:14px;font-weight:600;color:var(--mut);display:grid;gap:6px}
+.rv-form input[type=text],.rv-form textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--bg);color:var(--txt);width:100%}
+.rv-form textarea{min-height:110px;resize:vertical}
+.rv-stars{display:flex;gap:6px}
+.rv-stars button{font-size:30px;line-height:1;background:none;border:0;cursor:pointer;color:#C9D2E4;padding:2px}
+.rv-stars button.on{color:var(--amb)}
+.rv-check{display:flex!important;grid-template-columns:none!important;gap:10px;align-items:flex-start;font-weight:500!important}
+.rv-check input{margin-top:3px;width:18px;height:18px}
+.rv-hp{position:absolute;left:-9999px}
+.rv-msg{font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -523,6 +543,24 @@ footer a{color:var(--txt);font-weight:600}
       <div class="tr"><div class="ti">🔐</div><b>Datos protegidos</b><p>Tratamiento según la Ley 1581 de 2012.</p></div>
       <div class="tr"><div class="ti">💬</div><b>Soporte por WhatsApp</b><p>Te acompañamos en la instalación.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="resenas" style="padding-top:10px">
+  <div class="wrap">
+    <div class="st"><span class="eyebrow">Opiniones</span><h2>Lo que dicen <span>de LV Studio</span></h2><p>Cuéntanos qué te pareció la web, una app o una plantilla.</p></div>
+    <div class="rv-grid" id="rvGrid"></div>
+    <p class="rv-empty" id="rvEmpty">Sé la primera persona en dejar su opinión.</p>
+    <form class="rv-form" id="rvForm" novalidate>
+      <label>Tu calificación<div class="rv-stars" id="rvStars" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas"></div></label>
+      <label>Tu nombre<input type="text" id="rvNombre" maxlength="60" autocomplete="given-name" placeholder="Ej.: Laura G."></label>
+      <label>Ciudad (opcional)<input type="text" id="rvCiudad" maxlength="40" placeholder="Ej.: Palmira"></label>
+      <label>Tu comentario<textarea id="rvTexto" maxlength="500" placeholder="¿Qué te gustó? ¿Qué mejorarías?"></textarea></label>
+      <input class="rv-hp" type="text" id="rvWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="rv-check"><input type="checkbox" id="rvAut"><span>Autorizo a LV Studio a publicar mi nombre, ciudad y comentario en esta web (Ley 1581 de 2012). Ver <a href="privacidad.html">política de privacidad</a>.</span></label>
+      <button class="btn btn-g" type="submit" id="rvBtn">Enviar mi opinión</button>
+      <p class="rv-msg" id="rvMsg" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -869,6 +907,40 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
   document.getElementById("redLinks").innerHTML = L.map(x => '<a class="rl" href="' + x[0] + '" target="_blank" rel="noopener"><i style="background:' + x[2] + '">' + x[1] + '</i><span><b>' + x[3] + '</b><small>' + x[4] + '</small></span><em>›</em></a>').join("");
 })();
 if (window.innerWidth <= 620) document.getElementById("vsDet").removeAttribute("open");
+</script>
+
+<script>
+(function(){
+  var SB="https://dpyaydojbnycnnvnzdjv.supabase.co/rest/v1/resenas", K="sb_publishable_7LiTxG5I2-4_dH-3bxcX1A_vfKOVdmj";
+  var H={"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"};
+  var est=0, stars=document.getElementById("rvStars");
+  function pintar(){[].forEach.call(stars.children,function(b,i){b.classList.toggle("on",i<est);b.setAttribute("aria-checked",i+1===est)})}
+  for(var i=1;i<=5;i++){(function(n){var b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("role","radio");b.setAttribute("aria-label",n+" estrella"+(n>1?"s":""));b.onclick=function(){est=n;pintar()};stars.appendChild(b)})(i)}
+  function esc(t){return String(t||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function cargar(){
+    fetch(SB+"?select=nombre,ciudad,estrellas,comentario,creado&order=creado.desc&limit=9",{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(d){
+      var g=document.getElementById("rvGrid");
+      if(!d.length){g.innerHTML="";return}
+      document.getElementById("rvEmpty").style.display="none";
+      g.innerHTML=d.map(function(x){return '<div class="rv"><div class="st5">'+"★★★★★".slice(0,x.estrellas)+'</div><p>“'+esc(x.comentario)+'”</p><small><b>'+esc(x.nombre)+'</b>'+(x.ciudad?" · "+esc(x.ciudad):"")+'</small></div>'}).join("");
+    }).catch(function(){});
+  }
+  document.getElementById("rvForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var m=document.getElementById("rvMsg"), n=document.getElementById("rvNombre").value.trim(), c=document.getElementById("rvCiudad").value.trim(), t=document.getElementById("rvTexto").value.trim();
+    if(document.getElementById("rvWeb").value){return}
+    if(!est){m.textContent="Elige de 1 a 5 estrellas.";return}
+    if(n.length<2){m.textContent="Escribe tu nombre.";return}
+    if(t.length<10){m.textContent="Escribe un comentario de al menos 10 letras.";return}
+    if(!document.getElementById("rvAut").checked){m.textContent="Marca la autorización para poder publicarla.";return}
+    var btn=document.getElementById("rvBtn"); btn.disabled=true; m.textContent="Enviando…";
+    fetch(SB,{method:"POST",headers:Object.assign({"Prefer":"return=minimal"},H),body:JSON.stringify({nombre:n,ciudad:c||null,estrellas:est,comentario:t,autoriza:true})})
+    .then(function(r){if(!r.ok)throw 0;m.textContent="¡Gracias! Tu opinión aparecerá aquí cuando la revisemos.";e.target.reset();est=0;pintar()})
+    .catch(function(){m.textContent="No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp."})
+    .then(function(){btn.disabled=false});
+  });
+  cargar();
+})();
 </script>
 </body>
 </html>
