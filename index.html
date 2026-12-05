@@ -304,6 +304,25 @@ footer a{color:var(--txt);font-weight:600}
 .dcard b{font-size:13.5px}.dcard p{font-size:12px}
 }
 .calc-guias{text-align:center;font-size:13.5px;color:var(--mut);max-width:720px;margin:14px auto 0}.calc-guias a{color:var(--vio);font-weight:600}
+
+/* Plantillas */
+.tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.tpl-grid{grid-template-columns:1fr}}
+.tpl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tpl .ti{font-size:30px}
+.tpl h3{font-size:18px;margin:0}
+.tpl p{color:var(--mut);margin:0;font-size:14.5px}
+.tpl .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tpl .tags span{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.tpl .pr{font-weight:800;font-size:20px;margin-top:auto}
+.pack{background:linear-gradient(135deg,#13213F,#2B2470);color:#fff;border-radius:24px;padding:22px;margin-bottom:16px;display:grid;gap:10px}
+.pack .eyebrow{color:var(--amb);margin:0}
+.pack h3{font-size:24px;margin:0;color:#fff}
+.pack ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.pack .gift{color:var(--amb);font-weight:700}
+.pack .pr{font-size:30px;font-weight:900}
+.pack .pr s{font-size:17px;opacity:.6;font-weight:600;margin-left:8px}
+.tpl-note{text-align:center;color:var(--mut);font-size:13.5px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -314,7 +333,7 @@ footer a{color:var(--txt);font-weight:600}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
       <span>LV STUDIO<small>APPS</small></span>
     </a>
-    <div class="links"><a href="#calculadoras">Calculadoras</a><a href="#apps">Apps</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a></div>
+    <div class="links"><a href="#calculadoras">Calculadoras</a><a href="#apps">Apps</a><a href="#plantillas">Plantillas</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a></div>
     <a class="btn btn-g btn-s" data-wa="Hola LV Studio, quiero información sobre sus apps.">WhatsApp</a>
   </div>
 </nav>
@@ -369,6 +388,31 @@ footer a{color:var(--txt);font-weight:600}
     <div class="grid" id="grid"></div>
     <div class="more-apps" id="moreApps"><button class="btn btn-o" type="button" onclick="verTodas=true;pintarApps()">Ver todas las apps</button></div>
     <div class="soon-box" id="soonBox"><p id="soonTxt"></p><a class="btn btn-o btn-s" data-wa="Hola LV Studio, avísenme cuando salgan sus apps nuevas.">Avísame cuando salgan</a></div>
+  </div>
+</section>
+
+<section id="plantillas">
+  <div class="wrap">
+    <div class="st"><span class="eyebrow">Nuevo · Excel y Google Sheets</span><h2>Plantillas <span>listas para usar</span></h2><p>Con panel de resultados, video tutorial y guía rápida en PDF. Hechas con la norma colombiana 2026.</p></div>
+    <div class="pack">
+      <span class="eyebrow">🎁 Pack Independiente</span>
+      <h3>Cobra, organiza tu plata y consigue más clientes</h3>
+      <ul>
+        <li>Cuenta de cobro + control de pagos</li>
+        <li>Presupuesto quincenal para independientes</li>
+        <li class="gift">De regalo: Nómina y prestaciones 2026</li>
+        <li class="gift">De regalo: 3 plantillas de hoja de vida para filtros ATS</li>
+      </ul>
+      <div><span class="pr">$39.900</span><s>$69.700</s></div>
+      <a class="btn btn-a" data-wa="Hola LV Studio, quiero el Pack Independiente de plantillas.">Quiero el pack</a>
+    </div>
+    <div class="tpl-grid">
+      <div class="tpl"><div class="ti">🧾</div><h3>Cuenta de cobro + control de pagos</h3><p>Haz tus cuentas de cobro en segundos y mira quién te debe y cuánto has cobrado en el año.</p><div class="tags"><span>Independientes</span><span>Panel</span><span>PDF listo</span></div><div class="pr">$19.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Cuenta de cobro.">La quiero</a></div>
+      <div class="tpl"><div class="ti">💰</div><h3>Presupuesto quincenal</h3><p>Separa de cada pago lo de la PILA, tu prima e impuestos, controla tus gastos por quincena y ponle fecha a tus metas.</p><div class="tags"><span>Finanzas</span><span>Panel</span><span>PILA y metas</span></div><div class="pr">$19.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Presupuesto quincenal.">La quiero</a></div>
+      <div class="tpl"><div class="ti">📦</div><h3>Inventario, ventas y caja</h3><p>Controla tus productos, registra cada venta, cierra la caja del día y sabe cuánto debes vender para no perder.</p><div class="tags"><span>Negocios</span><span>Panel</span><span>Cierre de caja</span></div><div class="pr">$24.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Inventario, ventas y caja.">La quiero</a></div>
+      <div class="tpl"><div class="ti">👥</div><h3>Nómina y prestaciones 2026</h3><p>Liquida salarios, extras, aportes, prima, cesantías y vacaciones con los valores de 2026, y entrega el desprendible en PDF.</p><div class="tags"><span>Empleadores</span><span>Panel</span><span>Norma 2026</span></div><div class="pr">$29.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Nómina y prestaciones.">La quiero</a></div>
+    </div>
+    <p class="tpl-note">Pago único por Nequi, Bancolombia o Hotmart · Funcionan en computador, tablet y celular.</p>
   </div>
 </section>
 
@@ -561,7 +605,7 @@ footer a{color:var(--txt);font-weight:600}
   <div class="wrap" style="display:block">
     <div class="fgrid">
       <div><b style="color:var(--txt);font-size:18px">LV Studio Apps</b><p style="margin-top:6px">Tecnología que simplifica tu vida.<br>Apps y páginas web hechas en Colombia.</p></div>
-      <div><h5>Apps</h5><a href="#apps">Todas las apps</a><a href="#para-quien">Para quién es</a><a href="#ahorro">Ahorra con pago único</a></div>
+      <div><h5>Apps</h5><a href="#apps">Todas las apps</a><a href="#para-quien">Para quién es</a><a href="#plantillas">Plantillas</a><a href="#ahorro">Ahorra con pago único</a></div>
       <div><h5>Servicios</h5><a href="https://luisvanegas15-wq.github.io/lv-studio-web/">Páginas web</a><a href="https://luisvanegas15-wq.github.io/lv-studio-web/#portafolio">Demos</a><a href="#faq">Preguntas frecuentes</a><a href="#calculadoras">Calculadoras gratis</a></div>
       <div><h5>Contacto</h5><a data-wa="Hola LV Studio, tengo una pregunta.">WhatsApp 318 717 9215</a><a href="https://instagram.com/lv.studio.apps" target="_blank" rel="noopener">Instagram @lv.studio.apps</a><a href="mailto:lvstudio.apps@gmail.com">lvstudio.apps@gmail.com</a></div>
     </div>
