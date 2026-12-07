@@ -17,13 +17,12 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F8FC;--bg2:#FFFFFF;--card:#FFFFFF;--line:#E3E8F2;--txt:#13213F;--mut:#5B6785;--green:#16A34A;--amb:#F5B544;--vio:#6D5DF6;--red:#DC2626}
+:root{--bg:oklch(97.5% 0.025 92);--bg2:oklch(99% 0.012 92);--card:oklch(99% 0.012 92);--line:oklch(87% 0.045 90);--txt:oklch(27% 0.075 262);--mut:oklch(44% 0.045 262);--green:#16A34A;--amb:oklch(80% 0.16 72);--vio:oklch(52% 0.15 55);--red:#DC2626;--navy:oklch(27% 0.075 262)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;
-background-image:radial-gradient(circle at 8% 0%,rgba(34,197,94,.16),transparent 32%),radial-gradient(circle at 95% 8%,rgba(245,181,68,.22),transparent 30%),radial-gradient(circle at 60% 30%,rgba(109,93,246,.10),transparent 35%)}
+body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
@@ -78,7 +77,7 @@ section{padding:50px 0}
 .price small{color:var(--mut);font-size:13px}
 .badge{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
 .b-free{background:#DCFCE7;color:#166534}
-.b-soon{background:#EDE9FE;color:#5B21B6}
+.b-soon{background:oklch(94% 0.05 92);color:oklch(52% 0.15 55)}
 .b-new{background:#FEF3C7;color:#92400E}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts .btn{flex:1;min-width:120px}
@@ -129,12 +128,12 @@ details p{color:#334155;margin-top:10px;font-size:15px}
 .pbox small.how{display:block;color:var(--mut);font-size:13px;margin-top:4px}
 .sh-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:16px 26px;display:flex;gap:10px;flex-wrap:wrap}
 .sh-foot .btn{flex:1;min-width:140px}
-.webs{background:linear-gradient(135deg,#6D5DF6,#8B7CF6 55%,#A78BFA);color:#fff;border-radius:28px;padding:36px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;box-shadow:0 20px 50px rgba(109,93,246,.30)}
+.webs{background:var(--navy);color:#fff;border-radius:0;padding:36px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;box-shadow:none}
 @media(max-width:820px){.webs{grid-template-columns:1fr;padding:26px}}
 .webs .pill{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)}
 .webs h2{font-size:clamp(28px,4.5vw,40px);line-height:1.15}
 .webs h2 span{color:#FDE68A}
-.webs p{color:#EDE9FE;margin:10px 0 20px}
+.webs p{color:rgba(255,255,255,.85);margin:10px 0 20px}
 .webs .btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .webs ul{list-style:none;display:flex;flex-direction:column;gap:10px}
 .webs li{background:rgba(255,255,255,.16);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;font-weight:600}
@@ -153,7 +152,7 @@ footer a{color:var(--txt);font-weight:600}
 .float svg{width:32px;height:32px}
 .ico img{width:100%;height:100%;border-radius:inherit;object-fit:cover;display:block}
 .ico.has-img{background:none!important;box-shadow:0 4px 12px rgba(19,33,63,.12)}
-.shotwrap{display:flex;justify-content:center;background:linear-gradient(180deg,#EEF2FA,#F8FAFD);border-radius:20px;padding:20px 0}
+.shotwrap{display:flex;justify-content:center;background:oklch(94% 0.05 92);border-radius:0;padding:20px 0}
 .shotwrap img{width:220px;border-radius:26px;border:6px solid #13213F;box-shadow:0 16px 40px rgba(19,33,63,.25);display:block}
 .shotwrap small{display:block;text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 
@@ -197,7 +196,7 @@ footer a{color:var(--txt);font-weight:600}
 @media(max-width:860px){.diff{grid-template-columns:1fr}}
 .dcard{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px 18px}
 .dcard b{display:block;font-size:16px;color:#fff}
-.dcard p{font-size:14px;color:#EDE9FE;margin:4px 0 0}
+.dcard p{font-size:14px;color:rgba(255,255,255,.85);margin:4px 0 0}
 .vs{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;margin-top:26px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(19,33,63,.08);font-size:15px}
 .vs th,.vs td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
 .vs th{background:#F8FAFD;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
@@ -226,11 +225,11 @@ footer a{color:var(--txt);font-weight:600}
 .tr .ti{font-size:30px}
 .tr b{display:block;font-size:15px;margin-top:6px}
 .tr p{color:var(--mut);font-size:13px}
-.finalcta{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;border-radius:30px;padding:44px 30px;text-align:center;box-shadow:0 20px 50px rgba(22,163,74,.3)}
+.finalcta{background:var(--amb);color:var(--navy);border-radius:0;padding:44px 30px;text-align:center;box-shadow:none}
 .finalcta h2{font-size:clamp(28px,5vw,44px);line-height:1.15}
-.finalcta p{color:#ECFDF5;margin:10px auto 22px;max-width:600px}
-.finalcta .btn{background:#fff;color:#166534}
-.finalcta .btn-ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.finalcta p{color:var(--navy);margin:10px auto 22px;max-width:600px}
+.finalcta .btn{background:var(--navy);color:#fff}
+.finalcta .btn-ghost2{background:transparent;color:var(--navy);border:2px solid var(--navy)}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
 @media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
 .fgrid h5{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--txt);margin-bottom:10px}
@@ -243,7 +242,7 @@ footer a{color:var(--txt);font-weight:600}
 .calc-p{text-align:center;color:var(--mut);max-width:620px;margin:10px auto 0}
 #calcFrame{display:block;width:100%;max-width:720px;margin:18px auto 0;border:0;height:900px;background:transparent;overflow:hidden}
 .calc-legal{font-size:12px;color:var(--mut);text-align:center;max-width:620px;margin:10px auto 0}
-.calc-web{display:flex;gap:14px;align-items:center;max-width:720px;margin:18px auto 0;background:linear-gradient(135deg,#6D5DF6,#8B7BFF);color:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 10px 26px rgba(109,93,246,.25)}
+.calc-web{display:flex;gap:14px;align-items:center;max-width:720px;margin:18px auto 0;background:var(--navy);color:#fff;border-radius:0;padding:16px 18px;box-shadow:none}
 .calc-web>span:first-child{font-size:30px}
 .calc-web b{display:block;font-size:16px;line-height:1.25}.calc-web small{opacity:.9;font-size:13px}
 .red-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -291,11 +290,11 @@ footer a{color:var(--txt);font-weight:600}
 .w b{font-size:14px;line-height:1.25}.w p{font-size:12.5px}
 }
 .more-apps{display:flex;justify-content:center;margin-top:18px}
-.vs-det>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;color:var(--vio);margin-top:22px;padding:12px;border:1.5px dashed #C4B5FD;border-radius:16px;background:#F5F3FF}
+.vs-det>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;color:var(--vio);margin-top:22px;padding:12px;border:1.5px dashed oklch(82% 0.1 80);border-radius:0;background:oklch(94% 0.05 92)}
 .vs-det>summary::-webkit-details-marker{display:none}
 .vs-det[open]>summary{display:none}
 @media(max-width:620px){.vs-det[open]>summary{display:block;margin-bottom:6px}}
-.faq-more>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;color:var(--vio);padding:12px;margin-top:10px;border:1.5px dashed #C4B5FD;border-radius:16px;background:#F5F3FF}
+.faq-more>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;color:var(--vio);padding:12px;margin-top:10px;border:1.5px dashed oklch(82% 0.1 80);border-radius:0;background:oklch(94% 0.05 92)}
 .faq-more>summary::-webkit-details-marker{display:none}
 .faq-more[open]>summary{display:none}
 @media(max-width:620px){
@@ -315,7 +314,7 @@ footer a{color:var(--txt);font-weight:600}
 .tpl .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tpl .tags span{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
 .tpl .pr{font-weight:800;font-size:20px;margin-top:auto}
-.pack{background:linear-gradient(135deg,#13213F,#2B2470);color:#fff;border-radius:24px;padding:22px;margin-bottom:16px;display:grid;gap:10px}
+.pack{background:var(--navy);color:#fff;border-radius:0;padding:22px;margin-bottom:16px;display:grid;gap:10px}
 .pack .eyebrow{color:var(--amb);margin:0}
 .pack h3{font-size:24px;margin:0;color:#fff}
 .pack ul{margin:0;padding-left:20px;display:grid;gap:4px}
@@ -343,6 +342,10 @@ footer a{color:var(--txt);font-weight:600}
 .rv-check input{margin-top:3px;width:18px;height:18px}
 .rv-hp{position:absolute;left:-9999px}
 .rv-msg{font-size:14px;font-weight:600}
+
+/* Identidad LV Studio: mango y azul, Anton + Public Sans */
+h1,h2,.sh-head h2{font-family:'Anton',sans-serif;font-weight:400 !important;text-transform:uppercase;letter-spacing:.005em}
+.btn{border-radius:0}
 </style>
 </head>
 <body>
@@ -393,10 +396,10 @@ footer a{color:var(--txt);font-weight:600}
   <div class="wrap">
     <div class="st"><span class="eyebrow">Para quién es</span><h2>Encuentra la app <span>para ti</span></h2><p>Toca tu perfil y te mostramos las apps que te sirven.</p></div>
     <div class="segs">
-      <button class="seg" type="button" data-go="negocios" style="background:linear-gradient(135deg,#EC4899,#F472B6)"><span class="se">💈</span><b>Tengo un negocio</b><span>Barberías, salones, uñas, parqueaderos, conductores y emprendedores.</span><i>Ver apps →</i></button>
-      <button class="seg" type="button" data-go="bienestar" style="background:linear-gradient(135deg,#0F766E,#2DD4BF)"><span class="se">🧠</span><b>Psicología y bienestar</b><span>Para psicólogos y para quien quiere cuidar su salud mental.</span><i>Ver apps →</i></button>
-      <button class="seg" type="button" data-go="finanzas" style="background:linear-gradient(135deg,#15803D,#34D399)"><span class="se">💰</span><b>Quiero ordenar mi dinero</b><span>Gastos, presupuesto, ahorro y un plan real para salir de deudas.</span><i>Ver apps →</i></button>
-      <button class="seg" type="button" data-go="estudio" style="background:linear-gradient(135deg,#4F46E5,#818CF8)"><span class="se">🎓</span><b>Estudio y aprendo</b><span>Organiza tu semestre, repasa psicología y aprende inteligencia artificial.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="negocios" style="background:oklch(27% 0.075 262)"><span class="se">💈</span><b>Tengo un negocio</b><span>Barberías, salones, uñas, parqueaderos, conductores y emprendedores.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="bienestar" style="background:#15803D"><span class="se">🧠</span><b>Psicología y bienestar</b><span>Para psicólogos y para quien quiere cuidar su salud mental.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="finanzas" style="background:oklch(52% 0.15 55)"><span class="se">💰</span><b>Quiero ordenar mi dinero</b><span>Gastos, presupuesto, ahorro y un plan real para salir de deudas.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="estudio" style="background:oklch(36% 0.065 262)"><span class="se">🎓</span><b>Estudio y aprendo</b><span>Organiza tu semestre, repasa psicología y aprende inteligencia artificial.</span><i>Ver apps →</i></button>
     </div>
   </div>
 </section>
