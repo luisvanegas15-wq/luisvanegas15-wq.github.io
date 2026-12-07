@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://luisvanegas15-wq.github.io/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
   <url><loc>https://luisvanegas15-wq.github.io/recargos.html</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://luisvanegas15-wq.github.io/prima.html</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://luisvanegas15-wq.github.io/liquidacion.html</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://luisvanegas15-wq.github.io/creditos.html</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://luisvanegas15-wq.github.io/insolvencia.html</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://luisvanegas15-wq.github.io/negocio.html</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://luisvanegas15-wq.github.io/lv-studio-web/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://luisvanegas15-wq.github.io/privacidad.html</loc><priority>0.3</priority></url>
-  <url><loc>https://luisvanegas15-wq.github.io/terminos.html</loc><priority>0.3</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/lv-studio-web/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/lv-studio-web/demo-barberia.html</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/lv-studio-web/demo-restaurante.html</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/lv-studio-web/demo-psicologa.html</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/lv-studio-web/terminos.html</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/lv-studio-web/privacidad.html</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/privacidad.html</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
+  <url><loc>https://luisvanegas15-wq.github.io/terminos.html</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
 </urlset>
