@@ -40,7 +40,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .logo small{display:block;font-weight:500;color:var(--mut);font-size:11px;letter-spacing:1px}
 .links{display:flex;gap:22px;font-size:15px;color:var(--mut);font-weight:500}
 .links a:hover{color:var(--txt)}
-@media(max-width:860px){.links{display:none}}
+.links a{white-space:nowrap}
+@media(max-width:1180px){nav .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:8px}
+.links{order:3;flex:1 0 100%;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px -20px 0;padding:0 20px;border-top:1px solid var(--line)}
+.links::-webkit-scrollbar{display:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600;color:var(--txt)}}
+html{scroll-padding-top:120px}
 .hero{padding:70px 20px 40px;text-align:center}
 .pill{display:inline-block;background:#DCFCE7;color:#166534;border:1px solid #BBF7D0;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600}
 .hero h1{font-size:clamp(38px,7vw,72px);line-height:1.05;margin:18px 0 10px;font-weight:800;letter-spacing:-1px}
@@ -356,12 +361,12 @@ h1,h2,.sh-head h2{font-family:'Anton',sans-serif;font-weight:400 !important;text
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14254A"/><path d="M10 9v20h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21l4 5 8-12" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="30" r="2.6" fill="#F5B544"/></svg>
       <span>LV STUDIO<small>APPS</small></span>
     </a>
-    <div class="links"><a href="#calculadoras">Calculadoras</a><a href="#apps">Apps</a><a href="#plantillas">Plantillas</a><a href="#ahorro">Ahorra</a><a href="#webs">Páginas web</a><a href="#faq">Preguntas</a></div>
+    <div class="links"><a href="#top">Inicio</a><a href="#apps">Apps</a><a href="#calculadoras">Calculadoras</a><a href="#plantillas">Plantillas</a><a href="#webs">Páginas web</a><a href="#resenas">Reseñas</a><a href="#comprar">Cómo comprar</a><a href="#faq">Preguntas</a></div>
     <a class="btn btn-g btn-s" data-wa="Hola LV Studio, quiero información sobre sus apps.">WhatsApp</a>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="top">
   <div class="hero-vid">
     <video src="banner.mp4" poster="banner-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video: apps, calculadoras y páginas web de LV Studio"></video>
   </div>
