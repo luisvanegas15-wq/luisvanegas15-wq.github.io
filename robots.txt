@@ -3,8 +3,5 @@ Allow: /
 Disallow: /herramientas.html
 Disallow: /admin-resenas.html
 Disallow: /supabase/
-Disallow: /lv-studio-web/admin-contratos.html
-Disallow: /lv-studio-web/contratar.html
-Disallow: /lv-studio-web/supabase/
 
-Sitemap: https://luisvanegas15-wq.github.io/sitemap.xml
+Sitemap: https://lvstudio-apps.pages.dev/sitemap.xml
