@@ -412,7 +412,7 @@ h1,h2,.sh-head h2{font-family:'Anton',sans-serif;font-weight:400 !important;text
 
 <section id="apps">
   <div class="wrap">
-    <div class="st"><h2>Nuestras <span>apps</span></h2><p>Toca una app para ver qué hace, para quién es y cuánto cuesta.</p></div>
+    <div class="st"><h2>Nuestras <span>apps</span></h2><p>Toca una app para ver qué hace, para quién es y cuánto cuesta. El «LV» en el nombre de cada app es la firma de LV Studio.</p></div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
     <div class="more-apps" id="moreApps"><button class="btn btn-o" type="button" onclick="verTodas=true;pintarApps()">Ver todas las apps</button></div>
@@ -437,7 +437,7 @@ h1,h2,.sh-head h2{font-family:'Anton',sans-serif;font-weight:400 !important;text
     </div>
     <div class="tpl-grid">
       <div class="tpl"><div class="ti">🧾</div><h3>Cuenta de cobro + control de pagos</h3><p>Haz tus cuentas de cobro en segundos y mira quién te debe y cuánto has cobrado en el año.</p><div class="tags"><span>Independientes</span><span>Panel</span><span>PDF listo</span></div><div class="pr">$19.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Cuenta de cobro.">La quiero</a></div>
-      <div class="tpl"><div class="ti">💰</div><h3>Presupuesto quincenal</h3><p>Separa de cada pago lo de la PILA, tu prima e impuestos, controla tus gastos por quincena y ponle fecha a tus metas.</p><div class="tags"><span>Finanzas</span><span>Panel</span><span>PILA y metas</span></div><div class="pr">$24.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Presupuesto quincenal.">La quiero</a></div>
+      <div class="tpl"><div class="ti">💰</div><h3>Presupuesto quincenal</h3><p>Separa de cada pago lo de la PILA (tus aportes a salud y pensión), tu prima e impuestos, controla tus gastos por quincena y ponle fecha a tus metas.</p><div class="tags"><span>Finanzas</span><span>Panel</span><span>PILA y metas</span></div><div class="pr">$24.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Presupuesto quincenal.">La quiero</a></div>
       <div class="tpl"><div class="ti">📦</div><h3>Inventario, ventas y caja</h3><p>Controla tus productos, registra cada venta, cierra la caja del día y sabe cuánto debes vender para no perder.</p><div class="tags"><span>Negocios</span><span>Panel</span><span>Cierre de caja</span></div><div class="pr">$39.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Inventario, ventas y caja.">La quiero</a></div>
       <div class="tpl"><div class="ti">👥</div><h3>Nómina y prestaciones 2026</h3><p>Liquida salarios, extras, aportes, prima, cesantías y vacaciones con los valores de 2026, y entrega el desprendible en PDF.</p><div class="tags"><span>Empleadores</span><span>Panel</span><span>Norma 2026</span></div><div class="pr">$49.900</div><a class="btn btn-o btn-s" data-wa="Hola LV Studio, quiero la plantilla Nómina y prestaciones.">La quiero</a></div>
     </div>
@@ -714,7 +714,7 @@ const APPS = [
    app:"https://respira-pro.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
   {n:"Refugio", cat:"bienestar", ico:"🫶", col:"#A78BFA", d:"App de autoayuda emocional: ejercicios guiados para la ansiedad, el pánico y el duelo, y un botón SOS para los momentos difíciles.",
    tag:"Un refugio para tus días difíciles", para:"Personas que quieren herramientas prácticas para manejar la ansiedad, los ataques de pánico o un duelo.",
-   inc:["Herramientas para ansiedad y ataques de pánico","Acompañamiento en el duelo","Contenido sobre TDAH","Botón SOS con ejercicios guiados","Líneas de ayuda de Colombia"],
+   inc:["Herramientas para ansiedad y ataques de pánico","Acompañamiento en el duelo","Contenido sobre TDAH (déficit de atención e hiperactividad)","Botón SOS con ejercicios guiados","Líneas de ayuda de Colombia"],
    ven:["Se instala como app","Licencia de por vida","No reemplaza la atención profesional"], p:"$29.900", a:"$39.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
    app:"https://luisvanegas15-wq.github.io/Refugio/", compra:"https://pay.hotmart.com/W108491961V", estado:"venta"},
   {n:"Consulta LV", cat:"bienestar", ico:"🩺", col:"#2DD4BF", d:"Plataforma para psicólogos: agenda, página para que tus pacientes reserven solos, fichas de pacientes e historia clínica, con datos protegidos.",
@@ -750,7 +750,7 @@ const APPS = [
    app:"https://luisvanegas15-wq.github.io/Plan-Fuerte/", compra:"https://pay.hotmart.com/D108492190R", estado:"venta"},
 
   {n:"Praxis Clínica + Praxi", cat:"bienestar", ico:"📋", col:"#4E7A5A", d:"Herramienta para psicólogos: te guía en terapia cognitivo-conductual paso a paso y arma la historia clínica, con Praxi, un asistente de IA para preparar sesiones.",
-   tag:"Tu consulta TCC, guiada paso a paso", para:"Psicólogos clínicos en Colombia.", inc:["Qué preguntar, qué test aplicar y cómo seguir el tratamiento","Historia clínica y notas de evolución","Praxi: tu asistente IA que te arma la sesión"], estado:"pronto"},
+   tag:"Tu consulta de terapia cognitivo-conductual (TCC), paso a paso", para:"Psicólogos clínicos en Colombia.", inc:["Qué preguntar, qué test aplicar y cómo seguir el tratamiento","Historia clínica y notas de evolución","Praxi: tu asistente IA que te arma la sesión"], estado:"pronto"},
   {n:"Rumbo", cat:"bienestar", ico:"🧭", col:"#FBBF24", d:"App para organizar tu día y crear hábitos: en 3 minutos al día planeas tus tareas, metas y rutinas.",
    tag:"Dale rumbo a tu día", para:"Personas que sienten que los días se les van sin avanzar en lo importante.", inc:["Ritual de la mañana y cierre del día","Hábitos con rachas","Planificador semanal, metas y sueños","Bienestar: ánimo y respiración guiada"], estado:"pronto"},
   {n:"Parquea LV", cat:"negocios", ico:"🅿️", col:"#94A3B8", d:"Programa para administrar un parqueadero: registra la entrada y salida de motos, carros y bicicletas, cobra la tarifa, imprime el recibo y cuadra la caja.", estado:"pronto"},
