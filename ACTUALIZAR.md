@@ -4,6 +4,7 @@ La tienda está lista para producción. Para los cambios de cada mes solo se toc
 
 | Qué quieres cambiar | Dónde está | Qué se edita |
 | --- | --- | --- |
+| Seguridad (cabeceras) | `_headers` | No tocar salvo que se agregue un servicio nuevo |
 | Agregar o cambiar una app | `index.html`, bloque `const APPS = [...]` | Copiar un bloque `{n:"...", cat:"...", ...}` y cambiar nombre, categoría, descripción, precio y enlaces |
 | Imagen o ícono de una app | Archivos `*.jpg` y `*-icon.png` en la raíz | Subir el archivo con el mismo estilo de nombre |
 | Plantillas de Excel | `index.html`, sección `id="plantillas"` | Una tarjeta por plantilla |
