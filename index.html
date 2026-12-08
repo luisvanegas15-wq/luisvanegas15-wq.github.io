@@ -731,9 +731,9 @@ const APPS = [
    app:"https://luisvanegas15-wq.github.io/Respira/", compra:"", estado:"venta"},
   {n:"Respira Pro", cat:"finanzas", ico:"💰", col:"#10B981", d:"App para manejar toda tu plata: anotas gastos y ves tu presupuesto con semáforo, pagos fijos, metas de ahorro, deudas y patrimonio.",
    tag:"Todo tu dinero en una sola app", para:"Quien siente que la plata se le va sin saber en qué, se le pasan los pagos o quiere empezar a ahorrar.",
-   inc:["Gastos e ingresos por categoría y cuenta (Efectivo, Nequi, Daviplata, Bancolombia…)","Gráfico de en qué se va tu plata y comparación con el mes anterior","Presupuesto mensual con semáforo","Pagos fijos con avisos","Plan para salir de deudas: Avalancha o Bola de nieve","Metas de ahorro y patrimonio neto","Copia de seguridad y descarga en Excel"],
-   ven:["Funciona sin internet","Hecha para Colombia","Tus datos quedan en tu celular","Pago único"], p:"$39.900", a:"$49.900", free:"Prueba gratis", act:"Al comprar recibes tu enlace de activación personal por WhatsApp.",
-   app:"https://respira-pro.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
+   inc:["Anota escribiendo o por voz: «almuerzo 25 mil», o pega el SMS del banco","Gastos e ingresos por categoría y cuenta (Efectivo, Nequi, Daviplata, Bancolombia…)","Gráfico de en qué se va tu plata y reporte del mes comparado con el anterior","Consejero que te dice en qué puedes ahorrar según tus gastos","Presupuesto mensual con semáforo","Pagos fijos con avisos","Plan para salir de deudas y compras a cuotas («Cuota 4 de 12»)","Metas de ahorro y patrimonio neto","Tutorial guiado y copia de seguridad en Excel"],
+   ven:["Funciona sin internet","Hecha para Colombia","Tus datos quedan en tu celular","Pago único"], p:"$39.900", a:"$49.900", free:"Demo gratis", act:"Al comprar recibes tu enlace de activación personal por WhatsApp.",
+   app:"https://respira-pro.luisvanegas15.workers.dev", demo:"https://respira-pro.luisvanegas15.workers.dev/?demo", compra:"", estado:"venta", nuevo:true},
   {n:"Refugio", cat:"bienestar", ico:"🫶", col:"#A78BFA", d:"App de autoayuda emocional: ejercicios guiados para la ansiedad, el pánico y el duelo, y un botón SOS para los momentos difíciles.",
    tag:"Un refugio para tus días difíciles", para:"Personas que quieren herramientas prácticas para manejar la ansiedad, los ataques de pánico o un duelo.",
    inc:["Herramientas para ansiedad y ataques de pánico","Acompañamiento en el duelo","Contenido sobre TDAH (déficit de atención e hiperactividad)","Botón SOS con ejercicios guiados","Líneas de ayuda de Colombia"],
@@ -847,7 +847,8 @@ function abrirFicha(a){
   document.getElementById("shCat").textContent = nombreCat(a.cat);
   document.getElementById("shName").textContent = a.n;
   document.getElementById("shTag").textContent = a.tag || a.d;
-  let h = a.shot ? '<div class="shotwrap"><div><img src="' + a.shot + '" alt="Pantalla de ' + a.n + '" loading="lazy"><small>Así se ve ' + a.n + ' en tu celular</small></div></div>' : '';
+  let h = a.demo ? '<div><a class="btn btn-g" href="' + a.demo + '" target="_blank" rel="noopener" style="width:100%;justify-content:center">👀 Ver demo con datos de ejemplo</a></div>' : '';
+  h += a.shot ? '<div class="shotwrap"><div><img src="' + a.shot + '" alt="Pantalla de ' + a.n + '" loading="lazy"><small>Así se ve ' + a.n + ' en tu celular</small></div></div>' : '';
   if (a.vid) h += '<div><a class="btn btn-o" href="' + a.vid + '" target="_blank" rel="noopener" style="width:100%;justify-content:center">▶ Ver el video de cómo funciona</a></div>';
   h += '<div><h4>Qué es</h4><p>' + a.d + '</p></div>';
   if (a.para) h += '<div><h4>Para quién es</h4><p>' + a.para + '</p></div>';
