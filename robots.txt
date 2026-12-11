@@ -4,4 +4,4 @@ Disallow: /herramientas.html
 Disallow: /admin-resenas.html
 Disallow: /supabase/
 
-Sitemap: https://lvstudio-apps.pages.dev/sitemap.xml
+Sitemap: https://lvstudioapps.com/sitemap.xml

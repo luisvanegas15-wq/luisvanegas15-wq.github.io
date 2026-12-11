@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<script>if(location.hostname==="luisvanegas15-wq.github.io")location.replace("https://lvstudio-apps.pages.dev"+location.pathname+location.search+location.hash)</script>
+<script>if(location.hostname==="luisvanegas15-wq.github.io")location.replace("https://lvstudioapps.com"+location.pathname+location.search+location.hash)</script>
 <script>
 /* Las calculadoras viven dentro de la web principal. Si alguien abre esta página sola, lo llevamos allá. */
 var EMBED = /[?&]embed=1/.test(location.search);
@@ -14,8 +14,8 @@ if (!EMBED && window.top === window.self) location.replace("./" + (location.hash
 <meta property="og:title" content="Calculadoras gratis · LV Studio">
 <meta property="og:description" content="Recargos, horas extra, prima, liquidación y ganancia de tu negocio. Gratis y con la ley colombiana vigente.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lvstudio-apps.pages.dev/herramientas.html">
-<meta property="og:image" content="https://lvstudio-apps.pages.dev/og-calculadoras.jpg">
+<meta property="og:url" content="https://lvstudioapps.com/herramientas.html">
+<meta property="og:image" content="https://lvstudioapps.com/og-calculadoras.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -338,7 +338,7 @@ const DOM = 0.90;                                        // recargo dominical/fe
 const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
 const num = id => Number(String(document.getElementById(id).value).replace(/\D/g, "")) || 0;
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
-const URL_PAG = "https://lvstudio-apps.pages.dev/";
+const URL_PAG = "https://lvstudioapps.com/";
 const compartir = (t, h) => "https://wa.me/?text=" + encodeURIComponent(t + " Calcula el tuyo gratis aquí 👉 " + URL_PAG + "#" + h);
 const parseD = v => { if (!v) return null; const [y, m, d] = v.split("-").map(Number); return {y, m, d}; };
 const iso = d => d.y + "-" + String(d.m).padStart(2, "0") + "-" + String(d.d).padStart(2, "0");
