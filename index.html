@@ -415,10 +415,10 @@ posthog.register({app:'LV-Studio-Home'});
   <div class="wrap">
     <div class="st"><span class="eyebrow">Para quién es</span><h2>Encuentra la app <span>para ti</span></h2><p>Toca tu perfil y te mostramos las apps que te sirven.</p></div>
     <div class="segs">
-      <button class="seg" type="button" data-go="negocios" style="background:oklch(27% 0.075 262)"><span class="se">💈</span><b>Tengo un negocio</b><span>Barberías, salones, uñas, parqueaderos, conductores y emprendedores.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="negocios" style="background:oklch(27% 0.075 262)"><span class="se">💈</span><b>Tengo un negocio</b><span>Barberías, salones, tiendas, parqueaderos, técnicos y emprendedores.</span><i>Ver apps →</i></button>
       <button class="seg" type="button" data-go="bienestar" style="background:#15803D"><span class="se">🧠</span><b>Psicología y bienestar</b><span>Para psicólogos y para quien quiere cuidar su salud mental.</span><i>Ver apps →</i></button>
       <button class="seg" type="button" data-go="finanzas" style="background:oklch(52% 0.15 55)"><span class="se">💰</span><b>Quiero ordenar mi dinero</b><span>Gastos, presupuesto, ahorro y un plan real para salir de deudas.</span><i>Ver apps →</i></button>
-      <button class="seg" type="button" data-go="estudio" style="background:oklch(36% 0.065 262)"><span class="se">🎓</span><b>Estudio y aprendo</b><span>Organiza tu semestre, repasa psicología y aprende inteligencia artificial.</span><i>Ver apps →</i></button>
+      <button class="seg" type="button" data-go="estudio" style="background:oklch(36% 0.065 262)"><span class="se">🎓</span><b>Estudio y aprendo</b><span>Organiza tu semestre, prepara el Saber Pro, mejora tu hoja de vida y aprende IA.</span><i>Ver apps →</i></button>
     </div>
   </div>
 </section>
@@ -610,7 +610,7 @@ posthog.register({app:'LV-Studio-Home'});
     <div class="st"><span class="eyebrow">Resolvemos tus dudas</span><h2>Preguntas <span>frecuentes</span></h2><p>Toca una pregunta para ver la respuesta.</p></div>
     <div class="faq">
       <h3 style="font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--vio);margin:6px 0 2px">Sobre las apps</h3>
-      <details><summary>¿De verdad es pago único?</summary><p>Sí. Las apps marcadas como «pago único» se pagan una sola vez y son tuyas para siempre, sin mensualidades. PsicoLV y PublicaLV tienen licencia anual, y Consulta LV es una suscripción mensual porque usa servidor en la nube. El tipo de pago siempre aparece en la ficha de cada app.</p></details>
+      <details><summary>¿De verdad es pago único?</summary><p>Sí. Las apps marcadas como «pago único» se pagan una sola vez y son tuyas para siempre, sin mensualidades. PsicoLV y PublicaLV tienen licencia anual, el plan Pro de Saber Pro LV dura 6 meses, y Consulta LV es una suscripción mensual porque usa servidor en la nube. El tipo de pago siempre aparece en la ficha de cada app.</p></details>
       <details><summary>¿Puedo probarla antes de comprar?</summary><p>Sí. Casi todas las apps tienen prueba gratis o modo demostración. Toca la app, abre su ficha y toca «Probar gratis».</p></details>
       <details><summary>¿Funciona en iPhone y en Android?</summary><p>Sí. Se abren desde el navegador y se instalan como una app: en iPhone con Safari (Compartir → «Agregar a inicio») y en Android con Chrome (menú ⋮ → «Instalar app»). También funcionan en tablet y computador.</p></details>
       <details><summary>¿Necesito internet para usarlas?</summary><p>Muchas funcionan sin internet, como Respira, Respira Pro, Estudio LV y PlanFuerte. Las que guardan información en la nube, como Consulta LV, PsicoLV, PublicaLV y Academia IA, necesitan conexión.</p></details>
@@ -739,6 +739,23 @@ const APPS = [
    inc:["Calendario mensual con el estado de cada publicación: idea, diseño, aprobado, programado y publicado","Banco de ideas por objetivo: educar, vender y entretener","Una o varias redes por publicación","Vista previa del feed de Instagram","Indicadores: meta semanal, constancia, seguidores y mensajes","Copia de seguridad"],
    ven:["Celular, tablet o computador","Se instala como app","Todo en español"], p:"$29.900", per:"/año", free:"Prueba 7 días", act:"Al comprar recibes un código de activación anual (un dispositivo por código).",
    app:"https://publicalv.pages.dev", compra:"", estado:"venta"},
+  {n:"Parquea LV", cat:"negocios", ico:"🅿️", col:"#94A3B8", d:"Programa para administrar un parqueadero: registra la entrada y salida de motos, carros y bicicletas, cobra la tarifa, imprime el recibo y cuadra la caja.",
+   tag:"Tu parqueadero bajo control", para:"Parqueaderos que anotan las placas en un cuaderno y quieren saber cuánto entra cada día.",
+   inc:["Entrada con un toque: moto, carro pequeño, vehículo grande o bicicleta","Tiquete con código: lo escaneas y la salida se cobra al instante","Tarifas, planes por mensualidad y guarda de cascos","Caja, gastos y cuadre de turnos","Usuarios con PIN y bitácora de movimientos","Panel con entradas por día y por tipo de vehículo"],
+   ven:["Celular, tablet o computador","Se instala como app"], free:"Prueba 7 días", app:"https://parquea-lv.luisvanegas15.workers.dev", compra:"", estado:"prueba", nuevo:true},
+  {n:"Nómina LV", cat:"negocios", ico:"🧾", col:"#22C55E", d:"App para liquidar la nómina en Colombia: calcula horas extra, recargos, prestaciones y descuentos, y entrega el desprendible en PDF.",
+   tag:"Liquida tu nómina sin enredos", para:"Pequeñas empresas, negocios y contadores que pagan nómina en Colombia.",
+   inc:["Horas extra y recargos nocturnos, dominicales y festivos según la fecha","Liquidación del mes con aportes y costo para el empleador","Prima de servicios y liquidación final del contrato","Novedades y descuentos con formato de autorización","Cartas y certificaciones laborales","Desprendibles en PDF e historial por mes"],
+   ven:["Tasas y normas colombianas","Funciona sin internet","Se instala como app"], free:"Prueba 7 días", app:"https://nomina.lvstudioapps.com", compra:"", estado:"prueba", nuevo:true},
+  {n:"Informe LV", cat:"negocios", ico:"🛠️", col:"#F5B544", d:"App para técnicos: haces el informe del servicio con fotos, cobras y el cliente firma en tu celular ahí mismo.",
+   tag:"Termina el trabajo y entrega el informe ahí mismo", para:"Técnicos independientes que hacen instalaciones, reparaciones o mantenimientos.",
+   inc:["Fotos de antes, durante y después","Cotización o cuenta de cobro","Firma del cliente con el dedo","Informe en PDF con tu marca, listo para enviar por WhatsApp","Clientes, cobros pendientes y próximas visitas","Copia de seguridad"],
+   ven:["Funciona sin internet","Tus informes quedan en tu dispositivo"], free:"Prueba 7 días", app:"https://informe.lvstudioapps.com", compra:"", estado:"prueba", nuevo:true},
+  {n:"Mini Apps LV", cat:"negocios", ico:"🧩", col:"#1F3A8A", d:"Treinta mini apps listas para ofrecer a tiendas, salones, barberías y restaurantes, con una vitrina a tu nombre y pedidos a tu WhatsApp.",
+   tag:"Ofrece apps a negocios sin saber programar", para:"Personas y emprendedores que quieren ofrecer herramientas digitales a negocios de su zona.",
+   inc:["Plan Esencial ($29.900): 10 mini apps del nicho que elijas","Plan Completa ($49.900): las 30 mini apps de los 3 nichos","Vitrina con tu nombre, tu color y tu WhatsApp","Guiones de venta para WhatsApp, estados e Instagram","Licencia para vender las apps y quedarte con tus ventas"],
+   ven:["Se abren desde el navegador","No garantiza ventas: el resultado depende de tu trabajo"], p:"$29.900", desde:true, free:"Pruébalas en la página", act:"Nos escribes por WhatsApp, eliges el plan y te enviamos el acceso.",
+   app:"https://mini-apps-lv.pages.dev/venta", compra:"", estado:"venta", nuevo:true},
   {n:"Respira", cat:"finanzas", ico:"🌿", col:"#34D399", d:"App para salir de deudas: te dice qué deuda pagar primero, en qué mes quedas libre y cuánto ahorras usando tu prima.",
    tag:"La app para salir de deudas", para:"Personas con tarjetas, créditos o préstamos que no saben por dónde empezar a pagar.",
    inc:["Plan bola de nieve o avalancha con fecha exacta de libertad","Cronograma y gráfica mes a mes, y plan por quincena","Simulador de prima y cesantías, y calculadora de compra de cartera","Tarjetas en pesos, dólares y euros","Estado de cuenta en PDF y Excel","Gasto emocional y «Respira 1 minuto»","Perfiles con PIN para usarla en pareja o en familia"],
@@ -774,29 +791,51 @@ const APPS = [
    inc:["Cursos nivel básico, intermedio y avanzado","Certificado dentro de la app","Gratis: IA desde cero, Reto 7 días y la primera lección de cada curso","Tu avance sincronizado en tus dispositivos"],
    ven:["Pago único","Acceso de por vida"], p:"$39.900", free:"Lecciones gratis", act:"Activación automática: entras con el correo de tu compra y un código que te llega al correo.",
    app:"https://academia-ia-2mo.pages.dev", compra:"https://pay.hotmart.com/L108621024H?off=vjlrc1rh", estado:"venta", nuevo:true},
+  {n:"Saber Pro LV", cat:"estudio", ico:"🎓", col:"#8B7CF6", d:"App y cuaderno para preparar el Saber Pro: mapas ilustrados, flashcards y simulacros de los 5 módulos genéricos.",
+   tag:"Llega preparado al Saber Pro", para:"Universitarios de cualquier carrera que van a presentar el Saber Pro.",
+   inc:["36 mapas ilustrados, uno por tema","Flashcards con repaso espaciado","180 preguntas tipo examen con la respuesta explicada y simulacro con tiempo","Plan de estudio hasta tu fecha de examen","Cuaderno en PDF de 125 páginas"],
+   ven:["5 módulos genéricos","Garantía de 7 días en Hotmart","Material independiente: no es un producto oficial del ICFES"], p:"$29.900", desde:true, free:"Prueba 7 días", act:"Planes: Básico $29.900 (cuaderno en PDF), Pro $39.900 (cuaderno y app por 6 meses) y Premium $69.900 (cuaderno y app de por vida). Con Pro y Premium te enviamos tu código de la app.",
+   app:"https://saberpro-lv.luisvanegas15.workers.dev", compra:"https://saberpro-lv.luisvanegas15.workers.dev/venta", estado:"venta", nuevo:true},
+  {n:"HV Pro LV", cat:"estudio", ico:"💼", col:"#22C55E", d:"App para mejorar tu hoja de vida: la revisa como los filtros automáticos (ATS) de las empresas, la compara con la oferta y te prepara para la entrevista.",
+   tag:"Tu coach de hoja de vida y entrevista", para:"Personas que buscan empleo o quieren cambiar de trabajo y no reciben respuesta a sus hojas de vida.",
+   inc:["Diagnóstico con puntaje de 0 a 100 y qué corregir","Compatibilidad de tu hoja de vida con cada oferta","Constructor guiado con descarga en Word y PDF","Banco de palabras de 16 sectores","Práctica de entrevista y plan de 4 semanas","Seguimiento de tus postulaciones"],
+   ven:["Tus datos no salen de tu celular","Pago único","No es bolsa de empleo"], p:"$29.900", free:"Versión gratis", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://hv-pro-lv.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
   {n:"Contable LV", cat:"estudio", ico:"📊", col:"#0F766E", d:"App para estudiantes de Contaduría Pública: las 37 materias de la carrera, guías DIAN, una empresa ficticia para practicar 12 meses y preparación para Saber Pro.",
    tag:"Tu carrera de contaduría, en el celular", para:"Estudiantes de Contaduría Pública de cualquier universidad de Colombia, desde primer semestre hasta Saber Pro.",
    inc:["Pensum de 9 semestres: 37 materias con resúmenes y ejemplos","Glosario de 443 términos contables y tributarios","12 guías DIAN con simuladores: RUT, 210, 110, 300, 350, 220, ICA y más","Empresa ficticia de 12 meses: asientos, nómina, balance, estado de resultados y declaración de renta","Informes descargables en PDF y Excel","8 calculadoras con valores 2026 (UVT, IVA, retención, nómina…)","Simulacros Saber Pro de 90 preguntas","Plantillas de Excel y certificados"],
    ven:["Sirve para cualquier universidad","Valores 2026 actualizados","Se instala como app"], p:"$59.900", free:"Prueba 7 días",
    act:"Planes: Ciclo básico (semestres 1 a 4) $59.900, Ciclo profesional (semestres 5 a 9) $79.900, Carrera completa $119.900 y Pro con IA $149.900 al año. Al comprar recibes por WhatsApp tu enlace de activación personal.",
-   app:"https://luisvanegas15-wq.github.io/Contable-LV/", compra:"", estado:"pronto", nuevo:true},
+   app:"https://luisvanegas15-wq.github.io/Contable-LV/", compra:"", desde:true, estado:"pronto", nuevo:true},
   {n:"PlanFuerte", cat:"salud", ico:"💪", col:"#FB923C", d:"App de entrenamiento: te arma un plan para el gimnasio o la casa, con 85 ejercicios animados, cronómetro guiado y alimentación con comida colombiana.",
    tag:"Tu entrenador personal en el celular", para:"Hombres y mujeres que entrenan o quieren empezar, en gimnasio o en casa.",
    inc:["Plan según tu objetivo, nivel, días y equipo","11 rutinas listas: masa muscular, definición, resistencia, mantenimiento, fuerza y cross funcional","Tu próxima semana según lo que ya entrenaste, con los pesos ajustados","Cronómetro guiado: marca series, repeticiones y descansos con voz","85 ejercicios con animación, pasos y errores comunes","Programa de 12 semanas","Nutrición: calorías, proteína y menú con comida colombiana","Registro de kilos, récords y tarjeta de progreso"],
    ven:["Funciona sin internet","En casa o en gimnasio","Pago único"], p:"$29.900", a:"$39.900", free:"Prueba 3 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
    app:"https://luisvanegas15-wq.github.io/Plan-Fuerte/", compra:"https://pay.hotmart.com/D108492190R", estado:"venta"},
 
+  {n:"Rumbo", cat:"bienestar", ico:"🧭", col:"#FBBF24", d:"App para organizar tu día y crear hábitos: en 3 minutos al día planeas tus tareas, metas y rutinas.",
+   tag:"Dale rumbo a tu día", para:"Personas que sienten que los días se les van sin avanzar en lo importante.",
+   inc:["Ritual de la mañana y cierre del día","Hábitos con rachas","Planificador semanal, metas y sueños","Bienestar: ánimo y respiración guiada","Copia de seguridad"],
+   ven:["Tus datos quedan en tu dispositivo","Pago único"], p:"$29.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://rumbo.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
+  {n:"Tránsito Claro", cat:"otros", ico:"🚦", col:"#4ADE80", d:"App sobre las normas de tránsito en Colombia para motos y carros: qué dice la ley y qué hacer si te para un agente o tienes un choque.",
+   tag:"Conoce tus derechos en la vía", para:"Conductores de moto y carro que quieren saber qué les pueden exigir y cómo actuar.",
+   inc:["Qué hacer si te para un agente o tienes un choque","Multas, comparendos, fotomultas e inmovilización","Pico y placa, límites de velocidad y señales","Aviso de vencimiento del SOAT y la técnico-mecánica","Mantenimiento y gasto de combustible de tus vehículos","Examen rápido de señales y normas"],
+   ven:["Basada en el Código Nacional de Tránsito","Guía informativa: no reemplaza a un abogado","Pago único"], p:"$29.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://transito-claro.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
+  {n:"Saga LV", cat:"otros", ico:"🎬", col:"#3B82F6", d:"App para ver películas, series y anime en el orden correcto: te dice qué va primero, dónde verlo y qué te falta.",
+   tag:"El orden exacto para ver todo", para:"Fanáticos de las sagas, las series y el anime que no quieren perderse nada.",
+   inc:["Buscador de películas, series y anime","Orden cronológico con precuelas","En qué plataforma está cada título","Sinopsis por capítulo","Marca lo que ya viste y mira qué sigue"],
+   ven:["No reproduce películas: es una guía para verlas en orden","Pago único"], p:"$19.900", a:"$29.900", free:"Prueba 7 días", act:"Al comprar recibes por WhatsApp tu enlace de activación personal.",
+   app:"https://saga-lv.luisvanegas15.workers.dev", compra:"", estado:"venta", nuevo:true},
+
   {n:"Praxis Clínica + Praxi", cat:"bienestar", ico:"📋", col:"#4E7A5A", d:"Herramienta para psicólogos: te guía en terapia cognitivo-conductual paso a paso y arma la historia clínica, con Praxi, un asistente de IA para preparar sesiones.",
    tag:"Tu consulta de terapia cognitivo-conductual (TCC), paso a paso", para:"Psicólogos clínicos en Colombia.", inc:["Qué preguntar, qué test aplicar y cómo seguir el tratamiento","Historia clínica y notas de evolución","Praxi: tu asistente IA que te arma la sesión"], estado:"pronto"},
-  {n:"Rumbo", cat:"bienestar", ico:"🧭", col:"#FBBF24", d:"App para organizar tu día y crear hábitos: en 3 minutos al día planeas tus tareas, metas y rutinas.",
-   tag:"Dale rumbo a tu día", para:"Personas que sienten que los días se les van sin avanzar en lo importante.", inc:["Ritual de la mañana y cierre del día","Hábitos con rachas","Planificador semanal, metas y sueños","Bienestar: ánimo y respiración guiada"], estado:"pronto"},
-  {n:"Parquea LV", cat:"negocios", ico:"🅿️", col:"#94A3B8", d:"Programa para administrar un parqueadero: registra la entrada y salida de motos, carros y bicicletas, cobra la tarifa, imprime el recibo y cuadra la caja.", estado:"pronto"},
   {n:"Conduce LV", cat:"negocios", ico:"🚗", col:"#F87171", d:"App para conductores de Uber, DiDi e InDrive: te dice si una carrera vale la pena y cuánto ganaste de verdad en el día.", estado:"pronto"},
   {n:"App de renta", cat:"finanzas", ico:"🧾", col:"#FCD34D", d:"App que te guía paso a paso para hacer tu declaración de renta como persona natural en Colombia.", estado:"pronto"},
   {n:"Planner 2027", cat:"estudio", ico:"📒", col:"#F9A8D4", d:"Agenda digital 2027 para tablet: calendario con festivos de Colombia, metas, hábitos y finanzas, para escribir con lápiz.", estado:"pronto"},
   {n:"Luna", cat:"salud", ico:"🌙", col:"#E879F9", d:"App para mujeres: registra tu periodo y te avisa cómo va tu ciclo menstrual, de forma simple y privada.", estado:"pronto"},
-  {n:"Tránsito Claro", cat:"otros", ico:"🚦", col:"#4ADE80", d:"App sobre las normas de tránsito en Colombia para motos y carros: qué dice la ley y qué hacer si te para un agente o tienes un choque.", estado:"pronto"},
-  {n:"Emisora LV", cat:"otros", ico:"📻", col:"#FB7185", d:"App para tener tu propia emisora de radio por internet: pones tu música y transmites en vivo.", estado:"pronto"}
+  {n:"Radio LV", cat:"otros", ico:"📻", col:"#FB7185", d:"App para tener tu propia emisora de radio por internet: pones tu música y transmites en vivo.", estado:"pronto"}
 ];
 
 // Íconos y pantallas reales (archivos en este mismo repositorio)
@@ -805,7 +844,9 @@ const MEDIA = {
   "PublicaLV":["pu-icon.png?v=2","publicalv.jpg"], "Respira":["rs-icon.png","respira.jpg"], "Respira Pro":["rp-icon.png","respirapro.jpg"],
   "Refugio":["rf-icon.png","refugio.jpg"], "Consulta LV":["co-icon.png",""], "PsicoLV":["pl-icon.png?v=2","psicolv.jpg"], "Estudio LV":["el-icon.png","estudio.jpg"],
   "Academia IA":["ai-icon.png","academia.jpg"], "Contable LV":["cl-icon.png","contable.jpg"], "PlanFuerte":["pf-icon.png?v=2","planfuerte.jpg?v=2"], "Rumbo":["ru-icon.png","rumbo.jpg"],
-  "Tránsito Claro":["tc-icon.png","transito.jpg"], "Tendero LV":["te-icon.png","tendero.jpg"]
+  "Tránsito Claro":["tc-icon.png","transito.jpg"], "Tendero LV":["te-icon.png","tendero.jpg"],
+  "Parquea LV":["pq-icon.png","parquea.jpg"], "Nómina LV":["no-icon.png","nomina.jpg"], "Informe LV":["in-icon.png","informe.jpg"], "Mini Apps LV":["","miniapps.jpg"],
+  "Saber Pro LV":["sp-icon.png","saberpro.jpg"], "HV Pro LV":["hv-icon.png","hvpro.jpg"], "Saga LV":["sg-icon.png","saga.jpg"]
 };
 APPS.forEach(a => { const m = MEDIA[a.n]; if (m) { a.img = m[0]; a.shot = m[1]; } });
 const icoHTML = (a, extra) => a.img
@@ -814,8 +855,8 @@ const icoHTML = (a, extra) => a.img
 
 const CATS = [["todas","Todas"],["negocios","Negocios"],["finanzas","Finanzas"],["bienestar","Psicología y bienestar"],["estudio","Estudio y productividad"],["salud","Salud y deporte"],["otros","Otros"]];
 const nombreCat = k => (CATS.find(c => c[0] === k) || ["",""])[1];
-const linkCompra = a => a.compra || wa("Hola LV Studio, quiero comprar " + a.n + " (" + (a.n === "Contable LV" ? "quiero saber qué plan me conviene" : a.p + (a.per || "")) + "). ¿Cómo pago por Nequi o Bancolombia?");
-const precioHTML = a => '<div class="price"><b>' + (a.n === "Contable LV" ? "Desde " : "") + a.p + '</b>' + (a.per ? '<small>' + a.per + '</small>' : '') + (a.a ? '<s>' + a.a + '</s>' : '') + (a.per ? '' : '<small>pago único</small>') + '</div>';
+const linkCompra = a => a.compra || wa("Hola LV Studio, quiero comprar " + a.n + " (" + (a.desde ? "quiero saber qué plan me conviene" : a.p + (a.per || "")) + "). ¿Cómo pago por Nequi o Bancolombia?");
+const precioHTML = a => '<div class="price"><b>' + (a.desde ? "Desde " : "") + a.p + '</b>' + (a.per ? '<small>' + a.per + '</small>' : '') + (a.a ? '<s>' + a.a + '</s>' : '') + (a.per ? '' : '<small>pago único</small>') + '</div>';
 let catSel = "todas";
 
 function pintarFiltros(){
@@ -842,13 +883,15 @@ function pintarApps(){
     if (a.estado === "pronto") badge = '<span class="badge b-soon">Próximamente</span>';
     else if (a.nuevo) badge = '<span class="badge b-new">Nuevo</span>';
     else if (a.free) badge = '<span class="badge b-free">' + a.free + '</span>';
-    const botones = a.estado === "venta"
+    const botones = a.estado === "prueba"
+      ? '<div class="acts"><button class="btn btn-o btn-s" type="button">Ver detalles</button><a class="btn btn-g btn-s buy" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a></div>'
+      : a.estado === "venta"
       ? '<div class="acts"><button class="btn btn-o btn-s" type="button">Ver detalles</button><a class="btn btn-g btn-s buy" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar</a></div>'
       : '<div class="acts"><button class="btn btn-o btn-s" type="button">Ver detalles</button></div>';
     el.innerHTML = badge +
       '<div class="top">' + icoHTML(a) +
       '<div><div class="cat">' + nombreCat(a.cat) + '</div><h3>' + a.n + '</h3></div></div>' +
-      '<p>' + a.d + '</p>' + (a.estado === "venta" ? precioHTML(a) : '') + botones;
+      '<p>' + a.d + '</p>' + (a.estado === "venta" ? precioHTML(a) : a.estado === "prueba" ? '<div class="price"><b>Prueba gratis</b><small>7 días</small></div>' : '') + botones;
     el.addEventListener("click", e => { if (e.target.closest(".buy")) return; abrirFicha(a); });
     g.appendChild(el);
   });
@@ -874,12 +917,16 @@ function abrirFicha(a){
       (a.free ? '<small class="how">🎁 ' + a.free + ' antes de comprar.</small>' : '') +
       (a.act ? '<small class="how">🔑 ' + a.act + '</small>' : '') +
       '<small class="how">💳 ' + (a.compra ? 'Paga en Hotmart (tarjeta, PSE, Efecty) o por Nequi/Bancolombia por WhatsApp.' : 'Paga por Nequi o Bancolombia escribiéndonos por WhatsApp.') + '</small></div>';
+  } else if (a.estado === "prueba") {
+    h += '<div class="pbox"><h4>Prueba gratis</h4><p>Úsala 7 días sin pagar. Si te sirve, escríbenos por WhatsApp y te contamos el precio de lanzamiento.</p></div>';
   } else {
     h += '<div class="pbox"><h4>Estado</h4><p>Estamos terminando esta app. Escríbenos y te avisamos apenas salga, con precio de lanzamiento.</p></div>';
   }
   document.getElementById("shBody").innerHTML = h;
-  document.getElementById("shFoot").innerHTML = a.estado === "venta"
-    ? '<a class="btn btn-o" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a><a class="btn btn-g" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar ' + (a.n === "Contable LV" ? "desde " : "") + a.p + '</a>'
+  document.getElementById("shFoot").innerHTML = a.estado === "prueba"
+    ? '<a class="btn btn-o" href="' + wa("Hola LV Studio, quiero saber el precio de " + a.n + ".") + '" target="_blank" rel="noopener">Preguntar precio</a><a class="btn btn-g" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a>'
+    : a.estado === "venta"
+    ? '<a class="btn btn-o" href="' + a.app + '" target="_blank" rel="noopener">Probar gratis</a><a class="btn btn-g" href="' + linkCompra(a) + '" target="_blank" rel="noopener">Comprar ' + (a.desde ? "desde " : "") + a.p + '</a>'
     : '<a class="btn btn-v" href="' + wa("Hola LV Studio, avísame cuando salga " + a.n + ".") + '" target="_blank" rel="noopener">Avísame cuando salga</a>';
   ov.classList.add("on"); ov.setAttribute("aria-hidden","false");
   document.body.classList.add("lock");
@@ -904,7 +951,7 @@ function calcular(){
 document.getElementById("meses").addEventListener("input", calcular);
 calcular();
 
-document.getElementById("nDisp").textContent = APPS.filter(a => a.estado === "venta").length;
+document.getElementById("nDisp").textContent = APPS.filter(a => a.estado !== "pronto").length;
 const PRONTO = APPS.filter(a => a.estado === "pronto");
 document.getElementById("soonTxt").innerHTML = PRONTO.length ? "<b>Vienen en camino:</b> " + PRONTO.map(a => a.ico + " " + a.n).join(" · ") : "";
 document.getElementById("soonBox").style.display = PRONTO.length ? "" : "none";

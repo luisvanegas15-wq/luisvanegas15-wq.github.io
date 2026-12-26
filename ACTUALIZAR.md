@@ -17,4 +17,5 @@ La tienda está lista para producción. Para los cambios de cada mes solo se toc
 
 1. Los colores de marca están en `:root` al inicio del `<style>` (mango y azul). No agregar colores morados ni degradados.
 2. Toda app nueva necesita: descripción clara, precio en pesos, modalidad (pago único, licencia anual o suscripción) y si tiene prueba gratis.
+   Estados: `venta` (precio y botón Comprar), `prueba` (funciona, aún sin precio: solo «Probar gratis») y `pronto` (en camino).
 3. Después de cada cambio, revisa en el celular: el catálogo, los botones de compra, las calculadoras y el formulario de reseñas.
